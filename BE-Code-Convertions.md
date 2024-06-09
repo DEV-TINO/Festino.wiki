@@ -41,7 +41,7 @@
     - ex) style: for each 문 stream()으로 변경
 - `refactor`: 코드 리펙토링
     - ex) refactor: 공지 조회 공통 기능 small Bean으로 모듈화
-- 'rename': 파일명 폴더명 수정
+- 'rename`: 파일명 폴더명 수정
     - ex) rename: GetNotificationDAOsBean -> GetNotificationDAOBean
 - `remove`: 파일 삭제
     - ex) remove: GetNotificationDAOsBean 삭제
