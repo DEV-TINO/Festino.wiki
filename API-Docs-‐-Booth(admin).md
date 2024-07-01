@@ -315,6 +315,7 @@
 - **Method:** `POST`
 - **Request:** 
   - `boothName` : String
+  - `adminCategory` : String
   - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
@@ -327,6 +328,7 @@
 - **Request Example:**
 ```json
 {
+    "adminCategory" : "야간부스",
     "adminName" : "컴공",
     "boothImage" : "Image",
     "boothIntro" : "등록?",
@@ -370,6 +372,7 @@
 - **Request:** 
   - `boothId` : UUID (unique)
   - `boothName` : String
+  - `adminCategory` : String
   - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
@@ -382,7 +385,8 @@
 - **Request Example:**
 ```json
 {
-    "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+    "adminCategory" : "야간부스",
     "adminName" : "소공",
     "boothImage" : "Image",
     "boothIntro" : "수정?",
@@ -426,9 +430,10 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `boothInfo` (boothId, boothName, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen, isOrder, isReservation, totalReservationNum)
+  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen, isOrder, isReservation, totalReservationNum)
       - `boothId`: UUID (unique)
       - `boothName`: String
+      - `adminCategory`: String
       - `adminName`: String
       - `openTime`: String
       - `closeTime`: String
@@ -446,7 +451,8 @@
     "boothInfo": {
         "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
         "boothName": "컴공 화이팅",
-        "adminName": "한국공대~",
+        "adminCategory": "야간부스",
+        "adminName": "소공",
         "openTime": "01:00",
         "closeTime": "12:00",
         "boothIntro": "수정?",
@@ -479,9 +485,10 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `boothList` (boothId, boothName, adminName, openTime, closeTime, isOpen, isOrder, isReservation)
+  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, isOpen, isOrder, isReservation)
       - `boothId`: UUID (unique)
       - `boothName`: String
+      - `adminCategory`: String
       - `adminName`: String
       - `openTime`: String
       - `closeTime`: String
@@ -498,7 +505,8 @@
         {
             "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
             "boothName": "컴공 화이팅",
-            "adminName": "한국공대~",
+            "adminCategory": "야간부스",
+            "adminName": "컴공",
             "openTime": "01:00",
             "closeTime": "12:00",
             "isOpen": true,
@@ -508,7 +516,8 @@
         {
             "boothId": "fa8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
             "boothName": "소공 화이팅",
-            "adminName": "한국공대~",
+            "adminCategory": "야간부스",
+            "adminName": "소공",
             "openTime": "03:00",
             "closeTime": "11:00",
             "isOpen": true,
@@ -527,10 +536,10 @@
 }
 ```
 
-### 11. Update NightBooth Open
-**\- 야간 부스 운영 여부 수정**
+### 11. Update dayBooth Open
+**\- 야간 부스 운영 중 여부 수정**
 
-- **Endpoint:** `/admin/booth/night/open`
+- **Endpoint:** `/admin/booth/day/open`
 - **Method:** `PUT`
 - **Request:** 
   - `boothId` : UUID
@@ -555,19 +564,59 @@
         "isOpen": true
     },
     "success": true,
-    "message": "야간부스 운영 여부 수정 성공"
+    "message": "주간부스 운영 여부 중 수정 성공"
 }
 ```
 - 실패
 ```json
 {
     "success": false,
-    "message": "야간부스 운영 여부 수정 실패",
+    "message": "야간부스 운영 여부 중 수정 실패",
     "openInfo": null
 }
 ```
 
-### 12. Update NightBooth Order
+### 12. Update foodBooth Open
+**\- 야간 부스 운영 중 여부 수정**
+
+- **Endpoint:** `/admin/booth/food/open`
+- **Method:** `PUT`
+- **Request:** 
+  - `boothId` : UUID
+- **Request Example:**
+```json
+{
+    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+}
+```
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `openInfo` (boothId, isOpen)
+      - `boothId`: UUID (unique)
+      - `isOpen`: Boolean
+- **Response Example:**
+- 성공
+```json
+{
+    "openInfo": {
+        "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+        "isOpen": true
+    },
+    "success": true,
+    "message": "푸드트럭 운영 중 여부 수정 성공"
+}
+```
+- 실패
+```json
+{
+    "success": false,
+    "message": "푸드트럭 운영 중 여부 수정 실패",
+    "openInfo": null
+}
+```
+
+### 14. Update NightBooth Order
 **\- 야간부스 주문가능 여부 수정**
 
 - **Endpoint:** `/admin/booth/night/order`
@@ -607,7 +656,7 @@
 }
 ```
 
-### 13. Update NightBooth Reservation
+### 15. Update NightBooth Reservation
 **\- 야간부스 예약가능 여부 수정**
 
 - **Endpoint:** `/admin/booth/night/reservation`
