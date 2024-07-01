@@ -1,0 +1,195 @@
+# API Documentation
+
+## Endpoints
+
+### 1.Get Notice
+**\- 공지사항 조회**
+- **Endpoint:** `/admin/notice/{noticeId}`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `noticeInfo`: Notice (noticeId, title, writerName, imageUrl., content, isPin, createAt) 
+    - `noticeId`: UUID (unique)
+    - `title`: String
+    - `writerName`: String
+    - `imageUrl`: String
+    - `content`: String
+    - `isPin`: Boolean
+    - `updateAt`: LocalDateTime
+- **Response Example:**
+```json
+{
+    "success": true,
+    "message": "공지사항 조회 성공",
+    "noticeInfo": {
+        "noticeId": "30905ac5-91ae-47c8-ab10-287f684111c4",
+        "title": "제목",
+        "writerName": "저자",
+        "imageUrl": "image.png",
+        "content": "내용내용용용용",
+        "isPin": true,
+        "createAt": "2024-06-26T14:01:46.129361"
+    }
+}
+```
+### 2.Get All Notice
+**\- 공지사항 전체 조회**
+- **Endpoint:** `/admin/notice/all`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `noticeList`: Notice (noticeId, title, writerName, imageUrl, content, isPin, createAt) 
+    - `noticeId`: UUID (unique)
+    - `title`: String
+    - `writerName`: String
+    - `imageUrl`: String
+    - `content`: String
+    - `isPin`: Boolean
+    - `updateAt`: LocalDateTime
+- **Response Example:**
+```json
+{
+    "success": true,
+    "message": "공지사항 전체 조회 성공",
+    "noticeList": [
+        {
+            "noticeId": "e681e1ba-6791-4d09-af60-272ce556af75",
+            "title": "제목",
+            "writerName": "저자",
+            "imageUrl": "image.png",
+            "content": "수정",
+            "isPin": false,
+            "updateAt": "2024-06-28T18:02:40.253839"
+        },
+        {
+            "noticeId": "30905ac5-91ae-47c8-ab10-287f684111c4",
+            "title": "제목",
+            "writerName": "저자",
+            "imageUrl": "image.png",
+            "content": "내용내용용용용",
+            "isPin": true,
+            "updateAt": "2024-06-26T14:01:46.129361"
+        }
+    ]
+}
+```
+### 3.Save Notice
+**\- 공지사항 저장**
+- **Endpoint:** `/admin/notice`
+- **Method:** `POST`
+- **Request:**
+    - `title`: String
+    - `writerName`: String
+    - `imageUrl`: String
+    - `content`: String
+    - `isPin`: Boolean
+- **Request Example:**
+```json
+{
+    "title" : "제목",
+    "writerName" : "저자",
+    "imageUrl" : "image.png",
+    "content" : "내용내용dyd",
+    "isPin" : false
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `noticeId`: UUID (unique)
+- **Response Example:**
+```json
+{
+    "success": true,
+    "message": "공지사항 저장 성공",
+    "noticeId": "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff"
+}
+```
+### 4.Update Notice
+**\- 공지사항 수정**
+- **Endpoint:** `/admin/notice`
+- **Method:** `PUT`
+- **Request:**
+    - `noticeId`: UUID (unique)
+    - `title`: String
+    - `writerName`: String
+    - `imageUrl`: String
+    - `content`: String
+    - `isPin`: Boolean
+- **Request Example:**
+```json
+{
+    "noticeId" : "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff",
+    "title" : "제목",
+    "writerName" : "저자",
+    "imageUrl" : "image.png",
+    "content" : "수정"
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `noticeId`: UUID (unique)
+- **Response Example:**
+```json
+{
+    "noticeId": "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff",
+    "success": true,
+    "message": "공지사항 수정 성공"
+}
+```
+### 5.Update Notice Pin
+**\- 공지사항 pin 수정**
+- **Endpoint:** `/admin/notice/pin`
+- **Method:** `PUT`
+- **Request:**
+    - `noticeId`: UUID (unique)
+- **Request Example:**
+```json
+{
+    "noticeId" : "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff"
+}
+```
+- **Response:**
+  - `pinInfo` (noticeId, isPin)
+    - `noticeId`: UUID (unique)
+    - `isPin`: Boolean
+  - `success`: Boolean
+  - `message`: String
+
+- **Response Example:**
+```json
+{
+    "success": true,
+    "message": "공지사항 pin 수정 성공",
+    "pinInfo": {
+        "noticeId" : "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff",
+        "isPin": false
+    }
+}
+```
+### 6.Update Notice
+**\- 공지사항 삭제**
+- **Endpoint:** `/admin/notice`
+- **Method:** `DELETE`
+- **Request:**
+    - `noticeId`: UUID (unique)
+- **Request Example:**
+```json
+{
+    "noticeId" : "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff"
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+- **Response Example:**
+```json
+{
+    "success": true,
+    "message": "공지사항 수정 성공"
+}
