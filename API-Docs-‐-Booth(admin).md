@@ -509,7 +509,7 @@
 }
 ```
 
-### 11. Update DayBooth Open
+### 11. Update NightBooth Open
 **\- 야간 부스 운영 여부 수정**
 
 - **Endpoint:** `/admin/booth/night/open`
@@ -549,7 +549,7 @@
 }
 ```
 
-### 12. Update DayBooth Order
+### 12. Update NightBooth Order
 **\- 야간부스 주문가능 여부 수정**
 
 - **Endpoint:** `/admin/booth/night/order`
@@ -589,7 +589,7 @@
 }
 ```
 
-### 13. Update DayBooth Reservation
+### 13. Update NightBooth Reservation
 **\- 야간부스 예약가능 여부 수정**
 
 - **Endpoint:** `/admin/booth/night/reservation`
