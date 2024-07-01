@@ -1,5 +1,5 @@
 # API Documentation 
-# Endpoints
+## Endpoints
 ### 1. Save DayBooth
 **\- 주간부스 등록**
 
