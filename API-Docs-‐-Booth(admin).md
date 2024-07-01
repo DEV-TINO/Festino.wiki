@@ -24,7 +24,7 @@
     "openTime" : "01:00",
     "closeTime" : "12:00",
     "location" : "123",
-    "isOpen" : "true",
+    "isOpen" : "true"
 }
 ```
 - **Response:**
@@ -76,7 +76,7 @@
     "openTime" : "01:00",
     "closeTime" : "12:00",
     "location" : "123",
-    "isOpen" : "true",
+    "isOpen" : "true"
 }
 ```
 - **Response:**
@@ -134,7 +134,7 @@
  	   "openTime" : "01:00",
  	   "closeTime" : "12:00",
  	   "location" : "123",
- 	   "isOpen" : "true",
+ 	   "isOpen" : "true"
     },
     "success": true,
     "message": "주간부스 조회 성공"
@@ -172,7 +172,7 @@
     "openTime" : "01:00",
     "closeTime" : "12:00",
     "location" : "123",
-    "isOpen" : "true",
+    "isOpen" : "true"
 }
 ```
 - **Response:**
@@ -221,7 +221,7 @@
     "openTime" : "01:00",
     "closeTime" : "12:00",
     "location" : "123",
-    "isOpen" : "true",
+    "isOpen" : "true"
 }
 ```
 - **Response:**
@@ -275,7 +275,7 @@
   	  	"openTime" : "01:00",
  	  	"closeTime" : "12:00",
  	  	"location" : "123",
-		"isOpen" : "true",
+		"isOpen" : "true"
     },
     "success": true,
     "message": "푸드트럭 조회 성공"
