@@ -78,3 +78,59 @@
     "message": "동아리 공연 전체 조회 성공"
 }
 ```
+### 4.Update ClubShow
+**\- 동아리 공연 수정**
+- **Endpoint:** `/admin/club/show`
+- **Method:** `PUT`
+- **Request:**
+  - `clubId` : UUID (unique)
+  - `clubName` : String
+  - `showDate` : String
+  - `showStartTime` : String
+  - `showEndTime` : String
+  - `clubImage` : String
+- **Request Example:**
+```json
+{
+    "clubId": "c1666f4c-fef5-45c2-9180-105e6ed537f2",
+    "clubName" : "수정된 동아리명",
+    "showDate" : "111",
+    "showStartTime" : "18:00",
+    "showEndTime" : "19:00",
+    "clubImage" : "image.png"
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `clubId` : UUID (unique)
+- **Response Example:**
+```json
+{
+    "success": true,
+    "clubId": "c1666f4c-fef5-45c2-9180-105e6ed537f2",
+    "message": "동아리 공연 수정 성공"
+}
+```
+### 5.Delete ClubShow
+**\- 동아리 공연 삭제**
+- **Endpoint:** `/admin/club/show`
+- **Method:** `DELETE`
+- **Request:**
+  - `clubId` : UUID (unique)
+- **Request Example:**
+```json
+{
+    "clubId": "ff2aefc0-072e-4278-b00d-b96beebacc96"
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+- **Response Example:**
+```json
+{
+    "success": true,
+    "message": "동아리 공연 삭제 성공"
+}
+```
