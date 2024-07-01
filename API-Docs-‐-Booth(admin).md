@@ -451,3 +451,180 @@
     "message": "야간부스 조회 시 DAO 검색 실패"
 }
 ```
+
+### 10. Get NightBooth All
+**\- 야간부스 전체 조회**
+
+- **Endpoint:** `/admin/booth/night/all`
+- **Method:** `GET`
+- **Request:** : None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `boothList` (boothId, boothName, adminName, openTime, closeTime, isOpen, isOrder, isReservation)
+      - `boothId`: UUID (unique)
+      - `boothName`: String
+      - `adminName`: String
+      - `openTime`: String
+      - `closeTime`: String
+      - `isOpen`: Boolean
+      - `isOrder`: Boolean
+      - `isReservation`: Boolean
+- **Response Example:**
+- 성공
+```json
+{
+    "success": true,
+    "message": "야간부스 전체 조회 성공",
+    "boothInfo": [
+        {
+            "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+            "boothName": "컴공 화이팅",
+            "adminName": "한국공대~",
+            "openTime": "01:00",
+            "closeTime": "12:00",
+            "isOpen": true,
+            "isOrder": true,
+            "isReservation": true,
+        },
+        {
+            "boothId": "fa8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+            "boothName": "소공 화이팅",
+            "adminName": "한국공대~",
+            "openTime": "03:00",
+            "closeTime": "11:00",
+            "isOpen": true,
+            "isOrder": false,
+            "isReservation": false,
+        }
+    ]
+}
+```
+- 실패
+```json
+{
+    "boothInfo": null,
+    "success": false,
+    "message": "야간부스 전체 조회 시 DAO 검색 실패"
+}
+```
+
+### 11. Update DayBooth Open
+**\- 야간 부스 운영 여부 수정**
+
+- **Endpoint:** `/admin/booth/night/open`
+- **Method:** `PUT`
+- **Request:** 
+  - `boothId` : UUID
+- **Request Example:**
+```json
+{
+    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+}
+```
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `openInfo` (boothId, isOpen)
+      - `boothId`: UUID (unique)
+      - `isOpen`: Boolean
+- **Response Example:**
+- 성공
+```json
+{
+    "openInfo": {
+        "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+        "isOpen": true
+    },
+    "success": true,
+    "message": "야간부스 운영 여부 수정 성공"
+}
+```
+- 실패
+```json
+{
+    "success": false,
+    "message": "야간부스 운영 여부 수정 실패",
+    "openInfo": null
+}
+```
+
+### 12. Update DayBooth Order
+**\- 야간부스 주문가능 여부 수정**
+
+- **Endpoint:** `/admin/booth/night/order`
+- **Method:** `PUT`
+- **Request:** 
+  - `boothId` : UUID
+- **Request Example:**
+```json
+{
+    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+}
+```
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `orderInfo` (boothId, isOrder)
+      - `boothId`: UUID (unique)
+      - `isOrder`: Boolean
+- **Response Example:**
+- 성공
+```json
+{
+    "orderInfo": {
+        "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+        "isOrder": true
+    },
+    "success": true,
+    "message": "야간부스 주문가능 여부 수정 성공"
+}
+```
+- 실패
+```json
+{
+    "success": false,
+    "message": "야간부스 주문가능 여부 수정 실패",
+    "orderInfo": null
+}
+```
+
+### 13. Update DayBooth Reservation
+**\- 야간부스 예약가능 여부 수정**
+
+- **Endpoint:** `/admin/booth/night/reservation`
+- **Method:** `PUT`
+- **Request:** 
+  - `boothId` : UUID
+- **Request Example:**
+```json
+{
+    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+}
+```
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `reservationInfo` (boothId, isReservation)
+      - `boothId`: UUID (unique)
+      - `isReservation`: Boolean
+- **Response Example:**
+- 성공
+```json
+{
+    "reservationInfo": {
+        "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+        "isReservation": true
+    },
+    "success": true,
+    "message": "야간부스 예약가능 여부 수정 성공"
+}
+```
+- 실패
+```json
+{
+    "success": false,
+    "message": "야간부스 예약가능 여부 수정 실패",
+    "orderInfo": null
+}
+```
