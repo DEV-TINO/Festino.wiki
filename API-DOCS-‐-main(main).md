@@ -146,7 +146,15 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - 
+  - `boothId`: UUID
+  - `boothName`: String
+  - `adminCategory`: String
+  - `openTime`: String
+  - `closeTime`: String
+  - `boothIntro`: String
+  - `boothImage`: String
+  - `location`: String
+  - `isOpen`: Boolean
 - **Response Success Example:**
 ```json
 {
