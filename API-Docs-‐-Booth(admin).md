@@ -32,7 +32,7 @@
   - `message` : String
   - `boothId` : UUID (unique)
 - **Response Example:**
-### 성공
+#### 성공
 ```json
 {
     "success": true,
@@ -40,7 +40,7 @@
     "boothId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
 }
 ```
-### 실패
+#### 실패
 ```json
 {
     "success": false,
@@ -84,7 +84,7 @@
   - `message` : String
   - `boothId` : UUID (unique)
 - **Response Example:**
-### 성공
+#### 성공
 ```json
 {
     "success": true,
@@ -92,7 +92,7 @@
     "boothId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
 }
 ```
-### 실패
+#### 실패
 ```json
 {
     "success": false,
@@ -122,7 +122,7 @@
       - `location`: String
       - `isOpen`: Boolean
 - **Response Example:**
-### 성공
+#### 성공
 ```json
 {
     "boothInfo": {
@@ -140,7 +140,7 @@
     "message": "주간부스 조회 성공"
 }
 ```
-### 실패
+#### 실패
 ```json
 {
     "boothInfo": null,
@@ -180,7 +180,7 @@
   - `message` : String
   - `boothId` : UUID (unique)
 - **Response Example:**
-### 성공
+#### 성공
 ```json
 {
     "success": true,
@@ -188,7 +188,7 @@
     "boothId": "ea8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
 }
 ```
-### 실패
+#### 실패
 ```json
 {
     "success": false,
@@ -229,7 +229,7 @@
   - `message` : String
   - `boothId` : UUID (unique)
 - **Response Example:**
-### 성공
+#### 성공
 ```json
 {
     "success": true,
@@ -237,7 +237,7 @@
     "boothId": "ea8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
 }
 ```
-### 실패
+#### 실패
 ```json
 {
     "success": false,
@@ -264,7 +264,7 @@
       - `location`: String
       - `isOpen`: Boolean
 - **Response Example:**
-### 성공
+#### 성공
 ```json
 {
     "boothInfo": {
@@ -281,7 +281,7 @@
     "message": "푸드트럭 조회 성공"
 }
 ```
-### 실패
+#### 실패
 ```json
 {
     "boothInfo": null,
@@ -326,7 +326,7 @@
   - `message` : String
   - `boothId` : UUID (unique)
 - **Response Example:**
-### 성공
+#### 성공
 ```json
 {
     "success": true,
@@ -334,7 +334,7 @@
     "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
 }
 ```
-### 실패
+#### 실패
 ```json
 {
     "success": false,
@@ -382,7 +382,7 @@
   - `message` : String
   - `boothId` : UUID (unique)
 - **Response Example:**
-### 성공
+#### 성공
 ```json
 {
     "success": true,
@@ -390,7 +390,7 @@
     "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
 }
 ```
-### 실패
+#### 실패
 ```json
 {
     "success": false,
@@ -422,7 +422,7 @@
       - `isReservation`: Boolean
       - `totalReservationNum`: Integer
 - **Response Example:**
-### 성공
+#### 성공
 ```json
 {
     "boothInfo": {
@@ -443,7 +443,7 @@
     "message": "야간부스 조회 성공"
 }
 ```
-### 실패
+#### 실패
 ```json
 {
     "boothInfo": null,
