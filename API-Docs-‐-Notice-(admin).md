@@ -30,7 +30,7 @@
         "imageUrl": "image.png",
         "content": "내용내용용용용",
         "isPin": true,
-        "createAt": "2024-06-26T14:01:46.129361"
+        "updateAt": "2024-06-26T14:01:46.129361"
     }
 }
 ```
