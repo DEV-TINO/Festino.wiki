@@ -5,7 +5,7 @@
 ### 1. Get Day Booth
 **\- 주간 부스 디테일 조회**
 
-- **EndPoint:** ` /main/booth/day/{boothId}
+- **EndPoint:** `/main/booth/day/{boothId}`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -46,7 +46,7 @@
 ### 2. Get Night Booth
 **\- 야간 부스 디테일 조회**
 
-- **EndPoint:** ` /main/booth/night/{boothId}
+- **EndPoint:** `/main/booth/night/{boothId}`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -100,7 +100,7 @@
 ```
 ### 3. Get Food Booth
 **\- 푸드트럭 부스 디테일 조회**
-- **EndPoint:** `/main/booth/food/{boothId}
+- **EndPoint:** `/main/booth/food/{boothId}`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -140,7 +140,7 @@
 ```
 ### 4. Get All Booth
 **\- 부스 전체 조회**
-- **EndPoint:** `/main/booth/all
+- **EndPoint:** `/main/booth/all`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -221,8 +221,3 @@
     "message" : "부스 저장 시 DAO 저장 실패"
 }
 ```
-
-
-
-
-    
