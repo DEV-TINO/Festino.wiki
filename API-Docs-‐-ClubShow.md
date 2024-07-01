@@ -78,6 +78,38 @@
     "message": "동아리 공연 전체 조회 성공"
 }
 ```
+### 3.Save ClubShow
+**\- 동아리 공연 저장**
+- **Endpoint:** `/admin/club/show`
+- **Method:** `POST`
+- **Request:**
+  - `clubName` : String
+  - `showDate` : String
+  - `showStartTime` : String
+  - `showEndTime` : String
+  - `clubImage` : String
+- **Request Example:**
+```json
+{
+    "clubName" : "개발동아리",
+    "showDate" : "000",
+    "showStartTime" : "18:30",
+    "showEndTime" : "19:30",
+    "clubImage" : "clubImage.png"
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `clubId` : UUID (unique)
+- **Response Example:**
+```json
+{
+    "success": true,
+    "message": "동아리 공연 저장 성공",
+    "clubId": "ff2aefc0-072e-4278-b00d-b96beebacc96"
+}
+```
 ### 4.Update ClubShow
 **\- 동아리 공연 수정**
 - **Endpoint:** `/admin/club/show`
