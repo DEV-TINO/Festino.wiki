@@ -537,7 +537,7 @@
 ```
 
 ### 11. Update dayBooth Open
-**\- 야간 부스 운영 중 여부 수정**
+**\- 주간 부스 운영 중 여부 수정**
 
 - **Endpoint:** `/admin/booth/day/open`
 - **Method:** `PUT`
@@ -564,14 +564,14 @@
         "isOpen": true
     },
     "success": true,
-    "message": "주간부스 운영 여부 중 수정 성공"
+    "message": "주간부스 운영 중 여부 수정 성공"
 }
 ```
 - 실패
 ```json
 {
     "success": false,
-    "message": "야간부스 운영 여부 중 수정 실패",
+    "message": "주간부스 운영 중 여부 수정 실패",
     "openInfo": null
 }
 ```
@@ -612,6 +612,46 @@
 {
     "success": false,
     "message": "푸드트럭 운영 중 여부 수정 실패",
+    "openInfo": null
+}
+```
+
+### 13. Update NightBooth Open
+**\- 야간 부스 운영 중 여부 수정**
+
+- **Endpoint:** `/admin/booth/night/open`
+- **Method:** `PUT`
+- **Request:** 
+  - `boothId` : UUID
+- **Request Example:**
+```json
+{
+    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+}
+```
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `openInfo` (boothId, isOpen)
+      - `boothId`: UUID (unique)
+      - `isOpen`: Boolean
+- **Response Example:**
+- 성공
+```json
+{
+    "openInfo": {
+        "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+        "isOpen": true
+    },
+    "success": true,
+    "message": "야간부스 운영 중 여부 수정 성공"
+}
+```
+- 실패
+```json
+{
+    "success": false,
+    "message": "야간부스 운영 중 여부 수정 실패",
     "openInfo": null
 }
 ```
