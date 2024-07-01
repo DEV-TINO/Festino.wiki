@@ -7,6 +7,7 @@
 - **Method:** `POST`
 - **Request:** 
   - `boothName` : String
+  - `adminCategory` : String
   - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
@@ -17,6 +18,7 @@
 - **Request Example:**
 ```json
 {
+    "adminCategory" : "주간부스",
     "adminName" : "산탁구",
     "boothImage" : "Image",
     "boothIntro" : "등록?",
@@ -58,6 +60,7 @@
 - **Request:** 
   - `boothId` : UUID (unique)
   - `boothName` : String
+  - `adminCategory` : String
   - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
@@ -69,6 +72,7 @@
 ```json
 {
     "boothId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "adminCategory" : "주간부스",
     "adminName" : "간지",
     "boothImage" : "Image",
     "boothIntro" : "수정?",
@@ -111,9 +115,10 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `boothInfo` (boothId, boothName, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
       - `boothId`: UUID (unique)
       - `boothName`: String
+      - `adminCategory`: String
       - `adminName`: String
       - `openTime`: String
       - `closeTime`: String
@@ -127,6 +132,7 @@
 {
     "boothInfo": {
  	   "boothId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+ 	   "adminCategory" : "주간부스",
  	   "adminName" : "간지",
  	   "boothImage" : "Image",
  	   "boothIntro" : "수정?",
@@ -157,6 +163,8 @@
 - **Method:** `POST`
 - **Request:** 
   - `boothName` : String
+  - `adminName` : String
+  - `adminCategory` : String
   - `openTime` : String
   - `closeTime` : String
   - `location` : String
@@ -169,6 +177,8 @@
     "boothImage" : "Image",
     "boothIntro" : "등록?",
     "boothName" : "소떡소떡",
+    "adminCategory" : "푸드트럭",
+    "adminName" : "유수현",
     "openTime" : "01:00",
     "closeTime" : "12:00",
     "location" : "123",
@@ -205,6 +215,8 @@
 - **Request:** 
   - `boothId` : UUID (unique)
   - `boothName` : String
+  - `adminName` : String
+  - `adminCategory` : String
   - `openTime` : String
   - `closeTime` : String
   - `location` : String
@@ -218,6 +230,8 @@
     "boothImage" : "Image",
     "boothIntro" : "수정?",
     "boothName" : "아이스크림",
+    "adminCategory" : "푸드트럭",
+    "adminName" : "유수현",
     "openTime" : "01:00",
     "closeTime" : "12:00",
     "location" : "123",
@@ -254,9 +268,11 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `boothInfo` (boothId, boothName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
       - `boothId`: UUID (unique)
       - `boothName`: String
+      - `adminCategory`: String
+      - `adminName`: String
       - `openTime`: String
       - `closeTime`: String
       - `boothIntro`: String
@@ -272,6 +288,8 @@
   	  	"boothImage" : "Image",
   	  	"boothIntro" : "수정?",
   	  	"boothName" : "아이스크림",
+  	  	"adminCategory" : "푸드트럭",
+  	  	"adminName" : "유수현",
   	  	"openTime" : "01:00",
  	  	"closeTime" : "12:00",
  	  	"location" : "123",
