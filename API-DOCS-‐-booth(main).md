@@ -14,6 +14,7 @@
   - `boothId`: UUID
   - `boothName`: String
   - `adminCategory` : String
+  - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
   - `boothIntro` : String
@@ -28,6 +29,7 @@
     "boothId" : , "d73c93e5-a7c3-490c-b558-5a9423d848e9"
     "boothName" : "산탁구 화이팅",
     "adminCategory" : "주간 부스",
+    "adminName" : "산탁구 회장"
     "openTime" : "10:00",
     "closeTime" : "17:00",
     "boothIntro" : "탁구 치는 동아리입니다.",
@@ -55,6 +57,7 @@
   - `boothId`: UUID
   - `boothName`: String
   - `adminCategory` : String
+  - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
   - `boothIntro` : String
@@ -64,8 +67,8 @@
   - `totalTeam` : Integer
   - `menuInfo` : [
 {
-    main : [String]
-    sub : [String]
+    `main` : [String],
+    `sub` : [String]
   }
 ]
 - **Response Success Example:**
@@ -76,6 +79,7 @@
     "boothId" : , "d73c93e5-a7c3-490c-b558-5a9423d848e9"
     "boothName" : "소공 화이팅",
     "adminCategory" : "야간 부스",
+    "adminName" : "소공 회장"
     "openTime" : "17:00",
     "closeTime" : "24:00",
     "boothIntro" : "코딩하는 학과입니다.",
@@ -83,9 +87,9 @@
     "location" : "jilsdfjlks",
     "isOpen" : true
     "totalTeam" : 7
-     "menuInfo" : [
+    "menuInfo" : [
 {
-    "main" : ["매콤닭꼬치"]
+    "main" : ["매콤닭꼬치"],
     "sub" : ["추억의 달고나"]
     }
   ]
@@ -109,6 +113,7 @@
   - `boothId`: UUID
   - `boothName`: String
   - `adminCategory` : String
+  - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
   - `boothIntro` : String
@@ -123,6 +128,7 @@
     "boothId" : , "d73c93e5-a7c3-490c-b558-5a9423d848e9"
     "boothName" : "타코야끼 집 화이팅",
     "adminCategory" : "푸드트럭 부스",
+    "adminName" : "유수현 바보"
     "openTime" : "10:00",
     "closeTime" : "20:00",
     "boothIntro" : "타코야끼 파는 집입니다.",
@@ -149,6 +155,7 @@
   - `boothId`: UUID
   - `boothName`: String
   - `adminCategory`: String
+  - `adminName`: String
   - `openTime`: String
   - `closeTime`: String
   - `boothIntro`: String
@@ -165,6 +172,7 @@
 		"boothId": "d73c93e5-a7c3-490c-b558-5a9423d848e9",
                 "boothName": "산탁구",
                 "adminCategory": "주간 부스",
+                "adminName": "산탁구 회장",
            	"openTime": "10:00",
            	"closeTime": "17:00",
            	"boothIntro": "탁구 치는 동아리",
@@ -176,6 +184,7 @@
 		"boothId": "d73c93e5-a7c3-490c-b558-5a9423d848e9",
                 "boothName": "간지",
                 "adminCategory": "주간 부스",
+                "adminName": "간지 회장",
            	"openTime": "10:00",
            	"closeTime": "17:00",
            	"boothIntro": "춤 추는 동아리",
@@ -190,6 +199,7 @@
 		"boothId": "d73c93e5-a7c3-490c-b558-5a9423d848e9",
                 "boothName": "소공",
                 "adminCategory": "야간 부스",
+                "adminName": "소공 회장",
            	"openTime": "17:00",
            	"closeTime": "24:00",
            	"boothIntro": "코딩하는 동아리",
@@ -201,6 +211,7 @@
 		"boothId": "d73c93e5-a7c3-490c-b558-5a9423d848e9",
         	"boothName": "디자인",
         	"adminCategory": "야간 부스",
+                "adminName": "디자인 회장",
         	"openTime": "17:00",
         	"closeTime": "24:00",
         	"boothIntro": "디자인 하는 동아리",
