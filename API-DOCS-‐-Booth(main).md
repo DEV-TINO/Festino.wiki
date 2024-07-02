@@ -24,6 +24,8 @@
 - **Response Success Example:**
 ```json
 {
+    "success" : true,
+    "message" : "주간 부스 저장 성공",
     "boothInfo": {
         "boothId" : , "d73c93e5-a7c3-490c-b558-5a9423d848e9"
         "boothName" : "산탁구 화이팅",
@@ -36,17 +38,15 @@
         "location" : "jilsdfjlks",
         "isOpen" : true
     },
-    "success" : true,
-    "message" : "주간 부스 저장 성공",
 }
 ```
 - **Response failure Example:**
 ```json
 {
-    "boothInfo": {
-    },
     "success" : false,
     "message" : "주간 부스 저장 시 DAO 저장 실패"
+    "boothInfo": {
+    },
 }
 ```
 ### 2. Get Night Booth
@@ -68,7 +68,9 @@
   - `boothImage` : String
   - `location` : String
   - `isOpen` : Boolean
-  - `totalTeam` : Integer
+  - `isOrder` : Boolean
+  - `isReservation` : Boolean
+  - `totalReservationNum` : Integer
   - `menuInfo` : [
 {
     `main` : [String],
@@ -78,6 +80,8 @@
 - **Response Success Example:**
 ```json
 {
+    "success" : true,
+    "message" : "야간 부스 저장 성공",
     "boothInfo": {
         "boothId" : , "d73c93e5-a7c3-490c-b558-5a9423d848e9"
         "boothName" : "소공 화이팅",
@@ -89,25 +93,25 @@
         "boothImage" : "sdkljfl",
         "location" : "jilsdfjlks",
         "isOpen" : true
+        "isOrder" : true
+        "isReservation" : true
         "menuInfo" : [
             {
                 "main" : ["매콤닭꼬치"],
                 "sub" : ["추억의 달고나"]
             }
         ]
-    },
-    "success" : true,
-    "message" : "야간 부스 저장 성공",    
+    }
 }
 
 ```
 - **Response failure Example:**
 ```json
 {
-    "boothInfo": {
-    },
     "success" : false,
-    "message" : "야간 부스 저장 시 DAO 저장 실패"
+    "message" : "야간 부스 저장 시 DAO 저장 실패",
+    "boothInfo": {
+    }
 }
 ```
 ### 3. Get Food Booth
@@ -131,6 +135,8 @@
 - **Response Success Example:**
 ```json
 {
+    "success" : true,
+    "message" : "푸드트럭 부스 저장 성공",
     "boothInfo": {
         "boothId" : , "d73c93e5-a7c3-490c-b558-5a9423d848e9"
         "boothName" : "타코야끼 화이팅",
@@ -142,18 +148,16 @@
         "boothImage" : "sdkljfl",
         "location" : "jilsdfjlks",
         "isOpen" : true
-    },
-    "success" : true,
-    "message" : "푸드트럭 부스 저장 성공",
+    }
 }
 ```
 - **Response failure Example:**
 ```json
 {
-    "boothInfo": {
-    },
     "success" : false,
     "message" : "푸드트럭 부스 저장 시 DAO 저장 실패"
+    "boothInfo": {
+    },
 }
 ```
 ### 4. Get All Booth
@@ -260,9 +264,9 @@
 - **Response failure Example:**
 ```json
 {
-    "boothInfo": {
-    },
     "success" : false,
     "message" : "부스 저장 시 DAO 저장 실패"
+    "boothInfo": {
+    },
 }
 ```
