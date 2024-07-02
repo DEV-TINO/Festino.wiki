@@ -214,43 +214,31 @@
     ]
     "nightBoothList" : [
         {
-                "boothInfo": {
-                "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
-                "boothName" : "소공 화이팅",
-                "adminCategory" : "야간 부스",
-                "adminName" : "소공 회장",
-                "openTime" : "17:00",
-                "closeTime" : "124:00",
-                "boothIntro" : "코딩 하는 학과입니다.",
-                "boothImage" : "sdkljfl",
-                "location" : "jilsdfjlks",
-                "isOpen" : true,
-                "menuInfo" : [
-                    {
-                        "main" : ["매콤닭꼬치"],
-                        "sub" : ["추억의 달고나"]
-                    }
-                ]
+            "boothInfo": {
+            "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
+            "boothName" : "소공 화이팅",
+            "adminCategory" : "야간 부스",
+            "adminName" : "소공 회장",
+            "openTime" : "17:00",
+            "closeTime" : "124:00",
+            "boothIntro" : "코딩 하는 학과입니다.",
+            "boothImage" : "sdkljfl",
+            "location" : "jilsdfjlks",
+            "isOpen" : true    
             }
         },
         {
-                "boothInfo": {
-                "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
-                "boothName" : "디자인",
-                "adminCategory" : "야간 부스",
-                "adminName" : "디자인 회장",
-                "openTime" : "17:00",
-                "closeTime" : "24:00",
-                "boothIntro" : "디자인 하는 학과입니다.",
-                "boothImage" : "sdkljfl",
-                "location" : "jilsdfjlks",
-                "isOpen" : true,
-                "menuInfo" : [
-                    {
-                        "main" : ["매콤닭꼬치"],
-                        "sub" : ["추억의 달고나"]
-                    }
-                ]        
+            "boothInfo": {
+            "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
+            "boothName" : "디자인",
+            "adminCategory" : "야간 부스",
+            "adminName" : "디자인 회장",
+            "openTime" : "17:00",
+            "closeTime" : "24:00",
+            "boothIntro" : "디자인 하는 학과입니다.",
+            "boothImage" : "sdkljfl",
+            "location" : "jilsdfjlks",
+            "isOpen" : true
             }    
         },          
         "..."
