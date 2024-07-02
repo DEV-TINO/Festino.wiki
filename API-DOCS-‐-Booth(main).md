@@ -94,6 +94,7 @@
         "isOpen" : true,
         "isOrder" : true,
         "isReservation" : true,
+        "totalReservationNum" : 3,
         "menuInfo" : [
             {
                 "main" : ["매콤닭꼬치"],
