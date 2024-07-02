@@ -30,7 +30,7 @@
         "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
         "boothName" : "산탁구 화이팅",
         "adminCategory" : "주간 부스",
-        "adminName" : "산탁구 회장"
+        "adminName" : "산탁구 회장",
         "openTime" : "10:00",
         "closeTime" : "17:00",
         "boothIntro" : "탁구 치는 동아리입니다.",
@@ -179,73 +179,92 @@
 - **Response Success Example:**
 ```json
 {
-    "success" : true,
-    "message" : "DAO 저장 성공",
-    "dayBoothList" : [
-        {
-            "boothInfo": {
-            "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
-            "boothName" : "산탁구 화이팅",
-            "adminCategory" : "주간 부스",
-            "adminName" : "산탁구 회장",
-            "openTime" : "10:00",
-            "closeTime" : "17:00",
-            "boothIntro" : "탁구 치는 동아리입니다.",
-            "boothImage" : "sdkljfl",
-            "location" : "jilsdfjlks",
-            "isOpen" : true
-            }
-        },
-        {
-            "boothInfo": {
-            "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
-            "boothName" : "간지",
-            "adminCategory" : "주간 부스",
-            "adminName" : "간지 회장",
-            "openTime" : "10:00",
-            "closeTime" : "17:00",
-            "boothIntro" : "춤추는 동아리입니다.",
-            "boothImage" : "sdkljfl",
-            "location" : "jilsdfjlks",
-            "isOpen" : true
-             }
-        },          
-        "..."
-    ]
-    "nightBoothList" : [
-        {
-            "boothInfo": {
-            "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
-            "boothName" : "소공 화이팅",
-            "adminCategory" : "야간 부스",
-            "adminName" : "소공 회장",
-            "openTime" : "17:00",
-            "closeTime" : "124:00",
-            "boothIntro" : "코딩 하는 학과입니다.",
-            "boothImage" : "sdkljfl",
-            "location" : "jilsdfjlks",
-            "isOpen" : true    
-            }
-        },
-        {
-            "boothInfo": {
-            "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
-            "boothName" : "디자인",
-            "adminCategory" : "야간 부스",
-            "adminName" : "디자인 회장",
-            "openTime" : "17:00",
-            "closeTime" : "24:00",
-            "boothIntro" : "디자인 하는 학과입니다.",
-            "boothImage" : "sdkljfl",
-            "location" : "jilsdfjlks",
-            "isOpen" : true
-            }    
-        },          
-        "..."
-    ] 
-    "..."
+    "boothInfo": {
+        "nightBoothInfo": [
+            {
+                "boothId": "ad7bf1ab-5079-46b3-9aac-aca5182c4ab6",
+                "boothName": "컴공 화이팅",
+                "adminCategory": "야간부스",
+                "adminName": "컴공",
+                "openTime": "08:00",
+                "closeTime": "14:00",
+                "boothIntro": "하이",
+                "boothImage": "Image",
+                "location": "123",
+                "isOpen": false
+            },
+            {
+                "boothId": "ad7bf1ab-5079-46b3-9aac-aca5182c4ab6",
+                "boothName": "컴공 화이팅",
+                "adminCategory": "야간부스",
+                "adminName": "컴공",
+                "openTime": "08:00",
+                "closeTime": "14:00",
+                "boothIntro": "하이",
+                "boothImage": "Image",
+                "location": "123",
+                "isOpen": false
+            },
+            "..."
+        ],
+        "dayBoothInfo": [
+            {
+                "boothId": "ad7bf1ab-5079-46b3-9aac-aca5182c4ab6",
+                "boothName": "산탁구 화이팅",
+                "adminCategory": "주간부스",
+                "adminName": "산탁구",
+                "openTime": "08:00",
+                "closeTime": "14:00",
+                "boothIntro": "하이",
+                "boothImage": "Image",
+                "location": "123",
+                "isOpen": false
+            },
+            {
+                "boothId": "ad7bf1ab-5079-46b3-9aac-aca5182c4ab6",
+                "boothName": "간지 화이팅",
+                "adminCategory": "주간부스",
+                "adminName": "간지",
+                "openTime": "08:00",
+                "closeTime": "14:00",
+                "boothIntro": "하이",
+                "boothImage": "Image",
+                "location": "123",
+                "isOpen": false
+            },
+            "..."
+        ],
+        "foodBoothList": [
+            {
+                "boothId": "688a5672-b7be-427f-b33c-8356ced9955b",
+                "boothName": "타코야끼 화이팅",
+                "adminCategory": "주간부스",
+                "adminName": "문어",
+                "openTime": "08:00",
+                "closeTime": "14:00",
+                "boothIntro": "하이",
+                "boothImage": "Image",
+                "location": "123",
+                "isOpen": false
+            },
+            {
+                "boothId": "ad7bf1ab-5079-46b3-9aac-aca5182c4ab6",
+                "boothName": "카페 화이팅",
+                "adminCategory": "주간부스",
+                "adminName": "원두",
+                "openTime": "08:00",
+                "closeTime": "14:00",
+                "boothIntro": "하이",
+                "boothImage": "Image",
+                "location": "123",
+                "isOpen": false
+            },
+            "..."
+        ]
+    },
+    "success": true,
+    "message": "전체 부스 저장 성공"
 }
-
 ```
 - **Response failure Example:**
 ```json
