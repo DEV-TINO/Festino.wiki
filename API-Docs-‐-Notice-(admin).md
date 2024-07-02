@@ -151,7 +151,8 @@
     "title" : "제목",
     "writerName" : "저자",
     "imageUrl" : "image.png",
-    "content" : "수정"
+    "content" : "수정",
+    "isPin" : true
 }
 ```
 - **Response:**
