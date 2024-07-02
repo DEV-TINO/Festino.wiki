@@ -18,7 +18,7 @@
     - `content`: String
     - `isPin`: Boolean
     - `updateAt`: LocalDateTime
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "success": true,
@@ -33,6 +33,9 @@
         "updateAt": "2024-06-26T14:01:46.129361"
     }
 }
+```
+- **Response Fail Example:**
+```json
 ```
 ### 2.Get All Notice
 **\- 공지사항 전체 조회**
@@ -50,7 +53,7 @@
     - `content`: String
     - `isPin`: Boolean
     - `updateAt`: LocalDateTime
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "success": true,
@@ -77,6 +80,9 @@
     ]
 }
 ```
+- **Response Fail Example:**
+```json
+```
 ### 3.Save Notice
 **\- 공지사항 저장**
 - **Endpoint:** `/admin/notice`
@@ -101,13 +107,16 @@
   - `success`: Boolean
   - `message`: String
   - `noticeId`: UUID (unique)
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "success": true,
     "message": "공지사항 저장 성공",
     "noticeId": "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff"
 }
+```
+- **Response Fail Example:**
+```json
 ```
 ### 4.Update Notice
 **\- 공지사항 수정**
@@ -134,13 +143,16 @@
   - `success`: Boolean
   - `message`: String
   - `noticeId`: UUID (unique)
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "noticeId": "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff",
     "success": true,
     "message": "공지사항 수정 성공"
 }
+```
+- **Response Fail Example:**
+```json
 ```
 ### 5.Update Notice Pin
 **\- 공지사항 pin 수정**
@@ -161,7 +173,7 @@
   - `success`: Boolean
   - `message`: String
 
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "success": true,
@@ -171,6 +183,9 @@
         "isPin": false
     }
 }
+```
+- **Response Fail Example:**
+```json
 ```
 ### 6.Update Notice
 **\- 공지사항 삭제**
