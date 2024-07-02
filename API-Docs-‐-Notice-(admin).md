@@ -36,6 +36,11 @@
 ```
 - **Response Fail Example:**
 ```json
+{
+    "success": false,
+    "message": "공지사항 조회 시 DAO 검색 실패",
+    "noticeInfo": null
+}
 ```
 ### 2.Get All Notice
 **\- 공지사항 전체 조회**
@@ -82,6 +87,11 @@
 ```
 - **Response Fail Example:**
 ```json
+{
+    "success": false,
+    "message": "공지사항 전체 조회 시 DAO 검색 실패",
+    "noticeList": null
+}
 ```
 ### 3.Save Notice
 **\- 공지사항 저장**
@@ -117,6 +127,11 @@
 ```
 - **Response Fail Example:**
 ```json
+{
+    "success": false,
+    "message": "공지사항 저장 시 DAO 생성 실패",
+    "noticeId": null
+}
 ```
 ### 4.Update Notice
 **\- 공지사항 수정**
@@ -153,6 +168,11 @@
 ```
 - **Response Fail Example:**
 ```json
+{
+    "success": false,
+    "message": "공지사항 수정 시 DAO 검색 실패",
+    "noticeId": null
+}
 ```
 ### 5.Update Notice Pin
 **\- 공지사항 pin 수정**
@@ -186,6 +206,11 @@
 ```
 - **Response Fail Example:**
 ```json
+{
+    "success": false,
+    "message": "공지사항 pin 수정 시 DAO 검색 실패",
+    "noticeId": null
+}
 ```
 ### 6.Update Notice
 **\- 공지사항 삭제**
