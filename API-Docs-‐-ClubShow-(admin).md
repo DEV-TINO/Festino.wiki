@@ -18,7 +18,7 @@
     - `showEndTime` : String
     - `isShowing` : Boolean
     - `clubImage` : String
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "clubInfo": {
@@ -32,6 +32,14 @@
     },
     "success": true,
     "message": "동아리 공연 조회 성공"
+}
+```
+- **Response Fail Example:**
+```json
+{
+    "clubInfo": null,
+    "success": false,
+    "message": "동아리 공연 조회 시 DAO 검색 실패"
 }
 ```
 ### 2.Get All ClubShow
@@ -50,7 +58,7 @@
     - `showEndTime` : String
     - `isShowing` : Boolean
     - `clubImage` : String
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "clubList": [
@@ -77,6 +85,14 @@
     "message": "동아리 공연 전체 조회 성공"
 }
 ```
+- **Response Fail Example:**
+```json
+{
+    "clubList": null,
+    "success": false,
+    "message": "동아리 공연 전체 조회 시 DAO 검색 실패"
+}
+```
 ### 3.Save ClubShow
 **\- 동아리 공연 저장**
 - **Endpoint:** `/admin/club/show`
@@ -101,12 +117,20 @@
   - `success`: Boolean
   - `message`: String
   - `clubId` : UUID (unique)
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "success": true,
     "message": "동아리 공연 저장 성공",
     "clubId": "ff2aefc0-072e-4278-b00d-b96beebacc96"
+}
+```
+- **Response Fail Example:**
+```json
+{
+    "success": false,
+    "message": "동아리 공연 저장 시 DAO 생성 실패",
+    "clubId": null
 }
 ```
 ### 4.Update ClubShow
@@ -135,12 +159,20 @@
   - `success`: Boolean
   - `message`: String
   - `clubId` : UUID (unique)
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "success": true,
     "clubId": "c1666f4c-fef5-45c2-9180-105e6ed537f2",
     "message": "동아리 공연 수정 성공"
+}
+```
+- **Response Fail Example:**
+```json
+{
+    "success": false,
+    "clubId": null,
+    "message": "동아리 공연 수정 시 DAO 검색 실패"
 }
 ```
 ### 5.Delete ClubShow
@@ -158,10 +190,17 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "success": true,
     "message": "동아리 공연 삭제 성공"
+}
+```
+- **Response Fail Example:**
+```json
+{
+    "success": false,
+    "message": "동아리 공연 삭제 시 DAO 검색 실패"
 }
 ```
