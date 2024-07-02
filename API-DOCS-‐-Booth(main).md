@@ -37,7 +37,7 @@
         "boothImage" : "sdkljfl",
         "location" : "jilsdfjlks",
         "isOpen" : true
-    },
+    }
 }
 ```
 - **Response failure Example:**
