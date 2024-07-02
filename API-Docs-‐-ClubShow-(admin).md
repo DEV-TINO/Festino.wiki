@@ -10,12 +10,13 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `clubInfo`: Club (clubId, clubName, showDate, showStartTime, showEndTime, clubImage) 
+  - `clubInfo`: Club (clubId, clubName, showDate, showStartTime, showEndTime, isShowing, clubImage) 
     - `clubId` : UUID (unique)
     - `clubName` : String
     - `showDate` : String
     - `showStartTime` : String
     - `showEndTime` : String
+    - `isShowing` : Boolean
     - `clubImage` : String
 - **Response Example:**
 ```json
@@ -26,6 +27,7 @@
         "showDate": "000",
         "showStartTime": "18:30",
         "showEndTime": "19:30",
+        "isShowing": true,
         "clubImage": "clubImage.png",
         "createAt": "2024-07-01T18:04:43.6352831",
         "updateAt": "2024-07-01T18:04:43.6352831"
@@ -42,12 +44,13 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `clubList`: Club (clubId, clubName, showDate, showStartTime, showEndTime, clubImage) 
+  - `clubList`: Club (clubId, clubName, showDate, showStartTime, showEndTime, isShowing, clubImage) 
     - `clubId` : UUID (unique)
     - `clubName` : String
     - `showDate` : String
     - `showStartTime` : String
     - `showEndTime` : String
+    - `isShowing` : Boolean
     - `clubImage` : String
 - **Response Example:**
 ```json
@@ -59,6 +62,7 @@
             "showDate": "000",
             "showStartTime": "18:30",
             "showEndTime": "19:30",
+            "isShowing": true,
             "clubImage": "clubImage.png",
             "createAt": "2024-07-01T18:04:34.035001",
             "updateAt": "2024-07-01T18:04:34.035001"
@@ -69,6 +73,7 @@
             "showDate": "000",
             "showStartTime": "18:30",
             "showEndTime": "19:30",
+            "isShowing": false,
             "clubImage": "clubImage.png",
             "createAt": "2024-07-01T18:04:34.035001",
             "updateAt": "2024-07-01T18:04:34.035001"
