@@ -28,9 +28,7 @@
         "showStartTime": "18:30",
         "showEndTime": "19:30",
         "isShowing": true,
-        "clubImage": "clubImage.png",
-        "createAt": "2024-07-01T18:04:43.6352831",
-        "updateAt": "2024-07-01T18:04:43.6352831"
+        "clubImage": "clubImage.png"
     },
     "success": true,
     "message": "동아리 공연 조회 성공"
@@ -63,9 +61,7 @@
             "showStartTime": "18:30",
             "showEndTime": "19:30",
             "isShowing": true,
-            "clubImage": "clubImage.png",
-            "createAt": "2024-07-01T18:04:34.035001",
-            "updateAt": "2024-07-01T18:04:34.035001"
+            "clubImage": "clubImage.png"
         },
         {
             "clubId": "c1666f4c-fef5-45c2-9180-105e6ed537f2",
@@ -74,9 +70,7 @@
             "showStartTime": "18:30",
             "showEndTime": "19:30",
             "isShowing": false,
-            "clubImage": "clubImage.png",
-            "createAt": "2024-07-01T18:04:34.035001",
-            "updateAt": "2024-07-01T18:04:34.035001"
+            "clubImage": "clubImage.png"
         }
     ],
     "success": true,
