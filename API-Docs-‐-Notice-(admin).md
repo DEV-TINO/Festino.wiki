@@ -187,9 +187,17 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-- **Response Example:**
+- **Response Success Example:**
 ```json
 {
     "success": true,
-    "message": "공지사항 수정 성공"
+    "message": "공지사항 삭제 성공"
 }
+```
+- **Response Fail Example:**
+```json
+{
+    "success": false,
+    "message": "공지사항 삭제 시 DAO 검색 실패"
+}
+```
