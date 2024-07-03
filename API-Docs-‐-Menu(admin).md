@@ -18,7 +18,7 @@
     "boothId" : "f7a1d557-8fdd-4173-a635-5735e98514cf",
     "menuName" : "소떡소떡",
     "menuImage" : "사진",
-    "menuDescription" : "김김태건",
+    "menuDescription" : "김김태건바부",
     "menuPrice" : 5000,
     "isSoldOut" : false
 }
@@ -44,6 +44,7 @@
     "menuId": null
 }
 ```
+
 
 ### 2. Update Menu
 **\- 메뉴 수정**
@@ -92,6 +93,7 @@
 }
 ```
 
+
 ### 3. Delete Menu
 **\- 메뉴 삭제**
 
@@ -123,5 +125,108 @@
 {
     "success": false,
     "message": "메뉴 삭제 시 DAO 검색 실패",
+}
+```
+
+
+### 4. Get Menu
+**\- 메뉴 조회**
+
+- **Endpoint:** `/admin/menu/{menuId}`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `menuInfo` : Menu(menuId, menuName, menuPrice, menuDescription, menuImage, isSoldOut)
+      - `menuId`: UUID (unique)
+      - `menuName`: String
+      - `menuPrice`: Integer
+      - `menuDescription`: String
+      - `menuImage`: String
+      - `isSoldOut`: Boolean
+- **Response Example:**
+- Response Success Example
+```json
+{
+    "menuInfo": {
+ 	   "menuId": "ez8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+ 	   "menuName" : "소떡소떡",
+ 	   "menuPrice" : 7000,
+ 	   "menuDescription" : "이건 김태건소떡",
+ 	   "menuImage" : "사진",
+ 	   "isSoldOut" : true
+    },
+    "success": true,
+    "message": "메뉴 조회 성공"
+}
+```
+- Response Failure Example
+```json
+{
+    "menuInfo": null,
+    "success": false,
+    "message": "메뉴 조회 시 DAO 검색 실패"
+}
+```
+
+### 4. Get Menu All
+**\- 메뉴 전체 조회**
+
+- **Endpoint:** `/admin/menu/all/booth/{boothId}`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `menus` : Menu(menuId, menuName, menuPrice, menuDescription, menuImage, isSoldOut)
+      - `menuId`: UUID (unique)
+      - `menuName`: String
+      - `menuPrice`: Integer
+      - `menuDescription`: String
+      - `menuImage`: String
+      - `isSoldOut`: Boolean
+- **Response Example:**
+- Response Success Example
+```json
+{
+    "menus": [
+        {
+            "menuId": "cb2a2f3b-4aaf-4d63-8195-2576fd2ebf47",
+            "menuName": "소떡소떡",
+            "menuImage": "사진1",
+            "menuDescription": "이건 맛있다!",
+            "menuPrice": 7000,
+            "isSoldOut": true
+        },
+        {
+            "menuId": "32f6158e-38fb-4cdf-9cd4-39f870e125d2",
+            "menuName": "피자",
+            "menuImage": "사진2",
+            "menuDescription": "피자 먹고싶다",
+            "menuPrice": 20000,
+            "isSoldOut": false
+        },
+        {
+            "menuId": "d7cdc29e-46e0-4c11-ab05-55ffa2f5c604",
+            "menuName": "육회",
+            "menuImage": "사진3",
+            "menuDescription": "육회가 진짜 맛있는데,,",
+            "menuPrice": 15000,
+            "isSoldOut": true
+        }
+        "..."
+    ],
+    "success": true,
+    "message": "메뉴 전체조회 성공"
+}
+```
+```
+- Response Failure Example
+```json
+{
+    "menus": null,
+    "success": false,
+    "message": "메뉴 전체조회 DAO 검색 실패"
 }
 ```
