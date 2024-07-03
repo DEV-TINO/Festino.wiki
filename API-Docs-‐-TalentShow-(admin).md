@@ -210,3 +210,32 @@
     "message": "연예인 공연 수정 시 DAO 검색 실패"
 }
 ```
+### 5.Delete ClubShow
+**\- 연예인 공연 삭제**
+- **Endpoint:** `/admin/talent/show`
+- **Method:** `DELETE`
+- **Request:**
+    - `talentId`: UUID (unique)
+- **Request Example:**
+```json
+{
+    "talentId" : "246ef5a7-e6a6-47ff-8a82-5ad2aa5b4db5"
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+- **Response success Example:**
+```json
+{
+    "success": true,
+    "message": "연예인 공연 삭제 성공"
+}
+```
+- **Response fail Example:**
+```json
+{
+    "success": false,
+    "message": "연예인 공연 삭제 시 DAO 검색 실패"
+}
+```
