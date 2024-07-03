@@ -11,7 +11,7 @@
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
-    - `menuList`: List<MenuInfoDTO>
+    - `menuInfo`: List<MenuInfoDTO>
         - `menuName`: String
         - `menuPrice`: Integer
         - `menuCount`: Integer
@@ -70,7 +70,7 @@
         {
             "tableNum": 5,
             "createAt": "2024-07-03T20:49:54.217679",
-            "menuInfoDTOList": [
+            "menuInfo": [
                 {
                     "menuName": "치즈닭꼬치",
                     "menuPrice": 1000,
