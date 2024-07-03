@@ -99,46 +99,56 @@
 ### 3.Save ClubShow
 **\- 연예인 공연 저장**
 - **Endpoint:** `/admin/talent/show`
-- **Method:** `GET`
-- **Request:** None
-- **Response:**
-  - `success`: Boolean
-  - `message`: String
-  - `talentInfo`: Talent (talentId, talenName, showDate, showStartTime, showEndTime, talentImage, musicList)  
-    - `talentId` : UUID (unique)
+- **Method:** `POST`
+- **Request:**
     - `talentName` : String
+    - `talentImage` : String
     - `showDate` : String
     - `showStartTime` : String
     - `showEndTime` : String
-    - `talentImage` : String
     - `musicList` : Music (title, image, youtubeLink)
       - `title` : String
       - `image` : String
       - `youtubeLink` : String
-- **Response Example:**
+- **Request Example:**
 ```json
 {
-    "talentInfo": {
-        "talentId": "bed7ba3c-0e94-4cc6-9d66-1c85d0a5c7ca",
-        "talentName": "개발동아리",
-        "showDate": "000",
-        "showStartTime": "18:30",
-        "showEndTime": "19:30",
-        "talentImage": "talentImage.png"
-        "musicList": [
-            {
-                "title" : "Lext Level"
-                "image" : "zespri.png"
-                "youtubeLink" : "https://www.youtube.com/watch?v=FVSsFDzLNLA"
-            },
-            {
-                "title" : "Lext Level"
-                "image" : "zespri.png"
-                "youtubeLink" : "https://www.youtube.com/watch?v=FVSsFDzLNLA"
-            }
-        ]
-    },
+    "talentName" : "NMIXX",
+    "talentImage" : "nmixx.png",
+    "showDate" : "2024/09/11",
+    "showStartTime" : "19:00",
+    "showEndTime" : "19:30",
+    "musicList" : [
+        {
+            "title" : "Roller Coaster",
+            "image" : "rollerCoaster.png",
+            "youtubeLink" : "https://youtu.be/fqBAzCH4-9g?si=smYyb-g4DYOxyVUX"
+        },
+        {
+            "title" : "DASH",
+            "image" : "dash.png",
+            "youtubeLink" : "https://youtu.be/7UecFm_bSTU?si=0GSWMLQXWF9EMCxk"
+        }
+    ]    
+}
+```
+- **Response:**
+  - `talentId`: UUID (unique)
+  - `success`: Boolean
+  - `message`: String
+- **Response success Example:**
+```json
+{
+    "talentId": "fdb46322-0782-4b86-a284-19af1b8439a5",
     "success": true,
-    "message": "동아리 공연 조회 성공"
+    "message": "연예인 공연 저장 성공"
+}
+```
+- **Response fail Example:**
+```json
+{
+    "talentId": null,
+    "success": false,
+    "message": "연예인 공연 저장 시 DAO 생성 실패"
 }
 ```
