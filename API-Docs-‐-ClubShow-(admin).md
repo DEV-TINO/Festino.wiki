@@ -22,13 +22,13 @@
 ```json
 {
     "clubInfo": {
-        "clubId": "bed7ba3c-0e94-4cc6-9d66-1c85d0a5c7ca",
-        "clubName": "개발동아리",
-        "showDate": "000",
-        "showStartTime": "18:30",
-        "showEndTime": "19:30",
-        "isShowing": true,
-        "clubImage": "clubImage.png"
+        "clubId": "db06eb62-2131-4aa8-8dfe-2fd74102eecb",
+        "clubName": "Feel",
+        "showDate": "2024/09/10",
+        "showStartTime": "18:00",
+        "showEndTime": "19:00",
+        "isShowing": false,
+        "clubImage": "image.png"
     },
     "success": true,
     "message": "동아리 공연 조회 성공"
@@ -63,22 +63,22 @@
 {
     "clubList": [
         {
-            "clubId": "c1666f4c-fef5-45c2-9180-105e6ed537f2",
-            "clubName": "개발동아리",
-            "showDate": "000",
-            "showStartTime": "18:30",
-            "showEndTime": "19:30",
-            "isShowing": true,
+            "clubId": "8a7567f8-c83b-45b1-8420-34a6d54e6dc7",
+            "clubName": "소리새",
+            "showDate": "2024/09/11",
+            "showStartTime": "17:30",
+            "showEndTime": "18:00",
+            "isShowing": false,
             "clubImage": "clubImage.png"
         },
         {
-            "clubId": "c1666f4c-fef5-45c2-9180-105e6ed537f2",
-            "clubName": "개발동아리",
-            "showDate": "000",
-            "showStartTime": "18:30",
-            "showEndTime": "19:30",
-            "isShowing": false,
-            "clubImage": "clubImage.png"
+            "clubId": "a7e9f60b-6a01-47fc-80fc-a25a99f1e266",
+            "clubName": "Feel",
+            "showDate": "2024/09/10",
+            "showStartTime": "18:00",
+            "showEndTime": "19:00",
+            "isShowing": true,
+            "clubImage": "image.png"
         }
     ],
     "success": true,
@@ -106,8 +106,8 @@
 - **Request Example:**
 ```json
 {
-    "clubName" : "개발동아리",
-    "showDate" : "000",
+    "clubName" : "소리새",
+    "showDate" : "2024/09/11",
     "showStartTime" : "18:30",
     "showEndTime" : "19:30",
     "clubImage" : "clubImage.png"
@@ -121,8 +121,8 @@
 ```json
 {
     "success": true,
-    "message": "동아리 공연 저장 성공",
-    "clubId": "ff2aefc0-072e-4278-b00d-b96beebacc96"
+    "clubId": "a7e9f60b-6a01-47fc-80fc-a25a99f1e266",
+    "message": "동아리 공연 저장 성공"
 }
 ```
 - **Response Fail Example:**
@@ -147,9 +147,9 @@
 - **Request Example:**
 ```json
 {
-    "clubId": "c1666f4c-fef5-45c2-9180-105e6ed537f2",
-    "clubName" : "수정된 동아리명",
-    "showDate" : "111",
+    "clubId": "a7e9f60b-6a01-47fc-80fc-a25a99f1e266",
+    "clubName" : "Feel",
+    "showDate" : "2024/09/10",
     "showStartTime" : "18:00",
     "showEndTime" : "19:00",
     "clubImage" : "image.png"
@@ -163,7 +163,7 @@
 ```json
 {
     "success": true,
-    "clubId": "c1666f4c-fef5-45c2-9180-105e6ed537f2",
+    "clubId": "a7e9f60b-6a01-47fc-80fc-a25a99f1e266",
     "message": "동아리 공연 수정 성공"
 }
 ```
