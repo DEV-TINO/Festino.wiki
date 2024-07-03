@@ -37,7 +37,7 @@
 {
     "orderId": "00000000-0000-0000-000000000000",
     "success": false,
-    "message": "already reservation exist"
+    "message": "order failure"
 }
 ```
 
