@@ -60,50 +60,60 @@
 ```
 ### 2.Get ClubShow All
 **\- 연예인 공연 전체 조회**
-- **Endpoint:** `/admin/talent/{talentId}`
+- **Endpoint:** `/admin/talent/show/all`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `talentList`: Talent (talentId, talenName, showDate, showStartTime, showEndTime, talentImage, musicList)  
+  - `talentList`: Talent (talentId, talenName, talentImage, showDate, showStartTime, showEndTime, isShowing, musicList)  
     - `talentId` : UUID (unique)
     - `talentName` : String
+    - `talentImage` : String
     - `showDate` : String
     - `showStartTime` : String
     - `showEndTime` : String
-    - `talentImage` : String
+    - `isShowing` : true
     - `musicList` : Music (title, image, youtubeLink)
       - `title` : String
       - `image` : String
       - `youtubeLink` : String
-- **Response Example:**
+- **Response success Example:**
 ```json
 {
+    "success": true,
+    "message": "연예인 공연 전체 조회 성공",
     "talentList": [
         {
-            "talentId": "bed7ba3c-0e94-4cc6-9d66-1c85d0a5c7ca",
-            "talentName": "에스파",
-            "showDate": "000",
-            "showStartTime": "18:30",
+            "talentId": "5bd11677-aaf3-4b28-b388-9a6cc13915c3",
+            "talentName": "NMIXX",
+            "talentImage": "nmixx.png",
+            "showDate": "2024/09/11",
+            "showStartTime": "19:00",
             "showEndTime": "19:30",
-            "talentImage": "talentImage.png",
+            "isShowing": false,
             "musicList": [
                 {
-                    "title" : "Lext Level"
-                    "image" : "zespri.png"
-                    "youtubeLink" : "https://www.youtube.com/watch?v=FVSsFDzLNLA"
+                    "title": "Roller Coaster",
+                    "image": "rollerCoaster.png",
+                    "youtubeLink": "https://youtu.be/fqBAzCH4-9g?si=smYyb-g4DYOxyVUX"
                 },
                 {
-                    "title" : "Lext Level"
-                    "image" : "zespri.png"
-                    "youtubeLink" : "https://www.youtube.com/watch?v=FVSsFDzLNLA"
+                    "title": "DASH",
+                    "image": "dash.png",
+                    "youtubeLink": "https://youtu.be/7UecFm_bSTU?si=0GSWMLQXWF9EMCxk"
                 }
             ]
         }
     ]
-    "success": true,
-    "message": "동아리 공연 조회 성공"
+}
+```
+- **Response fail Example:**
+```json
+{
+    "success": false,
+    "message": "연예인 공연 전체 조회 시 DAO 검색 실패",
+    "talentList": null
 }
 ```
 ### 3.Save ClubShow
