@@ -83,7 +83,7 @@
                 }
             ],
             "totalPrice": 9000
-        },
+        }
     ],
     "message": "exist order history"
 }
