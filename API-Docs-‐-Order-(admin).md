@@ -84,11 +84,77 @@
 ```
 
 ### 3.Get All Orders
-**\- *전체 주문조회*
+**\- 전체 주문조회**
 - **Endpoint:** `/admin/booth/{boothId}/order`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - ``: 
+  - `orders`: Order (orderId, orderType, tableNum, userName, phoneNum, menuInfo)
+    - `orderId`: UUID
+    - `orderType` : String
+    - `tableNum`: Integer
+    - `userName`: String
+    - `phoneNum`: String
+    - `totalPrice`: Integer
+    - `menuInfo`: Menu (menuName, menuPrice, menuCount)
+      - `menuName`: String
+      - `menuCount`: Integer
+      - `menuPrice`: Integer
+
+### 4.Get Waiting-deposit Orders
+**\- 입금대기 주문조회**
+- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `orders`: Order (orderId, tableNum, userName, phoneNum, menuInfo)
+    - `orderId`: UUID
+    - `tableNum`: Integer
+    - `userName`: String
+    - `phoneNum`: String
+    - `totalPrice`: Integer
+    - `menuInfo`: Menu (menuName, menuPrice, menuCount)
+      - `menuName`: String
+      - `menuCount`: Integer
+      - `menuPrice`: Integer
+
+### 5.Get Cooking Orders
+**\- 조리중 주문조회**
+- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `menus` : Menu (menuName, tableCount, totalRemainCount, cooks)
+    - `menuName` : String
+    - `tableCount` : Integer
+    - `totalRemainCount` : Integer
+    - `cooks` : Cook (cookId, tableNum, totalCount, servedCount)
+      - `cookId` : UUID (unique)
+      - `tableNum` : Integer
+      - `totalCount` : Integer
+      - `servedCount` : Integer
+
+### 6.Get Finished Orders
+**\- 조리완료 주문조회**
+- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `orders`: Order (orderId, tableNum, userName, phoneNum, menuInfo)
+    - `orderId`: UUID
+    - `tableNum`: Integer
+    - `userName`: String
+    - `phoneNum`: String
+    - `totalPrice`: Integer
+    - `menuInfo`: Menu (menuName, menuPrice, menuCount)
+      - `menuName`: String
+      - `menuCount`: Integer
+      - `menuPrice`: Integer
