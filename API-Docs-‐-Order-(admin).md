@@ -1,1 +1,94 @@
-.
+# API Documentation
+
+## Endpoints
+
+### 1.
+**\- 테이블 주문 현황**
+- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `orders`: Order (orderId, tableNum, servedCount, totalCount)
+    - `orderId`: UUID
+    - `tableNum`: Integer
+    - `servedCount`: Integer
+    - `totalCount`: Integer
+- **Response Success Example:**
+```json
+{
+    "success" : true,
+    "message" : "테이블 주문 현황 조회 성공",
+    "orders" : [
+        {
+            "orderId" : "30905ac5-91ae-47c8-ab10-287f684111c4",
+            "tableNum" : 5,
+            "servedCount" : 4,
+            "totalCount" : 7
+        },
+        {
+            "orderId" : "30905ac5-91ae-47c8-ab10-287f684111c4",
+            "tableNum" : 5,
+            "servedCount" : 8,
+            "totalCount" : 10
+        }
+    ]
+}
+```
+
+### 2.Get Order Detail
+**\- 주문내역 상세보기**
+- **Endpoint:** `/admin/booth/{boothId}/order/detail`
+- **Method:** `GET`
+- **Request:**
+  - `orderId`: UUID (unique)
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `orderInfo` Order (orderId, tableNum, userName, phoneNum, totalPrice, menuInfo)
+    - `orderId`: UUID
+    - `tableNum`: Integer
+    - `userName`: String
+    - `phoneNum`: String
+    - `totalPrice`: Integer
+    - `menuInfo`: Menu (menuName, menuPrice, menuCount)
+      - `menuName`: String
+      - `menuCount`: Integer
+      - `menuPrice`: Integer
+- **Response Success Example:**
+```json
+{
+    "success" : true,
+    "message" : "주문내역 상세보기 조회 성공",
+    "orderInfo" : {
+        "orderId" : "30905ac5-91ae-47c8-ab10-287f684111c4",
+        "tableNum" : 5,
+        "userName" : "김예린",
+        "phoneNum" : "010-1234-5678",
+        "totalPrice" : 21000,
+        "menuInfo" : [
+            {
+                "menuName" : "치즈닭꼬치",
+                "menuCount" : 3,
+                "menuPrice" : 12000
+            },
+            {
+                "menuName" : "콘치즈",
+                "menuCount" : 1,
+                "menuPrice" : 9000
+            }             
+        ]
+    }
+}
+```
+
+### 3.
+**\- **
+- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - ``: 
