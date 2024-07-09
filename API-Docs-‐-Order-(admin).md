@@ -2,7 +2,7 @@
 
 ## Endpoints
 
-### 1.
+### 1.Get All Simple Orders
 **\- 테이블 주문 현황**
 - **Endpoint:** `/admin/booth/{boothId}/order`
 - **Method:** `GET`
@@ -46,8 +46,9 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orderInfo` Order (orderId, tableNum, userName, phoneNum, totalPrice, menuInfo)
+  - `orderInfo` Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuInfo)
     - `orderId`: UUID
+    - `orderNum` : Integer
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
@@ -63,6 +64,7 @@
     "message" : "주문내역 상세보기 조회 성공",
     "orderInfo" : {
         "orderId" : "30905ac5-91ae-47c8-ab10-287f684111c4",
+        "orderNum" : 78,
         "tableNum" : 5,
         "userName" : "김예린",
         "phoneNum" : "010-1234-5678",
@@ -91,9 +93,10 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orders`: Order (orderId, orderType, tableNum, userName, phoneNum, menuInfo)
+  - `orders`: Order (orderId, orderType, orderNum, tableNum, userName, phoneNum, menuInfo)
     - `orderId`: UUID
     - `orderType` : String
+    - `orderNum` : Integer
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
@@ -111,8 +114,9 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orders`: Order (orderId, tableNum, userName, phoneNum, menuInfo)
+  - `orders`: Order (orderId, orderNum, tableNum, userName, phoneNum, menuInfo)
     - `orderId`: UUID
+    - `orderNum` : Integer
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
@@ -148,8 +152,9 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orders`: Order (orderId, tableNum, userName, phoneNum, menuInfo)
+  - `orders`: Order (orderId, orderNum, tableNum, userName, phoneNum, menuInfo)
     - `orderId`: UUID
+    - `orderNum` : Integer
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
@@ -158,3 +163,44 @@
       - `menuName`: String
       - `menuCount`: Integer
       - `menuPrice`: Integer
+
+### 7.Get Real-time Orders
+**\- 실시간 주문조회**
+- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `realTImeInfo` : RealTimeInfo(waitDepositOrders, cookingMenus, finishedOrders)
+    - `waitDepositOrders` : Order (orderId, orderNum, tableNum, userName, phoneNum, menuInfo)
+      - `orderId`: UUID
+      - `orderNum` : Integer
+      - `tableNum`: Integer
+      - `userName`: String
+      - `phoneNum`: String
+      - `totalPrice`: Integer
+      - `menuInfo`: Menu (menuName, menuPrice, menuCount)
+        - `menuName`: String
+        - `menuCount`: Integer
+        - `menuPrice`: Integer
+    - `cookingMenus` : Menu (menuName, tableCount, totalRemainCount, cooks)
+      - `menuName` : String
+      - `tableCount` : Integer
+      - `totalRemainCount` : Integer
+      - `cooks` : Cook (cookId, tableNum, totalCount, servedCount)
+        - `cookId` : UUID (unique)
+        - `tableNum` : Integer
+        - `totalCount` : Integer
+        - `servedCount` : Integer
+    - `finishedOrders` : Order (orderId, orderNum, tableNum, userName, phoneNum, menuInfo)
+      - `orderId`: UUID
+      - `orderNum` : Integer
+      - `tableNum`: Integer
+      - `userName`: String
+      - `phoneNum`: String
+      - `totalPrice`: Integer
+      - `menuInfo`: Menu (menuName, menuPrice, menuCount)
+        - `menuName`: String
+        - `menuCount`: Integer
+        - `menuPrice`: Integer
