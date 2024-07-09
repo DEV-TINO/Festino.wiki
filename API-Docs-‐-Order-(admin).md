@@ -10,8 +10,9 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orders`: Order (orderId, tableNum, servedCount, totalCount)
+  - `orders`: Order (orderId, orderType, tableNum, servedCount, totalCount)
     - `orderId`: UUID
+    - `orderType` : String
     - `tableNum`: Integer
     - `servedCount`: Integer
     - `totalCount`: Integer
@@ -204,3 +205,43 @@
         - `menuName`: String
         - `menuCount`: Integer
         - `menuPrice`: Integer
+
+### 8.Update isDeposit
+**\- 입금 확인**
+- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Method:** `PUT`
+- **Request:**
+  - `orderId` : UUID (unique)
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `depositInfo` : DepositInfo (orderId, isDeposit)
+    - `orderId` : UUID (unique)
+    - `isDeposit` : Boolean
+
+### 9.Update Cook isEnd
+**\- Cook 조리 완료**
+- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Method:** `PUT`
+- **Request:**
+  - `cookId` : UUID (unique)
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `endInfo` : EndInfo (cookId, isEnd)
+    - `cookId` : UUID (unique)
+    - `isEnd` : Boolean
+
+### 10.Update Order Finished
+**\- Order 조리 완료**
+- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Method:** `PUT`
+- **Request:**
+  - `orderId` : UUID (unique)
+  - `orderType` : String
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `orderTypeInfo` : OrderTypeInfo (orderId, orderType)
+    - `orderId` : UUID (unique)
+    - `orderType` : String
