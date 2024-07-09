@@ -83,8 +83,8 @@
 }
 ```
 
-### 3.
-**\- **
+### 3.Get All Orders
+**\- *전체 주문조회*
 - **Endpoint:** `/admin/booth/{boothId}/order`
 - **Method:** `GET`
 - **Request:** None
