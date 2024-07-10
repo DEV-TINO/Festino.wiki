@@ -265,7 +265,6 @@
     "message": "메뉴 전체조회 성공"
 }
 ```
-```
 - Response Failure Example
 ```json
 {
