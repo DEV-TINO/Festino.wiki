@@ -155,8 +155,62 @@
 }
 ```
 
+### 4. Get DayBooth All
+**\- 주간부스 전체 조회**
 
-### 4. Save FoodBooth
+- **Endpoint:** `/admin/booth/day/all`
+- **Method:** `GET`
+- **Request:** : None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, isOpen)
+      - `boothId`: UUID (unique)
+      - `boothName`: String
+      - `adminCategory`: String
+      - `adminName`: String
+      - `openTime`: String
+      - `closeTime`: String
+      - `isOpen`: Boolean
+- **Response Example:**
+- 성공
+```json
+{
+    "success": true,
+    "message": "주간부스 전체조회 성공",
+    "boothList": [
+        {
+            "boothId": "688a5672-b7be-427f-b33c-8356ced9955b",
+            "adminCategory": "주간부스",
+            "adminName": "컴공",
+            "boothName": "컴공 화이팅",
+            "openTime": "08:00",
+            "closeTime": "14:00",
+            "isOpen": false
+        },
+        {
+            "boothId": "ad7bf1ab-5079-46b3-9aac-aca5182c4ab6",
+            "adminCategory": "주간부스",
+            "adminName": "컴공",
+            "boothName": "컴공 화이팅",
+            "openTime": "08:00",
+            "closeTime": "14:00",
+            "isOpen": false
+        }
+    ]
+}
+```
+- 실패
+```json
+{
+    "boothInfo": null,
+    "success": false,
+    "message": "주간부스 전체 조회 시 DAO 검색 실패"
+}
+```
+
+
+### 5. Save FoodBooth
 **\- 푸드트럭 등록**
 
 - **Endpoint:** `/admin/booth/food`
@@ -207,7 +261,8 @@
 }
 ```
 
-### 5. Update FoodBooth
+
+### 6. Update FoodBooth
 **\- 푸드트럭 수정**
 
 - **Endpoint:** `/admin/booth/food`
@@ -259,7 +314,7 @@
     "boothId": null
 }
 ```
-### 6. Get FoodBooth
+### 7. Get FoodBooth
 **\- 푸드트럭 조회**
 
 - **Endpoint:** `/admin/booth/food/{boothId}`
@@ -308,7 +363,62 @@
 }
 ```
 
-### 7. Save NightBooth
+### 8. Get FoodBooth All
+**\- 푸드트럭 전체 조회**
+
+- **Endpoint:** `/admin/booth/food/all`
+- **Method:** `GET`
+- **Request:** : None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, isOpen)
+      - `boothId`: UUID (unique)
+      - `boothName`: String
+      - `adminCategory`: String
+      - `adminName`: String
+      - `openTime`: String
+      - `closeTime`: String
+      - `isOpen`: Boolean
+- **Response Example:**
+- 성공
+```json
+{
+    "success": true,
+    "message": "푸드트럭 전체조회 성공",
+    "boothList": [
+        {
+            "boothId": "da67edbc-9ea4-4001-b773-22449484a59a",
+            "adminCategory": "푸드트럭",
+            "adminName": "김태건",
+            "boothName": "김태건 바보",
+            "openTime": "01:00",
+            "closeTime": "02:00",
+            "isOpen": false
+        },
+        {
+            "boothId": "f7a1d557-8fdd-4173-a635-5735e98514cf",
+            "adminCategory": "푸드트럭",
+            "adminName": "유수현",
+            "boothName": "유수현 화이팅",
+            "openTime": "08:00",
+            "closeTime": "14:00",
+            "isOpen": true
+        }
+    ]
+}
+```
+- 실패
+```json
+{
+    "boothInfo": null,
+    "success": false,
+    "message": "푸드트럭 전체 조회 시 DAO 검색 실패"
+}
+```
+
+
+### 9. Save NightBooth
 **\- 야간부스 등록**
 
 - **Endpoint:** `/admin/booth/night`
@@ -364,7 +474,7 @@
 ```
 
 
-### 8. Update NightBooth
+### 10. Update NightBooth
 **\- 야간부스 수정**
 
 - **Endpoint:** `/admin/booth/night`
@@ -421,7 +531,7 @@
 }
 ```
 
-### 9. Get NightBooth
+### 11. Get NightBooth
 **\- 야간부스 조회**
 
 - **Endpoint:** `/admin/booth/night/{boothId}`
@@ -476,7 +586,7 @@
 }
 ```
 
-### 10. Get NightBooth All
+### 12. Get NightBooth All
 **\- 야간부스 전체 조회**
 
 - **Endpoint:** `/admin/booth/night/all`
@@ -536,17 +646,19 @@
 }
 ```
 
-### 11. Update dayBooth Open
+### 13. Update DayBooth Open
 **\- 주간 부스 운영 중 여부 수정**
 
 - **Endpoint:** `/admin/booth/day/open`
 - **Method:** `PUT`
 - **Request:** 
   - `boothId` : UUID
+  - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
     "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "isOpen" : false
 }
 ```
 - **Response:**
@@ -576,17 +688,19 @@
 }
 ```
 
-### 12. Update foodBooth Open
+### 14. Update FoodBooth Open
 **\- 야간 부스 운영 중 여부 수정**
 
 - **Endpoint:** `/admin/booth/food/open`
 - **Method:** `PUT`
 - **Request:** 
   - `boothId` : UUID
+  - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
     "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "isOpen" : false
 }
 ```
 - **Response:**
@@ -616,17 +730,19 @@
 }
 ```
 
-### 13. Update NightBooth Open
+### 15. Update NightBooth Open
 **\- 야간 부스 운영 중 여부 수정**
 
 - **Endpoint:** `/admin/booth/night/open`
 - **Method:** `PUT`
 - **Request:** 
   - `boothId` : UUID
+  - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
     "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "isOpen" : false
 }
 ```
 - **Response:**
@@ -656,17 +772,19 @@
 }
 ```
 
-### 14. Update NightBooth Order
+### 16. Update NightBooth Order
 **\- 야간부스 주문가능 여부 수정**
 
 - **Endpoint:** `/admin/booth/night/order`
 - **Method:** `PUT`
 - **Request:** 
   - `boothId` : UUID
+  - `isOrder` : Boolean
 - **Request Example:**
 ```json
 {
     "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "isOrder" : false
 }
 ```
 - **Response:**
@@ -696,17 +814,19 @@
 }
 ```
 
-### 15. Update NightBooth Reservation
+### 17. Update NightBooth Reservation
 **\- 야간부스 예약가능 여부 수정**
 
 - **Endpoint:** `/admin/booth/night/reservation`
 - **Method:** `PUT`
 - **Request:** 
   - `boothId` : UUID
+  - `isReservation` : Boolean
 - **Request Example:**
 ```json
 {
     "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "isReservation" : false
 }
 ```
 - **Response:**
