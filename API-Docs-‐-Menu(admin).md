@@ -93,8 +93,52 @@
 }
 ```
 
+### 3. Update Menu SoldOut
+**\- 메뉴 품절여부 수정**
 
-### 3. Delete Menu
+- **Endpoint:** `/admin/menu/sold-out`
+- **Method:** `PUT`
+- **Request:** 
+  - `menuId` : UUID
+  - `boothId` : UUID
+  - `isSoldOut` : Boolean 
+- **Request Example:**
+```json
+{
+    "menuId" : "cb2a2f3b-4aaf-4d63-8195-2576fd2ebf47",
+    "boothId" : "f7a1d557-8fdd-4173-a635-5735e98514cf",
+    "isSoldOut" : true
+}
+```
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `soldOutInfo` (menuId, isSoldOut)
+    - `menuId` : UUID
+    - `isSoldOut` : Boolean
+- **Response Example:**
+- Response Success Example
+```json
+{
+    "success": true,
+    "message": "메뉴 품절여부 수정 성공",
+    "soldOutInfo": {
+        "menuId": "cb2a2f3b-4aaf-4d63-8195-2576fd2ebf47",
+        "isSoldOut": false
+    },
+}
+```
+- Response Failure Example
+```json
+{
+    "success": false,
+    "message": "메뉴 품절여부 수정 시 DAO 등록 실패",
+    "menuId": null
+}
+```
+
+
+### 4. Delete Menu
 **\- 메뉴 삭제**
 
 - **Endpoint:** `/admin/menu`
@@ -129,7 +173,7 @@
 ```
 
 
-### 4. Get Menu
+### 5. Get Menu
 **\- 메뉴 조회**
 
 - **Endpoint:** `/admin/menu/{menuId}`
@@ -170,7 +214,7 @@
 }
 ```
 
-### 4. Get Menu All
+### 6. Get Menu All
 **\- 메뉴 전체 조회**
 
 - **Endpoint:** `/admin/menu/all/booth/{boothId}`
