@@ -12,6 +12,7 @@
   - `menuDescription` : String
   - `menuPrice` : Integer
   - `isSoldOut` : Boolean 
+  - `menuType` : MenuType 
 - **Request Example:**
 ```json
 {
@@ -21,6 +22,7 @@
     "menuDescription" : "김김태건바부",
     "menuPrice" : 5000,
     "isSoldOut" : false
+    "menuType" : "MAINMENU"
 }
 ```
 - **Response:**
@@ -59,6 +61,7 @@
   - `menuDescription` : String
   - `menuPrice` : Integer
   - `isSoldOut` : Boolean 
+  - `menuType` : MenuType 
 - **Request Example:**
 ```json
 {
@@ -69,6 +72,7 @@
     "menuDescription" : "김김태태건건",
     "menuPrice" : 10000,
     "isSoldOut" : true
+    "menuType" : "SUBMENU"
 }
 ```
 - **Response:**
@@ -182,13 +186,14 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `menuInfo` : Menu(menuId, menuName, menuPrice, menuDescription, menuImage, isSoldOut)
+  - `menuInfo` : Menu(menuId, menuName, menuPrice, menuDescription, menuImage, isSoldOut, menuType)
       - `menuId`: UUID (unique)
       - `menuName`: String
       - `menuPrice`: Integer
       - `menuDescription`: String
       - `menuImage`: String
       - `isSoldOut`: Boolean
+      - `menuType`: String
 - **Response Example:**
 - Response Success Example
 ```json
@@ -200,6 +205,7 @@
  	   "menuDescription" : "이건 김태건소떡",
  	   "menuImage" : "사진",
  	   "isSoldOut" : true
+ 	   "menuType" : "MAINMENU"
     },
     "success": true,
     "message": "메뉴 조회 성공"
@@ -223,13 +229,14 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `menus` : Menu(menuId, menuName, menuPrice, menuDescription, menuImage, isSoldOut)
+  - `menus` : Menu(menuId, menuName, menuPrice, menuDescription, menuImage, isSoldOut, menuType)
       - `menuId`: UUID (unique)
       - `menuName`: String
       - `menuPrice`: Integer
       - `menuDescription`: String
       - `menuImage`: String
       - `isSoldOut`: Boolean
+      - `menuType`: String
 - **Response Example:**
 - Response Success Example
 ```json
@@ -242,6 +249,7 @@
             "menuDescription": "이건 맛있다!",
             "menuPrice": 7000,
             "isSoldOut": true
+            "menuType": "MAINMENU"
         },
         {
             "menuId": "32f6158e-38fb-4cdf-9cd4-39f870e125d2",
@@ -250,6 +258,7 @@
             "menuDescription": "피자 먹고싶다",
             "menuPrice": 20000,
             "isSoldOut": false
+            "menuType": "SUBMENU"
         },
         {
             "menuId": "d7cdc29e-46e0-4c11-ab05-55ffa2f5c604",
@@ -258,6 +267,7 @@
             "menuDescription": "육회가 진짜 맛있는데,,",
             "menuPrice": 15000,
             "isSoldOut": true
+            "menuType": "MAINMENU"
         }
         "..."
     ],
