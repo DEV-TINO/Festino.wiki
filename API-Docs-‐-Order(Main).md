@@ -65,27 +65,24 @@
 
 ```json
 {
-    "success": true,
-    "bills": [
+    "boothId": "3a44d49f-44c0-4939-b7e8-440544eb47b2",
+    "tableNum": 5,
+    "userName": "이승민",
+    "phoneNum": "01022221111",
+    "menuInfo": [
         {
-            "tableNum": 5,
-            "createAt": "2024-07-03T20:49:54.217679",
-            "menuInfo": [
-                {
-                    "menuName": "치즈닭꼬치",
-                    "menuPrice": 1000,
-                    "menuCount": 2
-                },
-                {
-                    "menuName": "돈까스",
-                    "menuPrice": 7000,
-                    "menuCount": 1
-                }
-            ],
-            "totalPrice": 9000
+            "menuName": "치즈닭꼬치",
+            "menuPrice": 1000,
+            "menuCount": 4
+        },
+        {
+            "menuName": "돈까스",
+            "menuPrice": 7000,
+            "menuCount": 1
         }
     ],
-    "message": "exist order history"
+    "totalPrice": 11000,
+    "isCoupon": false
 }
 
 ```
