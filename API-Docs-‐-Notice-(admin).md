@@ -50,39 +50,71 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `noticeList`: Notice (noticeId, title, writerName, imageUrl, content, isPin, createAt) 
-    - `noticeId`: UUID (unique)
-    - `title`: String
-    - `writerName`: String
-    - `imageUrl`: String
-    - `content`: String
-    - `isPin`: Boolean
-    - `updateAt`: LocalDateTime
+  - `noticeInfo`
+    - `noticeTotal` : Integer
+    - `noticeList`: Notice (noticeId, title, writerName, imageUrl, content, isPin, createAt) 
+      - `noticeId`: UUID (unique)
+      - `title`: String
+      - `writerName`: String
+      - `imageUrl`: String
+      - `content`: String
+      - `isPin`: Boolean
+      - `updateAt`: LocalDateTime
 - **Response Success Example:**
 ```json
 {
+    "noticeInfo": {
+        "noticeTotal": 21,
+        "noticeList": [
+            {
+                "noticeId": "300a53c2-a278-4d91-800e-e9bfdf138b1a",
+                "title": "제목",
+                "writerName": "저자",
+                "imageUrl": "image.png",
+                "content": "내용",
+                "isPin": true,
+                "updateAt": "2024-07-14T09:51:26.246646"
+            },
+            {
+                "noticeId": "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff",
+                "title": "제목",
+                "writerName": "저자",
+                "imageUrl": "image.png",
+                "content": "내용",
+                "isPin": true,
+                "updateAt": "2024-07-02T09:53:12.652825"
+            },
+            {
+                "noticeId": "7a7b64ba-8e24-467d-8e22-cc70bf45906f",
+                "title": "제목",
+                "writerName": "총학생회 Wind",
+                "imageUrl": "image.png",
+                "content": "내용",
+                "isPin": false,
+                "updateAt": "2024-07-14T09:50:50.039787"
+            },
+            {
+                "noticeId": "d0e09368-7efa-4ccd-b1b3-d9316d89a80b",
+                "title": "제목",
+                "writerName": "저자",
+                "imageUrl": "image.png",
+                "content": "내용",
+                "isPin": false,
+                "updateAt": "2024-07-02T09:48:57.471535"
+            },
+            {
+                "noticeId": "e681e1ba-6791-4d09-af60-272ce556af75",
+                "title": "제목",
+                "writerName": "저자",
+                "imageUrl": "image.png",
+                "content": "내용",
+                "isPin": false,
+                "updateAt": "2024-06-28T18:02:40.253839"
+            }
+        ]
+    },
     "success": true,
-    "message": "공지사항 전체 조회 성공",
-    "noticeList": [
-        {
-            "noticeId": "e681e1ba-6791-4d09-af60-272ce556af75",
-            "title": "제목",
-            "writerName": "저자",
-            "imageUrl": "image.png",
-            "content": "수정",
-            "isPin": false,
-            "updateAt": "2024-06-28T18:02:40.253839"
-        },
-        {
-            "noticeId": "30905ac5-91ae-47c8-ab10-287f684111c4",
-            "title": "제목",
-            "writerName": "저자",
-            "imageUrl": "image.png",
-            "content": "내용내용용용용",
-            "isPin": true,
-            "updateAt": "2024-06-26T14:01:46.129361"
-        }
-    ]
+    "message": "공지사항 전체 조회 성공"
 }
 ```
 - **Response Fail Example:**
