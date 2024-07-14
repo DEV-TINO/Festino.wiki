@@ -44,7 +44,7 @@
 ```
 ### 2.Get All Notice
 **\- 공지사항 전체 조회**
-- **Endpoint:** `/admin/notice/all`
+- **Endpoint:** `/admin/notice/all?page=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
