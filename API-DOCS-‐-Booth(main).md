@@ -251,7 +251,7 @@
             },
            "..."
         ],
-        "foodBoothList": [
+        "foodBoothInfo": [
             {
                 "boothId": "da67edbc-9ea4-4001-b773-22449484a59a",
                 "boothName": "김태건 바보",
