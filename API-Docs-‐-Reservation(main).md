@@ -53,15 +53,20 @@
     - `personCount`: Integer
     - `boothId`: UUID
     - `totalTeamCount`: Integer
+    - `date`: Integer
+    - `reservationNum`: Integer
 - **Response Success Example:**
 
 ```json
 {
     "reservationInfo": {
-        "reservationId": "255863cc-bd42-48cf-ae7d-9a7ee933cc9e",
-        "personCount": 4,
-        "boothId": "12345678-1234-5678-1234-567812345678",
-        "totalTeamCount": 2
+        "reservationId": "a013e2ce-e2dd-4088-a443-74b84387fa30",
+        "personCount": 3,
+        "boothId": "bcb6ddc2-1116-4729-a643-fa8f3bb5408f",
+        "adminName": "컴퓨터공학부",
+        "totalTeamCount": 0,
+        "date": 0,
+        "reservationNum": 4
     },
     "success": true,
     "message": "exist reservation history"
