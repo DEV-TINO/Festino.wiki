@@ -52,6 +52,7 @@
     - `reservationId`: UUID
     - `personCount`: Integer
     - `boothId`: UUID
+    - `adminName`: String
     - `totalTeamCount`: Integer
     - `date`: Integer
     - `reservationNum`: Integer
