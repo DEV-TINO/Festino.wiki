@@ -49,13 +49,14 @@
 - **Response:**
     - `success`: Boolean
     - `message`: String
-    - `reservationId`: UUID
-    - `personCount`: Integer
-    - `boothId`: UUID
-    - `adminName`: String
-    - `totalTeamCount`: Integer
-    - `date`: Integer
-    - `reservationNum`: Integer
+    - `reservationInfo`
+      - `reservationId`: UUID
+      - `personCount`: Integer
+      - `boothId`: UUID
+      - `adminName`: String
+      - `totalTeamCount`: Integer
+      - `date`: Integer
+      - `reservationNum`: Integer
 - **Response Success Example:**
 
 ```json
