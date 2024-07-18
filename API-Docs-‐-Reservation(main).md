@@ -49,7 +49,7 @@
 - **Response:**
     - `success`: Boolean
     - `message`: String
-    - `reservationInfo`
+    - `reservationInfo`: Reservation
       - `reservationId`: UUID
       - `personCount`: Integer
       - `boothId`: UUID
