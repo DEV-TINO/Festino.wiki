@@ -55,6 +55,8 @@
     - `bills`: List<ResponseOrderGetDTO>
         - `tableNum`: Integer
         - `createAt`: LocalDateTime
+        - `date`: Integer
+        - `orderNum`: Integer
         - `menuInfo`: List<MenuInfoDTO>
             - `menuName`: String
             - `menuPrice`: Integer
@@ -69,7 +71,9 @@
     "bills": [
         {
             "tableNum": 5,
-            "createAt": "2024-07-14T17:10:35.793147",
+            "createAt": "2024-07-18T20:44:17.203351",
+            "date": 0,
+            "orderNum": 3,
             "menuInfo": [
                 {
                     "menuName": "치즈닭꼬치",
