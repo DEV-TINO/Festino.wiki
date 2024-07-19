@@ -16,13 +16,13 @@
 - **Request Example:**
 ```json
 {
-    "boothId" : "f7a1d557-8fdd-4173-a635-5735e98514cf",
-    "menuName" : "소떡소떡",
-    "menuImage" : "사진",
-    "menuDescription" : "김김태건바부",
-    "menuPrice" : 5000,
+    "boothId" : "bea7a89e-af60-416f-a43f-5f3ee2ba5f61",
+    "menuName" : "먹태",
+    "menuPrice" : "10000",
+    "menuDescription" : "건어물의 끝판왕 먹태",
+    "menuImage" : "https://festino/150852b1-1054-4acc-a6b9-2c9db23132fb-muktae.jpeg",
+    "menuType" : "MAINMENU",
     "isSoldOut" : false
-    "menuType" : "MAINMENU"
 }
 ```
 - **Response:**
@@ -35,7 +35,7 @@
 {
     "success": true,
     "message": "메뉴 저장 성공",
-    "menuId": "a7a1d557-8fdd-4173-a635-5735e98514cf"
+    "menuId": "c17f219d-a86c-4c08-8c9a-76b2d2ac5c00"
 }
 ```
 - Response Failure Example
@@ -65,14 +65,14 @@
 - **Request Example:**
 ```json
 {
-    "menuId" : "a7a1d557-8fdd-4173-a635-5735e98514cf",
-    "boothId" : "f7a1d557-8fdd-4173-a635-5735e98514cf",
-    "menuName" : "치킨",
-    "menuImage" : "사진",
-    "menuDescription" : "김김태태건건",
-    "menuPrice" : 10000,
-    "isSoldOut" : true
-    "menuType" : "SUBMENU"
+    "menuId" : "c17f219d-a86c-4c08-8c9a-76b2d2ac5c00",
+    "boothId" : "bea7a89e-af60-416f-a43f-5f3ee2ba5f61",
+    "menuName" : "먹태",
+    "menuPrice" : "10000",
+    "menuDescription" : "건어물의 끝판왕 먹태",
+    "menuImage" : "https://festino/150852b1-1054-4acc-a6b9-2c9db23132fb-muktae.jpeg",
+    "menuType" : "MAINMENU",
+    "isSoldOut" : false
 }
 ```
 - **Response:**
@@ -84,8 +84,8 @@
 ```json
 {
     "success": true,
-    "message": "메뉴 수정 성공",
-    "menuId": "a7a1d557-8fdd-4173-a635-5735e98514cf"
+    "menuId": "c17f219d-a86c-4c08-8c9a-76b2d2ac5c00",
+    "message": "메뉴 수정 성공"
 }
 ```
 - Response Failure Example
@@ -109,8 +109,8 @@
 - **Request Example:**
 ```json
 {
-    "menuId" : "cb2a2f3b-4aaf-4d63-8195-2576fd2ebf47",
-    "boothId" : "f7a1d557-8fdd-4173-a635-5735e98514cf",
+    "menuId" : "c17f219d-a86c-4c08-8c9a-76b2d2ac5c00",
+    "boothId" : "bea7a89e-af60-416f-a43f-5f3ee2ba5f61",
     "isSoldOut" : true
 }
 ```
@@ -125,11 +125,11 @@
 ```json
 {
     "success": true,
-    "message": "메뉴 품절여부 수정 성공",
     "soldOutInfo": {
-        "menuId": "cb2a2f3b-4aaf-4d63-8195-2576fd2ebf47",
+        "menuId": "c17f219d-a86c-4c08-8c9a-76b2d2ac5c00",
         "isSoldOut": false
     },
+    "message": "메뉴 품절여부 수정 성공"
 }
 ```
 - Response Failure Example
@@ -153,8 +153,8 @@
 - **Request Example:**
 ```json
 {
-    "menuId" : "a7a1d557-8fdd-4173-a635-5735e98514cf",
-    "boothId" : "f7a1d557-8fdd-4173-a635-5735e98514cf",
+    "menuId" : "c17f219d-a86c-4c08-8c9a-76b2d2ac5c00",
+    "boothId" : "bea7a89e-af60-416f-a43f-5f3ee2ba5f61"
 }
 ```
 - **Response:**
@@ -199,13 +199,13 @@
 ```json
 {
     "menuInfo": {
- 	   "menuId": "ez8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
- 	   "menuName" : "소떡소떡",
- 	   "menuPrice" : 7000,
- 	   "menuDescription" : "이건 김태건소떡",
- 	   "menuImage" : "사진",
- 	   "isSoldOut" : true
- 	   "menuType" : "MAINMENU"
+        "menuId": "c17f219d-a86c-4c08-8c9a-76b2d2ac5c00",
+        "menuName": "먹태",
+        "menuImage": "https://festino/150852b1-1054-4acc-a6b9-2c9db23132fb-muktae.jpeg",
+        "menuDescription": "건어물의 끝판왕 먹태",
+        "menuPrice": 10000,
+        "isSoldOut": false,
+        "menuType": "MAINMENU"
     },
     "success": true,
     "message": "메뉴 조회 성공"
@@ -241,37 +241,28 @@
 - Response Success Example
 ```json
 {
+    "success": true,
     "menus": [
         {
-            "menuId": "cb2a2f3b-4aaf-4d63-8195-2576fd2ebf47",
-            "menuName": "소떡소떡",
-            "menuImage": "사진1",
-            "menuDescription": "이건 맛있다!",
-            "menuPrice": 7000,
-            "isSoldOut": true
+            "menuId": "b3b7d82a-3f2f-42f1-8ca3-0fbc9d18284d",
+            "menuName": "오뎅탕",
+            "menuImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/c17b2bd5-3dcc-42ec-b5a0-27e589f59a8c-fishCakeSoup.jpeg",
+            "menuDescription": "탕탕 후루후루의 뒤를 이을 오뎅탕",
+            "menuPrice": 12000,
+            "isSoldOut": false,
             "menuType": "MAINMENU"
         },
         {
-            "menuId": "32f6158e-38fb-4cdf-9cd4-39f870e125d2",
-            "menuName": "피자",
-            "menuImage": "사진2",
-            "menuDescription": "피자 먹고싶다",
-            "menuPrice": 20000,
-            "isSoldOut": false
+            "menuId": "db86e572-6d69-4440-90cc-16075268cb35",
+            "menuName": "탕후루",
+            "menuImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/6724a695-d84e-4725-a89e-2e549e7c613d-tanghulu.jpeg",
+            "menuDescription": "선배 혹시 탕후루도 같이?",
+            "menuPrice": 4000,
+            "isSoldOut": true,
             "menuType": "SUBMENU"
         },
-        {
-            "menuId": "d7cdc29e-46e0-4c11-ab05-55ffa2f5c604",
-            "menuName": "육회",
-            "menuImage": "사진3",
-            "menuDescription": "육회가 진짜 맛있는데,,",
-            "menuPrice": 15000,
-            "isSoldOut": true
-            "menuType": "MAINMENU"
-        }
-        "..."
+       "..."
     ],
-    "success": true,
     "message": "메뉴 전체조회 성공"
 }
 ```
