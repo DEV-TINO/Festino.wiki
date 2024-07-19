@@ -13,20 +13,23 @@
   - `closeTime` : String
   - `location` : String
   - `boothIntro` : String
-  - `boothImage` : String
+  - `boothImage` : List<String>
   - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
+    "boothName" : "FEEL so good",
+    "adminName" : "FEEL",
     "adminCategory" : "주간부스",
-    "adminName" : "산탁구",
-    "boothImage" : "Image",
-    "boothIntro" : "등록?",
-    "boothName" : "산탁구 화이팅",
-    "openTime" : "01:00",
-    "closeTime" : "12:00",
-    "location" : "123",
-    "isOpen" : "true"
+    "openTime" : "12:00",
+    "closeTime" : "18:00",
+    "boothIntro" : "한국공학대학교 중앙밴드동아리 FEEL입니다.",
+    "boothImage": [
+        "https://festino/7ea1d4e0-ae96-4044-b4b0-c830eeaeece3-feal.jpg",
+        "https://festino/b2be3e8c-d7f8-4a1a-abdf-574700b27ff3-feal-dayBooth.jpeg"
+    ],
+    "location" : "D동 앞",
+    "isOpen" : true
 }
 ```
 - **Response:**
@@ -39,7 +42,7 @@
 {
     "success": true,
     "message": "주간부스 등록 성공",
-    "boothId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId": "d7135dc9-b9ed-48f2-9d35-5cea3ac8885b"
 }
 ```
 - 실패
@@ -66,21 +69,24 @@
   - `closeTime` : String
   - `location` : String
   - `boothIntro` : String
-  - `boothImage` : String
+  - `boothImage` : List<String>
   - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
-    "boothId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId" : "d7135dc9-b9ed-48f2-9d35-5cea3ac8885b",
+    "boothName" : "FEEL so good!!",
+    "adminName" : "FEEL",
     "adminCategory" : "주간부스",
-    "adminName" : "간지",
-    "boothImage" : "Image",
-    "boothIntro" : "수정?",
-    "boothName" : "간지 화이팅",
-    "openTime" : "01:00",
-    "closeTime" : "12:00",
-    "location" : "123",
-    "isOpen" : "true"
+    "openTime" : "12:00",
+    "closeTime" : "18:00",
+    "boothIntro" : "한국공학대학교 중앙밴드동아리 FEEL입니다.",
+    "boothImage": [
+        "https://festino/7ea1d4e0-ae96-4044-b4b0-c830eeaeece3-feal.jpg",
+        "https://festino/b2be3e8c-d7f8-4a1a-abdf-574700b27ff3-feal-dayBooth.jpeg"
+    ],
+    "location" : "D동 앞",
+    "isOpen" : true
 }
 ```
 - **Response:**
@@ -93,7 +99,7 @@
 {
     "success": true,
     "message": "주간부스 수정 성공",
-    "boothId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId": "d7135dc9-b9ed-48f2-9d35-5cea3ac8885b"
 }
 ```
 - 실패
@@ -111,7 +117,8 @@
 
 - **Endpoint:** `/admin/booth/day/{boothId}`
 - **Method:** `GET`
-- **Request:** : None
+- **Request:** : 
+  - `boothId` : UUID (unique)
 - **Response:**
   - `success` : Boolean
   - `message` : String
@@ -123,7 +130,7 @@
       - `openTime`: String
       - `closeTime`: String
       - `boothIntro`: String
-      - `boothImage`: String
+      - `boothImage`: List<String>
       - `location`: String
       - `isOpen`: Boolean
 - **Response Example:**
@@ -131,16 +138,19 @@
 ```json
 {
     "boothInfo": {
- 	   "boothId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
- 	   "adminCategory" : "주간부스",
- 	   "adminName" : "간지",
- 	   "boothImage" : "Image",
- 	   "boothIntro" : "수정?",
- 	   "boothName" : "간지 화이팅",
- 	   "openTime" : "01:00",
- 	   "closeTime" : "12:00",
- 	   "location" : "123",
- 	   "isOpen" : "true"
+        "boothId": "d7135dc9-b9ed-48f2-9d35-5cea3ac8885b",
+        "boothName": "FEEL so good!!",
+        "adminName": "FEEL",
+        "adminCategory": "주간부스",
+        "openTime": "12:00",
+        "closeTime": "18:00",
+        "boothIntro": "한국공학대학교 중앙밴드동아리 FEEL입니다.",
+        "boothImage": [
+            "https://festino/7ea1d4e0-ae96-4044-b4b0-c830eeaeece3-feal.jpg",
+            "https://festino/b2be3e8c-d7f8-4a1a-abdf-574700b27ff3-feal-dayBooth.jpeg"
+        ],
+        "location": "D동 앞",
+        "isOpen": false
     },
     "success": true,
     "message": "주간부스 조회 성공"
@@ -154,6 +164,7 @@
     "message": "주간부스 조회 시 DAO 검색 실패"
 }
 ```
+
 
 ### 4. Get DayBooth All
 **\- 주간부스 전체 조회**
@@ -178,25 +189,29 @@
 {
     "success": true,
     "message": "주간부스 전체조회 성공",
+{
+    "success": true,
+    "message": "주간부스 전체조회 성공",
     "boothList": [
         {
-            "boothId": "688a5672-b7be-427f-b33c-8356ced9955b",
+            "boothId": "af434c51-aff5-4401-836b-165087d1dde2",
             "adminCategory": "주간부스",
-            "adminName": "컴공",
-            "boothName": "컴공 화이팅",
-            "openTime": "08:00",
-            "closeTime": "14:00",
-            "isOpen": false
+            "adminName": "소리새",
+            "boothName": "어쿠스틱",
+            "openTime": "12:00",
+            "closeTime": "18:00",
+            "isOpen": true
         },
         {
-            "boothId": "ad7bf1ab-5079-46b3-9aac-aca5182c4ab6",
+            "boothId": "27ad2db8-be10-405e-972e-31219e6ee2b8",
             "adminCategory": "주간부스",
-            "adminName": "컴공",
-            "boothName": "컴공 화이팅",
-            "openTime": "08:00",
-            "closeTime": "14:00",
-            "isOpen": false
-        }
+            "adminName": "CCC",
+            "boothName": "덕달구나",
+            "openTime": "12:00",
+            "closeTime": "18:00",
+            "isOpen": true
+        },
+       "..."
     ]
 }
 ```
@@ -223,20 +238,23 @@
   - `closeTime` : String
   - `location` : String
   - `boothIntro` : String
-  - `boothImage` : String
+  - `boothImage` : List<String>
   - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
-    "boothImage" : "Image",
-    "boothIntro" : "등록?",
-    "boothName" : "소떡소떡",
-    "adminCategory" : "푸드트럭",
-    "adminName" : "유수현",
-    "openTime" : "01:00",
-    "closeTime" : "12:00",
-    "location" : "123",
-    "isOpen" : "true"
+    "adminName" : "스테이크",
+    "adminCategory" : "푸드트럭부스",
+    "boothName" : "조각 스테이크",
+    "openTime" : "10:00",
+    "closeTime" : "20:00",
+    "boothIntro" : "스테이크 푸드트럭입니다.",
+    "boothImage": [
+        "https://festino/39d929fc-1834-4066-9692-ed2d13b28dfd-steak-foodBooth1.jpg",
+        "https://festino/099d87e1-4099-411d-84d3-9d7aad7b07b3-steak-foodBooth2.jpg"
+    ],
+    "location" : "토비동산 앞",
+    "isOpen" : true
 }
 ```
 - **Response:**
@@ -249,7 +267,7 @@
 {
     "success": true,
     "message": "푸드트럭 등록 성공",
-    "boothId": "ea8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId": "3f5ce05c-ea9a-4070-a389-1e155c5e55dd"
 }
 ```
 - 실패
@@ -276,21 +294,24 @@
   - `closeTime` : String
   - `location` : String
   - `boothIntro` : String
-  - `boothImage` : String
+  - `boothImage` : List<String>
   - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
-    "boothId": "ea8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
-    "boothImage" : "Image",
-    "boothIntro" : "수정?",
-    "boothName" : "아이스크림",
-    "adminCategory" : "푸드트럭",
-    "adminName" : "유수현",
-    "openTime" : "01:00",
-    "closeTime" : "12:00",
-    "location" : "123",
-    "isOpen" : "true"
+    "boothId" : "3f5ce05c-ea9a-4070-a389-1e155c5e55dd",
+    "adminName" : "스테이크",
+    "adminCategory" : "푸드트럭부스",
+    "boothName" : "조각 스테이크",
+    "openTime" : "10:00",
+    "closeTime" : "20:00",
+    "boothIntro" : "스테이크 푸드트럭입니다!!",
+    "boothImage": [
+        "https://festino/39d929fc-1834-4066-9692-ed2d13b28dfd-steak-foodBooth1.jpg",
+        "https://festino/099d87e1-4099-411d-84d3-9d7aad7b07b3-steak-foodBooth2.jpg"
+    ],
+    "location" : "토비동산 앞",
+    "isOpen" : true
 }
 ```
 - **Response:**
@@ -303,7 +324,7 @@
 {
     "success": true,
     "message": "푸드트럭 수정 성공",
-    "boothId": "ea8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId": "3f5ce05c-ea9a-4070-a389-1e155c5e55dd"
 }
 ```
 - 실패
@@ -314,12 +335,15 @@
     "boothId": null
 }
 ```
+
+
 ### 7. Get FoodBooth
 **\- 푸드트럭 조회**
 
 - **Endpoint:** `/admin/booth/food/{boothId}`
 - **Method:** `GET`
-- **Request:** : None
+- **Request:** : 
+  - `boothId` : UUID (unique)
 - **Response:**
   - `success` : Boolean
   - `message` : String
@@ -331,7 +355,7 @@
       - `openTime`: String
       - `closeTime`: String
       - `boothIntro`: String
-      - `boothImage`: String
+      - `boothImage`: List<String>
       - `location`: String
       - `isOpen`: Boolean
 - **Response Example:**
@@ -339,16 +363,19 @@
 ```json
 {
     "boothInfo": {
- 	  	"boothId": "ea8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
-  	  	"boothImage" : "Image",
-  	  	"boothIntro" : "수정?",
-  	  	"boothName" : "아이스크림",
-  	  	"adminCategory" : "푸드트럭",
-  	  	"adminName" : "유수현",
-  	  	"openTime" : "01:00",
- 	  	"closeTime" : "12:00",
- 	  	"location" : "123",
-		"isOpen" : "true"
+        "boothId": "3f5ce05c-ea9a-4070-a389-1e155c5e55dd",
+        "boothName": "조각 스테이크",
+        "adminCategory": "푸드트럭부스",
+        "adminName": "스테이크",
+        "openTime": "10:00",
+        "closeTime": "20:00",
+        "boothIntro": "스테이크 푸드트럭입니다!!",
+        "boothImage": [
+            "https://festino/39d929fc-1834-4066-9692-ed2d13b28dfd-steak-foodBooth1.jpg",
+            "https://festino/099d87e1-4099-411d-84d3-9d7aad7b07b3-steak-foodBooth2.jpg"
+        ],
+        "location": "토비동산 앞",
+        "isOpen": false
     },
     "success": true,
     "message": "푸드트럭 조회 성공"
@@ -362,6 +389,7 @@
     "message": "푸드트럭 조회 시 DAO 검색 실패"
 }
 ```
+
 
 ### 8. Get FoodBooth All
 **\- 푸드트럭 전체 조회**
@@ -388,23 +416,24 @@
     "message": "푸드트럭 전체조회 성공",
     "boothList": [
         {
-            "boothId": "da67edbc-9ea4-4001-b773-22449484a59a",
+            "boothId": "7236f43a-575d-4f4e-bb21-19557365c99c",
             "adminCategory": "푸드트럭",
-            "adminName": "김태건",
-            "boothName": "김태건 바보",
-            "openTime": "01:00",
-            "closeTime": "02:00",
-            "isOpen": false
+            "adminName": "커피",
+            "boothName": "cookie and coffee",
+            "openTime": "10:00",
+            "closeTime": "20:00",
+            "isOpen": true
         },
         {
-            "boothId": "f7a1d557-8fdd-4173-a635-5735e98514cf",
-            "adminCategory": "푸드트럭",
-            "adminName": "유수현",
-            "boothName": "유수현 화이팅",
-            "openTime": "08:00",
-            "closeTime": "14:00",
-            "isOpen": true
-        }
+            "boothId": "3f5ce05c-ea9a-4070-a389-1e155c5e55dd",
+            "adminCategory": "푸드트럭부스",
+            "adminName": "스테이크",
+            "boothName": "조각 스테이크",
+            "openTime": "10:00",
+            "closeTime": "20:00",
+            "isOpen": false
+        },
+       "..."
     ]
 }
 ```
@@ -438,17 +467,20 @@
 - **Request Example:**
 ```json
 {
+    "boothName" : "허경영",
+    "adminName" : "경영학과",
     "adminCategory" : "야간부스",
-    "adminName" : "컴공",
-    "boothImage" : "Image",
-    "boothIntro" : "등록?",
-    "boothName" : "컴공 화이팅",
-    "openTime" : "01:00",
-    "closeTime" : "12:00",
-    "location" : "123",
-    "isOpen" : "true",
-    "isReservation" : "true",
-    "isOrder" : true
+    "boothIntro" : "한국공학대학교 제22대 경영학부 학생회 MELODY",
+    "boothImage": [
+        "https://festino/9cb16e03-0b2b-4ef9-9261-ae0d07ef3bad-design-nightBooth.jpg",
+        "https://festino/c43d7359-db14-49d8-b916-9a8352d439aa-design-nightBooth2.jpg"
+    ],
+    "openTime" : "18:00",
+    "closeTime" : "24:00",
+    "location" : "운동장",
+    "isOpen" : true, 
+    "isOrder" : true,
+    "isReservation" : true
 }
 ```
 - **Response:**
@@ -461,7 +493,7 @@
 {
     "success": true,
     "message": "야간부스 등록 성공",
-    "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId": "0b463039-6b58-4461-8ae4-d3c63de799a8"
 }
 ```
 - 실패
@@ -495,18 +527,21 @@
 - **Request Example:**
 ```json
 {
-    "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+    "boothId" : "0b463039-6b58-4461-8ae4-d3c63de799a8",
+    "boothName" : "부잣집 막내아들",
+    "adminName" : "경영학과",
     "adminCategory" : "야간부스",
-    "adminName" : "소공",
-    "boothImage" : "Image",
-    "boothIntro" : "수정?",
-    "boothName" : "소공 화이팅",
-    "openTime" : "01:00",
-    "closeTime" : "12:00",
-    "location" : "123",
-    "isOpen" : "true",
-    "isReservation" : "true",
-    "isOrder" : true
+    "boothIntro" : "한국공학대학교 제22대 경영학부 학생회 MELODY",
+    "boothImage": [
+        "https://festino/9cb16e03-0b2b-4ef9-9261-ae0d07ef3bad-design-nightBooth.jpg",
+        "https://festino/c43d7359-db14-49d8-b916-9a8352d439aa-design-nightBooth2.jpg"
+],
+    "openTime" : "18:00",
+    "closeTime" : "24:00",
+    "location" : "운동장",
+    "isOpen" : true, 
+    "isOrder" : true,
+    "isReservation" : true
 }
 ```
 - **Response:**
@@ -519,7 +554,7 @@
 {
     "success": true,
     "message": "야간부스 수정 성공",
-    "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId": "0b463039-6b58-4461-8ae4-d3c63de799a8"
 }
 ```
 - 실패
@@ -532,15 +567,16 @@
 ```
 
 ### 11. Get NightBooth
-**\- 야간부스 조회**
+**\- 야간 부스 조회**
 
 - **Endpoint:** `/admin/booth/night/{boothId}`
 - **Method:** `GET`
-- **Request:** : None
+- **Request:** : 
+  - `boothId` : UUID (unique)
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen, isOrder, isReservation, totalReservationNum)
+  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen, isReservation, totalReservationNum)
       - `boothId`: UUID (unique)
       - `boothName`: String
       - `adminCategory`: String
@@ -548,10 +584,9 @@
       - `openTime`: String
       - `closeTime`: String
       - `boothIntro`: String
-      - `boothImage`: String
+      - `boothImage`: List<String>
       - `location`: String
       - `isOpen`: Boolean
-      - `isOrder`: Boolean
       - `isReservation`: Boolean
       - `totalReservationNum`: Integer
 - **Response Example:**
@@ -559,19 +594,22 @@
 ```json
 {
     "boothInfo": {
-        "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
-        "boothName": "컴공 화이팅",
+        "boothId": "cc958624-20ae-4621-8ea1-d968886d8d6c",
+        "boothName": "판다월드",
+        "adminName": "디자인공학부",
         "adminCategory": "야간부스",
-        "adminName": "소공",
-        "openTime": "01:00",
-        "closeTime": "12:00",
-        "boothIntro": "수정?",
-        "boothImage": "Image",
-        "location": "123",
+        "openTime": "18:00",
+        "closeTime": "24:00",
+        "boothIntro": "한국공학대학교 디자인공학부 하랑",
+        "boothImage": [
+            "https://festino/9cb16e03-0b2b-4ef9-9261-ae0d07ef3bad-design-nightBooth.jpg",
+            "https://festino/c43d7359-db14-49d8-b916-9a8352d439aa-design-nightBooth2.jpg"
+        ],
+        "location": "운동장",
         "isOpen": true,
         "isOrder": true,
         "isReservation": true,
-        "totalReservationNum": 0
+        "totalReservationNum": 1
     },
     "success": true,
     "message": "야간부스 조회 성공"
@@ -585,6 +623,7 @@
     "message": "야간부스 조회 시 DAO 검색 실패"
 }
 ```
+
 
 ### 12. Get NightBooth All
 **\- 야간부스 전체 조회**
@@ -610,30 +649,31 @@
 ```json
 {
     "success": true,
-    "message": "야간부스 전체 조회 성공",
-    "boothInfo": [
+    "message": "야간부스 전체조회 성공",
+    "boothList": [
         {
-            "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
-            "boothName": "컴공 화이팅",
+            "boothId": "4c0fdc4d-4a3d-4ba7-acc3-0d5d46d7f6f1",
             "adminCategory": "야간부스",
-            "adminName": "컴공",
-            "openTime": "01:00",
-            "closeTime": "12:00",
+            "adminName": "메카트로닉스공학과",
+            "boothName": "MECA : 메이드 카페",
+            "openTime": "18:00",
+            "closeTime": "24:00",
             "isOpen": true,
             "isOrder": true,
-            "isReservation": true,
+            "isReservation": true
         },
         {
-            "boothId": "fa8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
-            "boothName": "소공 화이팅",
+            "boothId": "a1084779-1d3b-4846-8bf7-64f2731f6bbb",
             "adminCategory": "야간부스",
-            "adminName": "소공",
-            "openTime": "03:00",
-            "closeTime": "11:00",
+            "adminName": "생명화학공학과",
+            "boothName": "생화공 부스",
+            "openTime": "18:00",
+            "closeTime": "24:00",
             "isOpen": true,
-            "isOrder": false,
-            "isReservation": false,
-        }
+            "isOrder": true,
+            "isReservation": false
+        },
+       "..."
     ]
 }
 ```
@@ -647,130 +687,132 @@
 ```
 
 ### 13. Update DayBooth Open
-**\- 주간 부스 운영 중 여부 수정**
+**\- 주간부스 운영 중 여부 수정
 
 - **Endpoint:** `/admin/booth/day/open`
 - **Method:** `PUT`
-- **Request:** 
-  - `boothId` : UUID
+- **Request:*
+  - `boothId` : UUID(unique)
   - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
-    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
-    "isOpen" : false
+    "boothId": "d7135dc9-b9ed-48f2-9d35-5cea3ac8885b",
+    "isOpen": true
 }
 ```
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `openInfo` (boothId, isOpen)
-      - `boothId`: UUID (unique)
-      - `isOpen`: Boolean
+  - `boothInfo` (boothId, isOpen)
+      - `boothId` : UUID (unique)
+      - `isOpen` : Boolean
 - **Response Example:**
 - 성공
 ```json
 {
-    "openInfo": {
-        "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
-        "isOpen": true
-    },
     "success": true,
-    "message": "주간부스 운영 중 여부 수정 성공"
+    "message": "주간부스 운영 중 여부 수정 성공",
+    "openInfo": {
+        "boothId": "d7135dc9-b9ed-48f2-9d35-5cea3ac8885b",
+        "isOpen": false
+    }
 }
 ```
 - 실패
 ```json
 {
     "success": false,
-    "message": "주간부스 운영 중 여부 수정 실패",
+    "message": "주간부스 운영 중 여부 수정 시 DAO 저장 실패",
     "openInfo": null
 }
 ```
 
 ### 14. Update FoodBooth Open
-**\- 야간 부스 운영 중 여부 수정**
+**\- 푸드트럭 운영 중 여부 수정
 
 - **Endpoint:** `/admin/booth/food/open`
 - **Method:** `PUT`
-- **Request:** 
-  - `boothId` : UUID
+- **Request:*
+  - `boothId` : UUID(unique)
   - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
-    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
-    "isOpen" : false
+    "boothId" : "3f5ce05c-ea9a-4070-a389-1e155c5e55dd",
+    "isOpen" : true
 }
 ```
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `openInfo` (boothId, isOpen)
-      - `boothId`: UUID (unique)
-      - `isOpen`: Boolean
+  - `boothInfo` (boothId, isOpen)
+      - `boothId` : UUID (unique)
+      - `isOpen` : Boolean
 - **Response Example:**
 - 성공
 ```json
 {
-    "openInfo": {
-        "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
-        "isOpen": true
-    },
     "success": true,
-    "message": "푸드트럭 운영 중 여부 수정 성공"
+    "message": "푸드트럭 운영 중 여부 수정 성공",
+    "openInfo": {
+        "boothId": "3f5ce05c-ea9a-4070-a389-1e155c5e55dd",
+        "isOpen": false
+    }
 }
 ```
 - 실패
 ```json
 {
     "success": false,
-    "message": "푸드트럭 운영 중 여부 수정 실패",
+    "message": "푸드트럭 운영 중 여부 수정 시 DAO 저장 실패",
     "openInfo": null
 }
 ```
 
+
 ### 15. Update NightBooth Open
-**\- 야간 부스 운영 중 여부 수정**
+**\- 야간 부스 운영 중 여부 수정
 
 - **Endpoint:** `/admin/booth/night/open`
 - **Method:** `PUT`
-- **Request:** 
-  - `boothId` : UUID
+- **Request:*
+  - `boothId` : UUID(unique)
   - `isOpen` : Boolean
 - **Request Example:**
 ```json
 {
-    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
-    "isOpen" : false
+    "boothId" : "cc958624-20ae-4621-8ea1-d968886d8d6c",
+    "isOpen" : true
 }
 ```
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `openInfo` (boothId, isOpen)
-      - `boothId`: UUID (unique)
-      - `isOpen`: Boolean
+  - `boothInfo` (boothId, isOpen)
+      - `boothId` : UUID (unique)
+      - `isOpen` : Boolean
 - **Response Example:**
 - 성공
 ```json
 {
-    "openInfo": {
-        "boothId": "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
-        "isOpen": true
-    },
     "success": true,
-    "message": "야간부스 운영 중 여부 수정 성공"
+    "message": "야간부스 운영 중 여부 수정 성공",
+    "openInfo": {
+        "boothId": "cc958624-20ae-4621-8ea1-d968886d8d6c",
+        "isOpen": false
+    }
 }
 ```
 - 실패
 ```json
 {
     "success": false,
-    "message": "야간부스 운영 중 여부 수정 실패",
+    "message": "야간부스 운영 중 여부 수정 시 DAO 저장 실패",
     "openInfo": null
 }
 ```
+
 
 ### 16. Update NightBooth Order
 **\- 야간부스 주문가능 여부 수정**
