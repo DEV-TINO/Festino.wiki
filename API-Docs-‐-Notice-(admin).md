@@ -6,11 +6,12 @@
 **\- 공지사항 조회**
 - **Endpoint:** `/admin/notice/{noticeId}`
 - **Method:** `GET`
-- **Request:** None
+- **Request:** 
+  - `noticeId`: UUID (unique)
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `noticeInfo`: Notice (noticeId, title, writerName, imageUrl., content, isPin, createAt) 
+  - `noticeInfo`: Notice (noticeId, title, writerName, imageUrl, content, isPin, updateAt) 
     - `noticeId`: UUID (unique)
     - `title`: String
     - `writerName`: String
@@ -21,17 +22,17 @@
 - **Response Success Example:**
 ```json
 {
-    "success": true,
-    "message": "공지사항 조회 성공",
     "noticeInfo": {
-        "noticeId": "30905ac5-91ae-47c8-ab10-287f684111c4",
-        "title": "제목",
-        "writerName": "저자",
-        "imageUrl": "image.png",
-        "content": "내용내용용용용",
+        "noticeId": "4a9c0554-3c74-4d7b-a6d3-fdca1a5bfd3b",
+        "title": "학과 별 배치표",
+        "writerName": "개발진",
+        "imageUrl": "https://festino/bb60588c-b11e-4f6b-aec1-c3125a7686a8-notice.jpg",
+        "content": "학과 별 배치표를 공지하니 확인하고 원하는 부스로 찾아가시길 바랍니다.",
         "isPin": true,
-        "updateAt": "2024-06-26T14:01:46.129361"
-    }
+        "updateAt": "2024-07-20T07:15:40.200905"
+    },
+    "success": true,
+    "message": "공지사항 조회 성공"
 }
 ```
 - **Response Fail Example:**
@@ -52,7 +53,7 @@
   - `message`: String
   - `noticeInfo`
     - `noticeTotal` : Integer
-    - `noticeList`: Notice (noticeId, title, writerName, imageUrl, content, isPin, createAt) 
+    - `noticeList`: Notice (noticeId, title, writerName, imageUrl, content, isPin, updateAt) 
       - `noticeId`: UUID (unique)
       - `title`: String
       - `writerName`: String
@@ -64,53 +65,27 @@
 ```json
 {
     "noticeInfo": {
-        "noticeTotal": 21,
+        "noticeTotal": 7,
         "noticeList": [
             {
-                "noticeId": "300a53c2-a278-4d91-800e-e9bfdf138b1a",
-                "title": "제목",
-                "writerName": "저자",
-                "imageUrl": "image.png",
-                "content": "내용",
+                "noticeId": "4a9c0554-3c74-4d7b-a6d3-fdca1a5bfd3b",
+                "title": "학과 별 배치표",
+                "writerName": "개발진",
+                "imageUrl": "https://festino/bb60588c-b11e-4f6b-aec1-c3125a7686a8-notice.jpg",
+                "content": "학과 별 배치표를 공지하니 확인하고 원하는 부스로 찾아가시길 바랍니다.",
                 "isPin": true,
-                "updateAt": "2024-07-14T09:51:26.246646"
-            },
-            {
-                "noticeId": "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff",
-                "title": "제목",
-                "writerName": "저자",
-                "imageUrl": "image.png",
-                "content": "내용",
-                "isPin": true,
-                "updateAt": "2024-07-02T09:53:12.652825"
+                "updateAt": "2024-07-20T07:15:40.200905"
             },
             {
                 "noticeId": "7a7b64ba-8e24-467d-8e22-cc70bf45906f",
                 "title": "제목",
                 "writerName": "총학생회 Wind",
-                "imageUrl": "image.png",
-                "content": "내용",
+                "imageUrl": "https://festino/d5557f98-8188-4553-a3dd-c7fe983ec64b-%EC%B0%A8%EC%9D%80%EC%9A%B0.png",
+                "content": "내ㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐㅐ용ㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇ",
                 "isPin": false,
                 "updateAt": "2024-07-14T09:50:50.039787"
             },
-            {
-                "noticeId": "d0e09368-7efa-4ccd-b1b3-d9316d89a80b",
-                "title": "제목",
-                "writerName": "저자",
-                "imageUrl": "image.png",
-                "content": "내용",
-                "isPin": false,
-                "updateAt": "2024-07-02T09:48:57.471535"
-            },
-            {
-                "noticeId": "e681e1ba-6791-4d09-af60-272ce556af75",
-                "title": "제목",
-                "writerName": "저자",
-                "imageUrl": "image.png",
-                "content": "내용",
-                "isPin": false,
-                "updateAt": "2024-06-28T18:02:40.253839"
-            }
+           "..."
         ]
     },
     "success": true,
@@ -138,13 +113,12 @@
 - **Request Example:**
 ```json
 {
-    "title" : "제목",
-    "writerName" : "저자",
-    "imageUrl" : "image.png",
-    "content" : "내용내용dyd",
-    "isPin" : false
-}
-```
+    "title" : "학과 별 배치표",
+    "writerName" : "김태건",
+    "imageUrl" : "https://festino/bb60588c-b11e-4f6b-aec1-c3125a7686a8-notice.jpg",
+    "content" : "학과 별 배치표를 공지하니 확인하고 원하는 부스로 찾아가시길 바랍니다.",
+    "isPin" : true
+}```
 - **Response:**
   - `success`: Boolean
   - `message`: String
@@ -154,7 +128,7 @@
 {
     "success": true,
     "message": "공지사항 저장 성공",
-    "noticeId": "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff"
+    "noticeId": "4a9c0554-3c74-4d7b-a6d3-fdca1a5bfd3b"
 }
 ```
 - **Response Fail Example:**
@@ -179,11 +153,11 @@
 - **Request Example:**
 ```json
 {
-    "noticeId" : "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff",
-    "title" : "제목",
-    "writerName" : "저자",
-    "imageUrl" : "image.png",
-    "content" : "수정",
+    "noticeId" : "4a9c0554-3c74-4d7b-a6d3-fdca1a5bfd3b",
+    "title" : "학과 별 배치표",
+    "writerName" : "김태건",
+    "imageUrl" : "https://festino/bb60588c-b11e-4f6b-aec1-c3125a7686a8-notice.jpg",
+    "content" : "학과 별 배치표를 공지하니 확인하고 원하는 부스로 찾아가시길 바랍니다!",
     "isPin" : true
 }
 ```
@@ -194,9 +168,9 @@
 - **Response Success Example:**
 ```json
 {
-    "noticeId": "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff",
     "success": true,
-    "message": "공지사항 수정 성공"
+    "message": "공지사항 수정 성공",
+    "noticeId": "4a9c0554-3c74-4d7b-a6d3-fdca1a5bfd3b"
 }
 ```
 - **Response Fail Example:**
@@ -216,7 +190,8 @@
 - **Request Example:**
 ```json
 {
-    "noticeId" : "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff"
+    "noticeId" : "b443cbb0-4a2b-4d8f-9853-c0a52f1d48ff",
+    "isPin" : true
 }
 ```
 - **Response:**
