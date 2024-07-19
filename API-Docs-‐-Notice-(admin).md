@@ -118,7 +118,8 @@
     "imageUrl" : "https://festino/bb60588c-b11e-4f6b-aec1-c3125a7686a8-notice.jpg",
     "content" : "학과 별 배치표를 공지하니 확인하고 원하는 부스로 찾아가시길 바랍니다.",
     "isPin" : true
-}```
+}
+```
 - **Response:**
   - `success`: Boolean
   - `message`: String
