@@ -6,7 +6,8 @@
 **\- 동아리 공연 조회**
 - **Endpoint:** `/admin/club/show/{clubId}`
 - **Method:** `GET`
-- **Request:** None
+- **Request:** 
+  - `clubId`: UUID (unique)
 - **Response:**
   - `success`: Boolean
   - `message`: String
@@ -22,13 +23,13 @@
 ```json
 {
     "clubInfo": {
-        "clubId": "db06eb62-2131-4aa8-8dfe-2fd74102eecb",
-        "clubName": "Feel",
-        "showDate": "2024/09/10",
-        "showStartTime": "18:00",
-        "showEndTime": "19:00",
+        "clubId": "d121ef0b-73b7-4068-989d-a74ee852bf79",
+        "clubName": "sorisae",
+        "showDate": "2024/09/11",
+        "showStartTime": "16:00",
+        "showEndTime": "18:00",
         "isShowing": false,
-        "clubImage": "image.png"
+        "clubImage": "https://festino/05933e80-7bf2-4afd-932b-1fde16e7087d-sorisae-dayBooth.jpg"
     },
     "success": true,
     "message": "동아리 공연 조회 성공"
@@ -63,23 +64,24 @@
 {
     "clubList": [
         {
-            "clubId": "8a7567f8-c83b-45b1-8420-34a6d54e6dc7",
-            "clubName": "소리새",
+            "clubId": "d121ef0b-73b7-4068-989d-a74ee852bf79",
+            "clubName": "sorisae",
             "showDate": "2024/09/11",
-            "showStartTime": "17:30",
+            "showStartTime": "16:00",
             "showEndTime": "18:00",
             "isShowing": false,
-            "clubImage": "clubImage.png"
+            "clubImage": "https://festino/05933e80-7bf2-4afd-932b-1fde16e7087d-sorisae-dayBooth.jpg"
         },
         {
-            "clubId": "a7e9f60b-6a01-47fc-80fc-a25a99f1e266",
-            "clubName": "Feel",
-            "showDate": "2024/09/10",
-            "showStartTime": "18:00",
-            "showEndTime": "19:00",
-            "isShowing": true,
-            "clubImage": "image.png"
-        }
+            "clubId": "2529e473-8fd7-4313-a26e-aa8087c2c3c2",
+            "clubName": "MIRUS",
+            "showDate": "2024/09/11",
+            "showStartTime": "14:00",
+            "showEndTime": "16:00",
+            "isShowing": false,
+            "clubImage": "https://festino/e4383441-0b04-4df7-933c-2a4fcdb96643-mirus-dayBooth2.jpg"
+        },
+       "..."
     ],
     "success": true,
     "message": "동아리 공연 전체 조회 성공"
@@ -106,11 +108,11 @@
 - **Request Example:**
 ```json
 {
-    "clubName" : "소리새",
-    "showDate" : "2024/09/11",
-    "showStartTime" : "18:30",
-    "showEndTime" : "19:30",
-    "clubImage" : "clubImage.png"
+    "clubName" : "gan.g",
+    "showDate" : "2024/09/13",
+    "showStartTime" : "16:00",
+    "showEndTime" : "18:00",
+    "clubImage" : "https://festino/996efaa4-6c91-4bc3-b00a-2d25722c83f3-gan-g.jpg"
 }
 ```
 - **Response:**
@@ -121,7 +123,7 @@
 ```json
 {
     "success": true,
-    "clubId": "a7e9f60b-6a01-47fc-80fc-a25a99f1e266",
+    "clubId": "abb6f0bc-f798-4c5e-a69b-2706b3b90168",
     "message": "동아리 공연 저장 성공"
 }
 ```
@@ -147,12 +149,12 @@
 - **Request Example:**
 ```json
 {
-    "clubId": "a7e9f60b-6a01-47fc-80fc-a25a99f1e266",
-    "clubName" : "Feel",
-    "showDate" : "2024/09/10",
-    "showStartTime" : "18:00",
-    "showEndTime" : "19:00",
-    "clubImage" : "image.png"
+    "clubId" : "abb6f0bc-f798-4c5e-a69b-2706b3b90168",
+    "clubName" : "gan.g",
+    "showDate" : "2024/09/13",
+    "showStartTime" : "14:00",
+    "showEndTime" : "16:00",
+    "clubImage" : "https://festino/996efaa4-6c91-4bc3-b00a-2d25722c83f3-gan-g.jpg"
 }
 ```
 - **Response:**
@@ -163,7 +165,7 @@
 ```json
 {
     "success": true,
-    "clubId": "a7e9f60b-6a01-47fc-80fc-a25a99f1e266",
+    "clubId": "abb6f0bc-f798-4c5e-a69b-2706b3b90168",
     "message": "동아리 공연 수정 성공"
 }
 ```
@@ -184,7 +186,7 @@
 - **Request Example:**
 ```json
 {
-    "clubId": "ff2aefc0-072e-4278-b00d-b96beebacc96"
+    "clubId": "abb6f0bc-f798-4c5e-a69b-2706b3b90168"
 }
 ```
 - **Response:**
