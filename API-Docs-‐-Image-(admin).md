@@ -30,7 +30,7 @@ Body
 ```json
 {
     "success": true,
-    "imageUrl": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/ceb6189a-f045-4a71-af5f-6a05ae5f7717-%EC%82%AC%EC%A7%84.jpg",
+    "imageUrl": "https://festino/ceb6189a-f045-4a71-af5f-6a05ae5f7717-%EC%82%AC%EC%A7%84.jpg",
     "message": "이미지 저장 성공"
 }
 ```
@@ -77,9 +77,9 @@ Body
 ```json
 {
     "imageUrlList": [
-        "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/ceb6189a-f045-4a71-af5f-6a05ae5f7717-%EC%82%AC%EC%A7%84.jpg",
-        "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/ceb6189a-f045-4a71-af5f-6a05ae5f7717-%EC%82%AC%EC%A7%84.jpg",
-        "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/ceb6189a-f045-4a71-af5f-6a05ae5f7717-%EC%82%AC%EC%A7%84.jpg"
+        "https://festino/ceb6189a-f045-4a71-af5f-6a05ae5f7717-%EC%82%AC%EC%A7%84.jpg",
+        "https://festino/ceb6189a-f045-4a71-af5f-6a05ae5f7717-%EC%82%AC%EC%A7%84.jpg",
+        "https://festino/ceb6189a-f045-4a71-af5f-6a05ae5f7717-%EC%82%AC%EC%A7%84.jpg"
     ],
     "success": true,
     "message": "이미지 저장 성공"
