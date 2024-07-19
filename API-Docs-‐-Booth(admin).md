@@ -244,7 +244,7 @@
 ```json
 {
     "adminName" : "스테이크",
-    "adminCategory" : "푸드트럭부스",
+    "adminCategory" : "푸드트럭",
     "boothName" : "조각 스테이크",
     "openTime" : "10:00",
     "closeTime" : "20:00",
@@ -301,7 +301,7 @@
 {
     "boothId" : "3f5ce05c-ea9a-4070-a389-1e155c5e55dd",
     "adminName" : "스테이크",
-    "adminCategory" : "푸드트럭부스",
+    "adminCategory" : "푸드트럭",
     "boothName" : "조각 스테이크",
     "openTime" : "10:00",
     "closeTime" : "20:00",
@@ -365,7 +365,7 @@
     "boothInfo": {
         "boothId": "3f5ce05c-ea9a-4070-a389-1e155c5e55dd",
         "boothName": "조각 스테이크",
-        "adminCategory": "푸드트럭부스",
+        "adminCategory": "푸드트럭",
         "adminName": "스테이크",
         "openTime": "10:00",
         "closeTime": "20:00",
@@ -426,7 +426,7 @@
         },
         {
             "boothId": "3f5ce05c-ea9a-4070-a389-1e155c5e55dd",
-            "adminCategory": "푸드트럭부스",
+            "adminCategory": "푸드트럭",
             "adminName": "스테이크",
             "boothName": "조각 스테이크",
             "openTime": "10:00",
