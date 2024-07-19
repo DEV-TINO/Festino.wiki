@@ -8,6 +8,7 @@
 - **EndPoint:** `/main/order`
 - **Method:** `POST`
 - **Request:**
+    - `boothId`: UUID
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
