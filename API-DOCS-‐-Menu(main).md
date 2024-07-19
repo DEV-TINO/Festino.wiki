@@ -18,7 +18,7 @@
   - `menuImage` : String
   - `menuPrice` : Integer
   - `isSoldOut` : Boolean
-  - `menuType : MenuType
+  - `menuType` : MenuType
 - **Response Success Example:**
 ```json
 {
