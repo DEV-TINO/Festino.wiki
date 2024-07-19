@@ -11,22 +11,23 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `reservationInfo` (reserveNum, isReservation, reservationList)
-      - `reserveNum`: Integer
+  - `reservationInfo` (totalNum, isReservation, reservationList)
+      - `totalNum`: Integer
       - `isReservation`: Boolean
-      - `reservationList`(reservationId, userName, personCount, phoneNum, createAt)
+      - `reservationList`(reservationId, userName, personCount, phoneNum, updateAt, reservationNum)
           - `reservationId` : UUID (unique) 
           - `userName` : String 
           - `personCount` : Integer 
           - `phoneNum` : String
-          - `createAt` : LocalDateTime 
+          - `updateAt` : LocalDateTime 
+          - `reservationNum` : Integer 
 
 - **Response Example:**
 - 성공
 ```json
 {
     "reservationInfo": {
-        "reserveNum": 3,
+        "totalNum": 3,
         "isReservation": true,
         "reservationList": [
             {
@@ -35,7 +36,7 @@
                 "personCount": 4,
                 "phoneNum": "01011112222",
                 "updateAt": "2024-06-27T01:07:38.21122",
-                "isCancel": true
+                "reservationNum": 2
             },
             {
                 "reservationId": "2dea61ed-4fd0-495c-b80c-05f332fb1c26",
@@ -43,7 +44,7 @@
                 "personCount": 4,
                 "phoneNum": "01022223333",
                 "updateAt": "2024-07-14T09:49:17.497347",
-                "isCancel": true
+                "reservationNum": 3
             },
             {
                 "reservationId": "f71e0e71-1f2c-4214-b382-ddfd96308e01",
@@ -51,7 +52,7 @@
                 "personCount": 4,
                 "phoneNum": "01022221112",
                 "updateAt": "2024-07-14T18:44:08.018188",
-                "isCancel": true
+                "reservationNum": 4
             }
         ]
     },
@@ -108,7 +109,7 @@
 ```json
 {
     "success": false,
-    "message": "에약 삭제 중 DAO 저장 실패",
+    "message": "에약 삭제  DAO 저장 실패",
     "deleteInfo": null
 }
 ```
@@ -166,13 +167,11 @@
 - **Method:** `PUT`
 - **Request:** 
   - `boothId` : UUID
-  - `reservationId` : UUID
   - `isReservation` : Boolean
 - **Request Example:**
 ```json
 {
     "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
-    "reservationId" : "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
     "isReservation" : true
 }
 ```
