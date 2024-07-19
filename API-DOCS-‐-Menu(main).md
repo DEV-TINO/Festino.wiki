@@ -18,30 +18,40 @@
   - `menuImage` : String
   - `menuPrice` : Integer
   - `isSoldOut` : Boolean
+  - `menuType : MenuType
 - **Response Success Example:**
 ```json
 {
-    "success" : true,
-    "message" : "주간 부스 저장 성공",
-    "boothInfo": {
-        "boothId" : "d73c93e5-a7c3-490c-b558-5a9423d848e9",
-        "boothName" : "산탁구 화이팅",
-        "adminCategory" : "주간 부스",
-        "adminName" : "산탁구 회장",
-        "openTime" : "10:00",
-        "closeTime" : "17:00",
-        "boothIntro" : "탁구 치는 동아리입니다.",
-        "boothImage" : "sdkljfl",
-        "location" : "jilsdfjlks",
-        "isOpen" : true
-    }
+    "MenuInfo": [
+        {
+            "menuId": "ba4baffc-16bc-4642-aff4-0c1b0c9300ab",
+            "menuName": "탕후루",
+            "menuDescription": "선배 혹시 탕후루도 같이?",
+            "menuImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/6724a695-d84e-4725-a89e-2e549e7c613d-tanghulu.jpeg",
+            "menuPrice": 4000,
+            "isSoldOut": false,
+            "menuType": 0
+        },
+        {
+            "menuId": "0cc2e165-503e-4fed-aa60-44c9d9d2ea1d",
+            "menuName": "먹태",
+            "menuDescription": "건어물의 끝판왕 먹태",
+            "menuImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/150852b1-1054-4acc-a6b9-2c9db23132fb-muktae.jpeg",
+            "menuPrice": 10000,
+            "isSoldOut": false,
+            "menuType": 1
+        },
+       "..."
+    ],
+    "success": true,
+    "message": "메뉴 저장 성공"
 }
 ```
 - **Response failure Example:**
 ```json
 {
     "success" : false,
-    "message" : "주간 부스 저장 시 DAO 저장 실패",
+    "message" : "메뉴 저장 시 DAO 저장 실패",
     "boothInfo": null
 }
 ```
