@@ -117,8 +117,7 @@
 
 - **Endpoint:** `/admin/booth/day/{boothId}`
 - **Method:** `GET`
-- **Request:** : 
-  - `boothId` : UUID (unique)
+- **Request:** : None
 - **Response:**
   - `success` : Boolean
   - `message` : String
@@ -342,8 +341,7 @@
 
 - **Endpoint:** `/admin/booth/food/{boothId}`
 - **Method:** `GET`
-- **Request:** : 
-  - `boothId` : UUID (unique)
+- **Request:** : None
 - **Response:**
   - `success` : Boolean
   - `message` : String
@@ -571,8 +569,7 @@
 
 - **Endpoint:** `/admin/booth/night/{boothId}`
 - **Method:** `GET`
-- **Request:** : 
-  - `boothId` : UUID (unique)
+- **Request:** : None
 - **Response:**
   - `success` : Boolean
   - `message` : String
