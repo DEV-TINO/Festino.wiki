@@ -7,8 +7,7 @@
 
 - **EndPoint:** `/main/menu/all/booth/{boothId}`
 - **Method:** `GET`
-- **Request:** 
-  - `boothId`: UUID
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
