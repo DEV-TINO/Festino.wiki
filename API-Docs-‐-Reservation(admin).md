@@ -5,11 +5,9 @@
 
 **\- type -정렬기준 : "all" 또는 "cancel"**
 
-- **Endpoint:** `/admin/reservation/{type}/booth/{boothId}/`
+- **Endpoint:** `/admin/reservation/{type}/booth/{boothId}`
 - **Method:** `GET`
-- **Request:** 
-  - `boothId`: UUID (unique)
-  - `type`: String
+- **Request:** None
 - **Response:**
   - `success` : Boolean
   - `message` : String
