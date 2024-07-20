@@ -6,8 +6,7 @@
 **\- 공지사항 조회**
 - **Endpoint:** `/admin/notice/{noticeId}`
 - **Method:** `GET`
-- **Request:** 
-  - `noticeId`: UUID (unique)
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
