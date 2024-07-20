@@ -7,8 +7,7 @@
 
 - **EndPoint:** `/main/notice/{noticeId}`
 - **Method:** `GET`
-- **Request:** 
-  - `noticeId` : UUID
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
