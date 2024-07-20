@@ -6,8 +6,7 @@
 **\- 동아리 공연 조회**
 - **Endpoint:** `/admin/club/show/{clubId}`
 - **Method:** `GET`
-- **Request:** 
-  - `clubId`: UUID (unique)
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
