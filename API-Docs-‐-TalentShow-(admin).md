@@ -6,8 +6,7 @@
 **\- 연예인 공연 조회**
 - **Endpoint:** `/admin/talent/show/{talentId}`
 - **Method:** `GET`
-- **Request:** 
-  - `talentId` : UUID (unique)
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
