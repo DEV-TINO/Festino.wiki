@@ -7,8 +7,7 @@
 
 - **EndPoint:** `/main/club/all/date/{day}`
 - **Method:** `GET`
-- **Request:** 
-  - `day`: int
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
@@ -66,8 +65,7 @@
 
 - **EndPoint:** `/main/talent/all/date/{day}`
 - **Method:** `GET`
-- **Request:** 
-  - `day`: int
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
