@@ -63,3 +63,28 @@ Body
     "message": "doesn't user exist"
 }
 ```
+
+### 3. Logout
+**\- 로그아웃**
+
+- **Endpoint:** `/admin/user/logout`
+- **Method:** `POST`
+
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+- **Response Example:**
+- Response Success Example
+```json
+{
+    "success": true,
+    "message": "logout success"
+}
+```
+- Response Failure Example
+```json
+{
+    "success": false,
+    "message": "logout failure"
+}
+```
