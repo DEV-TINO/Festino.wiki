@@ -7,12 +7,14 @@
 
 - **Endpoint:** `/admin/reservation/{type}/booth/{boothId}/`
 - **Method:** `GET`
-- **Request:** None
+- **Request:** 
+  - `boothId`: UUID (unique)
+  - `type`: String
 - **Response:**
   - `success` : Boolean
   - `message` : String
   - `reservationInfo` (totalNum, isReservation, reservationList)
-      - `totalNum`: Integer
+      - `reserveNum`: Integer
       - `isReservation`: Boolean
       - `reservationList`(reservationId, userName, personCount, phoneNum, updateAt, reservationNum)
           - `reservationId` : UUID (unique) 
@@ -27,33 +29,26 @@
 ```json
 {
     "reservationInfo": {
-        "totalNum": 3,
+        "reserveNum": 9,
         "isReservation": true,
         "reservationList": [
             {
-                "reservationId": "b5997ba3-5870-4564-9a87-ce23cd8137fd",
-                "userName": "김경민",
-                "personCount": 4,
-                "phoneNum": "01011112222",
-                "updateAt": "2024-06-27T01:07:38.21122",
-                "reservationNum": 2
+                "reservationId": "2b46fb7b-7720-4f2e-8051-ba930f1db4dd",
+                "userName": "dd2",
+                "personCount": 22,
+                "phoneNum": "13231231212",
+                "updateAt": "2024-07-14T13:10:17.991527",
+                "isCancel": false
             },
             {
-                "reservationId": "2dea61ed-4fd0-495c-b80c-05f332fb1c26",
-                "userName": "이승민",
-                "personCount": 4,
-                "phoneNum": "01022223333",
-                "updateAt": "2024-07-14T09:49:17.497347",
-                "reservationNum": 3
+                "reservationId": "104ddc20-21b6-43be-9c01-d5aeb94d0b4e",
+                "userName": "이희연",
+                "personCount": 3,
+                "phoneNum": "01011111111",
+                "updateAt": "2024-07-17T16:18:09.00781",
+                "isCancel": false
             },
-            {
-                "reservationId": "f71e0e71-1f2c-4214-b382-ddfd96308e01",
-                "userName": "이승민",
-                "personCount": 4,
-                "phoneNum": "01022221112",
-                "updateAt": "2024-07-14T18:44:08.018188",
-                "reservationNum": 4
-            }
+           "..."
         ]
     },
     "success": true,
@@ -82,8 +77,8 @@
 - **Request Example:**
 ```json
 {
-    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
-    "reservationId" : "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId" : "4c0fdc4d-4a3d-4ba7-acc3-0d5d46d7f6f1"
+    "reservationId" : "af0f93f8-60ec-41d9-b041-3de8f3d67f8a"
     "isCancel" : false
 }
 ```
@@ -92,13 +87,13 @@
   - `message` : String
   - `deleteInfo` (boothId, isCancel)
       - `reservationId`: UUID (unique)
-      - `isOpen`: Boolean
+      - `isCancel`: Boolean
 - **Response Example:**
 - 성공
 ```json
 {
     "deleteInfo": {
-        "reservationId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+        "reservationId": "af0f93f8-60ec-41d9-b041-3de8f3d67f8a",
         "isCancel": true
     },
     "success": true,
@@ -127,8 +122,8 @@
 - **Request Example:**
 ```json
 {
-    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
-    "reservationId" : "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId" : "4c0fdc4d-4a3d-4ba7-acc3-0d5d46d7f6f1"
+    "reservationId" : "af0f93f8-60ec-41d9-b041-3de8f3d67f8a"
     "isCancel" : true
 }
 ```
@@ -143,7 +138,7 @@
 ```json
 {
     "restoreInfo": {
-        "reservationId": "da8ad9cb-6dbe-482a-abd7-8add24e5d7b2",
+        "reservationId": "af0f93f8-60ec-41d9-b041-3de8f3d67f8a",
         "isCancel": false
     },
     "success": true,
@@ -171,7 +166,7 @@
 - **Request Example:**
 ```json
 {
-    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "boothId" : "4c0fdc4d-4a3d-4ba7-acc3-0d5d46d7f6f1"
     "isReservation" : true
 }
 ```
@@ -186,7 +181,7 @@
 ```json
 {
     "reservationInfo": {
-        "boothId": "3a44d49f-44c0-4939-b7e8-440544eb47b2",
+        "boothId": "4c0fdc4d-4a3d-4ba7-acc3-0d5d46d7f6f1",
         "isReservation": false
     },
     "success": true,
