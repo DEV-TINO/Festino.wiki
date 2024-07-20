@@ -7,8 +7,7 @@
 
 - **EndPoint:** `/main/booth/day/{boothId}`
 - **Method:** `GET`
-- **Request:** 
-  - `boothId`: UUID (unique)
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
@@ -58,8 +57,7 @@
 
 - **EndPoint:** `/main/booth/night/{boothId}`
 - **Method:** `GET`
-- **Request:** 
-  - `boothId`: UUID (unique)
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
@@ -143,8 +141,7 @@
 **\- 푸드트럭 부스 디테일 조회**
 - **EndPoint:** `/main/booth/food/{boothId}`
 - **Method:** `GET`
-- **Request:** : 
-  - `boothId` : UUID (unique)
+- **Request:** : None
 - **Response:**
   - `success` : Boolean
   - `message` : String
