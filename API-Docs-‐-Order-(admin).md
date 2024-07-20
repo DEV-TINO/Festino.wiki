@@ -42,8 +42,7 @@
 **\- 주문내역 상세보기**
 - **Endpoint:** `/admin/booth/{boothId}/order/detail`
 - **Method:** `GET`
-- **Request:**
-  - `orderId`: UUID (unique)
+- **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
