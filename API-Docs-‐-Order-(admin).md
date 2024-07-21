@@ -603,6 +603,68 @@
 
 ### 9. Get Statistic
 **\- 주문 통계 조회**
+- **Endpoint:** `/admin/booth/{boothId}/order/statistic/{date}`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `statistic` : Statistic (totalSale, menuSaleList)
+    - `totalSale` : Integer
+    - `menuSaleList` : MenuSale (menuCount, menuSale, menuName)
+      - `menuName` : String
+      - `menuCount` : Integer
+      - `menuSale` : Integer
+- **Response Success Example:**
+```json
+{
+    "statistic": {
+        "totalSale": 7000,
+        "menuSaleList": [
+            {
+                "menuCount": 0,
+                "menuSale": 0,
+                "menuName": "탕후루"
+            },
+            {
+                "menuCount": 1,
+                "menuSale": 7000,
+                "menuName": "만두"
+            },
+            {
+                "menuCount": 0,
+                "menuSale": 0,
+                "menuName": "스테이크"
+            },
+            {
+                "menuCount": 0,
+                "menuSale": 0,
+                "menuName": "오뎅탕"
+            },
+            {
+                "menuCount": 0,
+                "menuSale": 0,
+                "menuName": "마라탕"
+            },
+            {
+                "menuCount": 0,
+                "menuSale": 0,
+                "menuName": "먹태"
+            }
+        ]
+    },
+    "success": true,
+    "message": "통계 조회 성공"
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "statistic": null,
+    "success": false,
+    "message": "통계 조회 시 DAO 검색 실패"
+}
+```
 
 
 
