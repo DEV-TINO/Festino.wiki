@@ -194,117 +194,74 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `boothId`: UUID
-  - `boothName`: String
-  - `adminCategory`: String
-  - `adminName`: String
-  - `openTime`: String
-  - `closeTime`: String
-  - `boothIntro`: String
-  - `boothImage`: String
-  - `location`: String
-  - `isOpen`: Boolean
+  - `boothList`: (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+    - `boothId`: UUID
+    - `boothName`: String
+    - `adminCategory`: String
+    - `adminName`: String
+    - `openTime`: String
+    - `closeTime`: String
+    - `boothIntro`: String
+    - `boothImage`: String
+    - `location`: String
+    - `isOpen`: Boolean
 - **Response Success Example:**
 ```json
 {
-    "boothInfo": {
-        "nightBoothInfo": [
-            {
-                "boothId": "4c0fdc4d-4a3d-4ba7-acc3-0d5d46d7f6f1",
-                "boothName": "MECA : 메이드 카페",
-                "adminCategory": "야간부스",
-                "adminName": "메카트로닉스공학과",
-                "openTime": "18:00",
-                "closeTime": "24:00",
-                "boothIntro": "한국공학대학교 제25대 메카트로닉스공학부 학생회 Drawing",
-                "boothImage": "https://festino/ba46faf0-bd78-4a78-a68b-3980304dc45e-mecatronic-nightBooth.jpg",
-                "location": "운동장",
-                "isOpen": true
-            },
-            {
-                "boothId": "a1084779-1d3b-4846-8bf7-64f2731f6bbb",
-                "boothName": "생화공 부스",
-                "adminCategory": "야간부스",
-                "adminName": "생명화학공학과",
-                "openTime": "18:00",
-                "closeTime": "24:00",
-                "boothIntro": "한국공학대학교 제25대 생명화학공학과 학생회 Winn!",
-                "boothImage": "https://festino/e8c94ee7-3e7e-4bd8-8f8f-9af7dd078e98-biometic-nightBooth.jpg",
-                "location": "운동장",
-                "isOpen": true
-            },
-           "..."
-        ],
-        "dayBoothInfo": [
-            {
-                "boothId": "af434c51-aff5-4401-836b-165087d1dde2",
-                "boothName": "어쿠스틱",
-                "adminCategory": "주간부스",
-                "adminName": "소리새",
-                "openTime": "12:00",
-                "closeTime": "18:00",
-                "boothIntro": "한국공학대학교 어쿠스틱 동아리 소리새입니다.",
-                "boothImage": "https://festino/4dd2a305-2f5b-4916-b9d2-78a5ebc9c194-sorisae-dayBooth.jpg",
-                "location": "C동 앞",
-                "isOpen": true
-            },
-            {
-                "boothId": "27ad2db8-be10-405e-972e-31219e6ee2b8",
-                "boothName": "덕달구나",
-                "adminCategory": "주간부스",
-                "adminName": "CCC",
-                "openTime": "12:00",
-                "closeTime": "18:00",
-                "boothIntro": "한국 대학생 선교회 CCC입니다.",
-                "boothImage": "https://festino/f656c478-07d9-4d38-a6e4-5c3590150073-CCC-dayBooth.jpg",
-                "location": "B동 앞",
-                "isOpen": true
-            },
-           "..."
-        ],
-        "foodBoothInfo": [
-            {
-                "boothId": "7236f43a-575d-4f4e-bb21-19557365c99c",
-                "boothName": "cookie and coffee",
-                "adminCategory": "푸드트럭",
-                "adminName": "커피",
-                "openTime": "10:00",
-                "closeTime": "20:00",
-                "boothIntro": "커피 푸드트럭입니다.",
-                "boothImage": "https://festino/9364e6d1-68cf-44cc-ac02-ee9f7ea69e9e-coffee-foodBooth1.webp",
-                "location": "D동 앞",
-                "isOpen": true
-            },
-            {
-                "boothId": "92238570-dca6-48c8-aadc-9f4f0b9d0c5b",
-                "boothName": "chicken and gangjeong",
-                "adminCategory": "푸드트럭",
-                "adminName": "치킨",
-                "openTime": "10:00",
-                "closeTime": "20:00",
-                "boothIntro": "치킨 푸드트럭입니다.",
-                "boothImage": "https://festino/096b4c70-64c1-4edc-96f0-f02c4691deb6-chicken-foodBooth1.jpeg",
-                "location": "토비동산 앞",
-                "isOpen": true
-            },
-           "..."
-        ]
-    },
+    "boothInfo": [
+        {
+            "boothId": "bcb6ddc2-1116-4729-a643-fa8f3bb5408f",
+            "boothName": "컴공 선생",
+            "adminCategory": "야간부스",
+            "adminName": "컴퓨터공학부",
+            "openTime": "18:00",
+            "closeTime": "24:00",
+            "boothIntro": "코딩 싫어 코딩 안돼 코딩 멈춰!!!!",
+            "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/d4e9b5c4-8b42-425a-9726-f526c415f257-computerLogo-nightBooth.jpg",
+            "location": "운동장",
+            "isOpen": true
+        },
+        {
+            "boothId": "af434c51-aff5-4401-836b-165087d1dde2",
+            "boothName": "어쿠스틱",
+            "adminCategory": "주간부스",
+            "adminName": "소리새",
+            "openTime": "12:00",
+            "closeTime": "18:00",
+            "boothIntro": "한국공학대학교 어쿠스틱 동아리 소리새입니다.",
+            "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/4dd2a305-2f5b-4916-b9d2-78a5ebc9c194-sorisae-dayBooth.jpg",
+            "location": "C동 앞",
+            "isOpen": true
+        },
+        {
+            "boothId": "7236f43a-575d-4f4e-bb21-19557365c99c",
+            "boothName": "cookie and coffee",
+            "adminCategory": "푸드트럭",
+            "adminName": "커피",
+            "openTime": "10:00",
+            "closeTime": "20:00",
+            "boothIntro": "커피 푸드트럭입니다.",
+            "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/9364e6d1-68cf-44cc-ac02-ee9f7ea69e9e-coffee-foodBooth1.webp",
+            "location": "D동 앞",
+            "isOpen": true
+        },
+       "..."
+    ],
     "success": true,
-    "message": "전체 부스 저장 성공"
+    "message": "전체 부스 조회 성공"
 }
 ```
 - **Response failure Example:**
 ```json
 {
     "success" : false,
-    "message" : "부스 저장 시 DAO 저장 실패",
+    "message" : "전체 부스 조회 실",
     "boothInfo": null
 }
 ```
 ### 5. Get Night Booth Reservation
 **\- 예약 시 야간 부스 전체 조회**
-- **EndPoint:** `/main/booth/night/all`
+- **EndPoint:** `/main/booth/night/reservation/all`
 - **Method:** `GET`
 - **Request:** : None
 - **Response:**
@@ -346,5 +303,188 @@
     "boothInfo": null,
     "success": false,
     "message": "야간 부스 저장 시 DAO 저장 실패"
+}
+```
+### 6. Get Day Booths
+**\- 주간 부스 전체 조회**
+- **EndPoint:** `/main/booth/day/all`
+- **Method:** `GET`
+- **Request:** : None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+      - `boothId`: UUID (unique)
+      - `boothName`: String
+      - `adminCategory`: String
+      - `adminName`: String
+      - `openTime`: String
+      - `closeTime`: String
+      - `boothIntro`: String
+      - `boothImage`: String
+      - `location`: String
+      - `isOpen`: Boolean
+- **Response Success Example:**
+```json
+{
+    "success": true,
+    "message": "전체 주간부스 조회 성공",
+    "boothList": [
+        {
+            "boothId": "af434c51-aff5-4401-836b-165087d1dde2",
+            "boothName": "어쿠스틱",
+            "adminCategory": "주간부스",
+            "adminName": "소리새",
+            "openTime": "12:00",
+            "closeTime": "18:00",
+            "boothIntro": "한국공학대학교 어쿠스틱 동아리 소리새입니다.",
+            "boothImage": "https://festino/4dd2a305-2f5b-4916-b9d2-78a5ebc9c194-sorisae-dayBooth.jpg",
+            "location": "C동 앞",
+            "isOpen": true
+        },
+        {
+            "boothId": "d63708e0-5f4e-4c10-9465-e8cb10b7fd84",
+            "boothName": "쇼미더머니",
+            "adminCategory": "주간부스",
+            "adminName": "미러스",
+            "openTime": "12:00",
+            "closeTime": "18:00",
+            "boothIntro": "한국공학대학교 힙합 동아리 미러스입니다.",
+            "boothImage": "https://festino/d7cf5249-b6f9-4575-bb51-6e4cdf525d6c-mirus-dayBooth2.jpg",
+            "location": "체육관 앞",
+            "isOpen": true
+        },
+       "..."
+    ]
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "boothInfo": null,
+    "success": false,
+    "message": "전체 주간부스 조회 실패"
+}
+```
+### 7. Get Night Booths
+**\- 야간 부스 전체 조회**
+- **EndPoint:** `/main/booth/night/all`
+- **Method:** `GET`
+- **Request:** : None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+      - `boothId`: UUID (unique)
+      - `boothName`: String
+      - `adminCategory`: String
+      - `adminName`: String
+      - `openTime`: String
+      - `closeTime`: String
+      - `boothIntro`: String
+      - `boothImage`: String
+      - `location`: String
+      - `isOpen`: Boolean
+- **Response Success Example:**
+```json
+{
+    "success": true,
+    "message": "전체 야간부스 조회 성공",
+    "boothList": [
+        {
+            "boothId": "bcb6ddc2-1116-4729-a643-fa8f3bb5408f",
+            "boothName": "컴공 선생",
+            "adminCategory": "야간부스",
+            "adminName": "컴퓨터공학부",
+            "openTime": "18:00",
+            "closeTime": "24:00",
+            "boothIntro": "코딩 싫어 코딩 안돼 코딩 멈춰!!!!",
+            "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/d4e9b5c4-8b42-425a-9726-f526c415f257-computerLogo-nightBooth.jpg",
+            "location": "운동장",
+            "isOpen": true
+        },
+        {
+            "boothId": "a1084779-1d3b-4846-8bf7-64f2731f6bbb",
+            "boothName": "생화공 부스",
+            "adminCategory": "야간부스",
+            "adminName": "생명화학공학과",
+            "openTime": "18:00",
+            "closeTime": "24:00",
+            "boothIntro": "한국공학대학교 제25대 생명화학공학과 학생회 Winn!",
+            "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/e8c94ee7-3e7e-4bd8-8f8f-9af7dd078e98-biometic-nightBooth.jpg",
+            "location": "운동장",
+            "isOpen": true
+        },
+       "..."
+    ]
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "boothInfo": null,
+    "success": false,
+    "message": "전체 야간부스 조회 실패"
+}
+```
+### 8. Get Food Booths
+**\- 푸드트럭 전체 조회**
+- **EndPoint:** `/main/booth/food/all`
+- **Method:** `GET`
+- **Request:** : None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+      - `boothId`: UUID (unique)
+      - `boothName`: String
+      - `adminCategory`: String
+      - `adminName`: String
+      - `openTime`: String
+      - `closeTime`: String
+      - `boothIntro`: String
+      - `boothImage`: String
+      - `location`: String
+      - `isOpen`: Boolean
+- **Response Success Example:**
+```json
+{
+    "success": true,
+    "message": "전체 푸드트럭 조회 성공",
+    "boothList": [
+        {
+            "boothId": "7236f43a-575d-4f4e-bb21-19557365c99c",
+            "boothName": "cookie and coffee",
+            "adminCategory": "푸드트럭",
+            "adminName": "커피",
+            "openTime": "10:00",
+            "closeTime": "20:00",
+            "boothIntro": "커피 푸드트럭입니다.",
+            "boothImage": "https://festino/9364e6d1-68cf-44cc-ac02-ee9f7ea69e9e-coffee-foodBooth1.webp",
+            "location": "D동 앞",
+            "isOpen": true
+        },
+        {
+            "boothId": "92238570-dca6-48c8-aadc-9f4f0b9d0c5b",
+            "boothName": "chicken and gangjeong",
+            "adminCategory": "푸드트럭",
+            "adminName": "치킨",
+            "openTime": "10:00",
+            "closeTime": "20:00",
+            "boothIntro": "치킨 푸드트럭입니다.",
+            "boothImage": "https://festino/096b4c70-64c1-4edc-96f0-f02c4691deb6-chicken-foodBooth1.jpeg",
+            "location": "토비동산 앞",
+            "isOpen": true
+        },
+       "..."
+    ]
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "boothInfo": null,
+    "success": false,
+    "message": "전체 푸드트럭 조회 실패"
 }
 ```
