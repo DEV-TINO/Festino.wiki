@@ -98,7 +98,7 @@
 ```
 
 ### 3.Get All Orders
-**\- 전체 주문조회**
+**\- 전체 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/all/{date}`
 - **Method:** `GET`
 - **Request:** None
@@ -177,8 +177,12 @@
 }
 ```
 
-### 4.Get Waiting-deposit Orders
-**\- 입금대기 주문조회**
+
+### 4.Get Now Orders
+**\- 실시간 주문 조회**
+
+### 5.Get Waiting-deposit Orders
+**\- 입금대기 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/deposit/all/{date}`
 - **Method:** `GET`
 - **Request:** None
@@ -255,8 +259,14 @@
 }
 ```
 
-### 5.Get Finished Orders
-**\- 조리완료 주문조회**
+
+### 6.Get Cooking Orders
+**\- 조리중 주문 조회**
+
+
+
+### 7.Get Finished Orders
+**\- 조리완료 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/finish/all/{date}`
 - **Method:** `GET`
 - **Request:** None
@@ -312,7 +322,8 @@
 }
 ```
 
-### 6. Get Cancel orders
+
+### 8. Get Cancel orders
 **\- 취소 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/cancel/all/{date}`
 - **Method:** `GET`
@@ -369,7 +380,13 @@
 }
 ```
 
-### 7. Delete order
+
+### 9. Get Statistic
+**\- 주문 통계 조회**
+
+
+
+### 10. Cancel Order
 **\- 주문 취소**
 - **Endpoint:** `/admin/booth/{boothId}/order/cancel`
 - **Method:** `DELETE`
@@ -399,7 +416,7 @@
 }
 ```
 
-### 8.Update Cancel Order
+### 11.Update Cancel Order
 **\- 주문 취소 복구**
 - **Endpoint:** `/admin/booth/{boothId}/order/cancel/restore`
 - **Method:** `PUT`
@@ -439,7 +456,7 @@
 }
 ```
 
-### 9.Update isDeposit
+### 12.Update isDeposit
 **\- 입금 확인**
 - **Endpoint:** `/admin/booth/{boothId}/order/deposit`
 - **Method:** `PUT`
@@ -477,7 +494,7 @@
 }
 ```
 
-### 10.Update Order Finished
+### 13.Update Order Finished
 **\- Order 조리 완료**
 - **Endpoint:** `/admin/booth/{boothId}/order/finish`
 - **Method:** `PUT`
@@ -518,7 +535,7 @@
 }
 ```
 
-### 11.Restore Order Finished
+### 14.Restore Order Finished
 **\- Order 조리 완료 복구**
 - **Endpoint:** `/admin/booth/{boothId}/order/finish/restore`
 - **Method:** `PUT`
@@ -558,7 +575,7 @@
 }
 ```
 
-### 12.Update Cook isEnd
+### 15.Update Cook isEnd
 **\- Cook 조리 완료**
 - **Endpoint:** `/admin/booth/{boothId}/order/cook/finish`
 - **Method:** `PUT`
@@ -596,7 +613,7 @@
 }
 ```
 
-### 13.Update Served Count
+### 16.Update Served Count
 **\- 서빙 수량 변경**
 - **Endpoint:** `/admin/booth/{boothId}/order/cook/count`
 - **Method:** `PUT`
