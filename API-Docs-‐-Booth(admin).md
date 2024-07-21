@@ -11,7 +11,6 @@
   - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
-  - `location` : String
   - `boothIntro` : String
   - `boothImage` : List<String>
   - `isOpen` : Boolean
@@ -28,7 +27,6 @@
         "https://festino/7ea1d4e0-ae96-4044-b4b0-c830eeaeece3-feal.jpg",
         "https://festino/b2be3e8c-d7f8-4a1a-abdf-574700b27ff3-feal-dayBooth.jpeg"
     ],
-    "location" : "D동 앞",
     "isOpen" : true
 }
 ```
@@ -67,7 +65,6 @@
   - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
-  - `location` : String
   - `boothIntro` : String
   - `boothImage` : List<String>
   - `isOpen` : Boolean
@@ -85,7 +82,6 @@
         "https://festino/7ea1d4e0-ae96-4044-b4b0-c830eeaeece3-feal.jpg",
         "https://festino/b2be3e8c-d7f8-4a1a-abdf-574700b27ff3-feal-dayBooth.jpeg"
     ],
-    "location" : "D동 앞",
     "isOpen" : true
 }
 ```
@@ -235,7 +231,6 @@
   - `adminCategory` : String
   - `openTime` : String
   - `closeTime` : String
-  - `location` : String
   - `boothIntro` : String
   - `boothImage` : List<String>
   - `isOpen` : Boolean
@@ -252,7 +247,6 @@
         "https://festino/39d929fc-1834-4066-9692-ed2d13b28dfd-steak-foodBooth1.jpg",
         "https://festino/099d87e1-4099-411d-84d3-9d7aad7b07b3-steak-foodBooth2.jpg"
     ],
-    "location" : "토비동산 앞",
     "isOpen" : true
 }
 ```
@@ -291,7 +285,6 @@
   - `adminCategory` : String
   - `openTime` : String
   - `closeTime` : String
-  - `location` : String
   - `boothIntro` : String
   - `boothImage` : List<String>
   - `isOpen` : Boolean
@@ -309,7 +302,6 @@
         "https://festino/39d929fc-1834-4066-9692-ed2d13b28dfd-steak-foodBooth1.jpg",
         "https://festino/099d87e1-4099-411d-84d3-9d7aad7b07b3-steak-foodBooth2.jpg"
     ],
-    "location" : "토비동산 앞",
     "isOpen" : true
 }
 ```
@@ -456,7 +448,6 @@
   - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
-  - `location` : String
   - `boothIntro` : String
   - `boothImage` : String
   - `isOrder` : Boolean
@@ -475,7 +466,6 @@
     ],
     "openTime" : "18:00",
     "closeTime" : "24:00",
-    "location" : "운동장",
     "isOpen" : true, 
     "isOrder" : true,
     "isReservation" : true
@@ -516,7 +506,6 @@
   - `adminName` : String
   - `openTime` : String
   - `closeTime` : String
-  - `location` : String
   - `boothIntro` : String
   - `boothImage` : String
   - `isOrder` : Boolean
@@ -536,7 +525,6 @@
 ],
     "openTime" : "18:00",
     "closeTime" : "24:00",
-    "location" : "운동장",
     "isOpen" : true, 
     "isOrder" : true,
     "isReservation" : true
