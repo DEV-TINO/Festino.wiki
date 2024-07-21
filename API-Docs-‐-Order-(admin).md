@@ -178,7 +178,7 @@
 ```
 
 
-### 4.Get Now Orders
+### 4.Get All Now Orders
 **\- 실시간 주문 조회**
 
 ### 5.Get Waiting-deposit Orders
@@ -260,12 +260,12 @@
 ```
 
 
-### 6.Get Cooking Orders
+### 6.Get All Cooking Orders
 **\- 조리중 주문 조회**
 
 
 
-### 7.Get Finished Orders
+### 7.Get All Finish Orders
 **\- 조리완료 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/finish/all/{date}`
 - **Method:** `GET`
@@ -323,7 +323,7 @@
 ```
 
 
-### 8. Get Cancel orders
+### 8. Get All Cancel orders
 **\- 취소 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/cancel/all/{date}`
 - **Method:** `GET`
@@ -386,7 +386,7 @@
 
 
 
-### 10. Cancel Order
+### 10. Update Order Cancel
 **\- 주문 취소**
 - **Endpoint:** `/admin/booth/{boothId}/order/cancel`
 - **Method:** `DELETE`
@@ -416,7 +416,7 @@
 }
 ```
 
-### 11.Update Cancel Order
+### 11.Update Order Cancel Restore
 **\- 주문 취소 복구**
 - **Endpoint:** `/admin/booth/{boothId}/order/cancel/restore`
 - **Method:** `PUT`
@@ -456,7 +456,7 @@
 }
 ```
 
-### 12.Update isDeposit
+### 12.Update Order isDeposit
 **\- 입금 확인**
 - **Endpoint:** `/admin/booth/{boothId}/order/deposit`
 - **Method:** `PUT`
@@ -494,7 +494,7 @@
 }
 ```
 
-### 13.Update Order Finished
+### 13.Update Order isFinish
 **\- Order 조리 완료**
 - **Endpoint:** `/admin/booth/{boothId}/order/finish`
 - **Method:** `PUT`
@@ -535,7 +535,7 @@
 }
 ```
 
-### 14.Restore Order Finished
+### 14.Update Order isFinish Restore
 **\- Order 조리 완료 복구**
 - **Endpoint:** `/admin/booth/{boothId}/order/finish/restore`
 - **Method:** `PUT`
@@ -575,7 +575,7 @@
 }
 ```
 
-### 15.Update Cook isEnd
+### 15.Update Cook isFinish
 **\- Cook 조리 완료**
 - **Endpoint:** `/admin/booth/{boothId}/order/cook/finish`
 - **Method:** `PUT`
@@ -613,7 +613,7 @@
 }
 ```
 
-### 16.Update Served Count
+### 16.Update Cook ServedCount
 **\- 서빙 수량 변경**
 - **Endpoint:** `/admin/booth/{boothId}/order/cook/count`
 - **Method:** `PUT`
