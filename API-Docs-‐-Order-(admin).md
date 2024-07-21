@@ -198,7 +198,16 @@
         - `menuName`: String
         - `menuCount`: Integer
         - `menuPrice`: Integer
-
+    - `cookingList` : Menu (menuId, menuName, tableCount, totalRemainCount, cookList)
+      - `menuId` : UUID (unique)
+      - `menuName` : String
+      - `tableCount` : Integer
+      - `totalRemainCount` : Integer
+      - `cookList` : Cook (cookId, tableNum, totalCount, servedCount)
+        - `cookId` : UUID (unique)
+        - `tableNum` : Integer
+        - `totalCount` : Integer
+        - `servedCount` : Integer
     - `finishList`: Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuList)
       - `orderId`: UUID
       - `orderNum` : Integer
@@ -210,8 +219,123 @@
         - `menuName`: String
         - `menuCount`: Integer
         - `menuPrice`: Integer
-
-
+- **Response Success Example:**
+```json
+{
+    "nowInfo": {
+        "waitDepositList": [
+            {
+                "orderId": "2f6a7a9a-f7aa-4041-afa7-6d1803f2fd0d",
+                "orderNum": 12,
+                "tableNum": 5,
+                "userName": "이희연",
+                "phoneNum": "01012121212",
+                "totalPrice": 11000,
+                "menuList": [
+                    {
+                        "menuName": "치즈닭꼬치",
+                        "menuPrice": 4000,
+                        "menuCount": 4
+                    },
+                    {
+                        "menuName": "돈까스",
+                        "menuPrice": 7000,
+                        "menuCount": 1
+                    }
+                ]
+            },
+            {
+                "orderId": "a6ffd269-4aa2-4ad0-8f74-63a2733582b7",
+                "orderNum": 18,
+                "tableNum": 0,
+                "userName": "dd",
+                "phoneNum": "01011112222",
+                "totalPrice": 57000,
+                "menuList": [
+                    {
+                        "menuName": "오뎅탕",
+                        "menuCount": 1,
+                        "menuPrice": 12000
+                    },
+                    {
+                        "menuName": "스테이크",
+                        "menuCount": 3,
+                        "menuPrice": 45000
+                    }
+                ]
+            }
+        ],
+        "cookingList": [
+            {
+                "menuId": "61af2f1d-44c7-4f6e-92fb-11cb225f1162",
+                "menuName": "탕후루",
+                "tableCount": 0,
+                "totalRemainCount": 0,
+                "cookList": []
+            },
+            {
+                "menuId": "63767352-db53-46ca-8e33-220e2cb973e3",
+                "menuName": "만두",
+                "tableCount": 1,
+                "totalRemainCount": 1,
+                "cookList": [
+                    {
+                        "servedCount": 0,
+                        "cookId": "ad7eaf2d-be2a-4af3-98b8-33fa53c2364c",
+                        "tableNum": 2,
+                        "totalCount": 1
+                    },
+                    {
+                        "servedCount": 3,
+                        "cookId": "bd7eaf2d-be2a-4af3-98b8-33fa53c2364c",
+                        "tableNum": 2,
+                        "totalCount": 5
+                    }
+                ]
+            },
+            {
+                "menuId": "217ba9a3-71e1-401b-8373-471b5aa2b839",
+                "menuName": "스테이크",
+                "tableCount": 0,
+                "totalRemainCount": 0,
+                "cookList": []
+            }
+        ],
+        "finishList": [
+            {
+                "orderId": "8f8afa97-797c-4506-9a46-b9543d554a9b",
+                "orderNum": 7,
+                "tableNum": 5,
+                "userName": "이희연",
+                "phoneNum": "01012121212",
+                "totalPrice": 11000,
+                "menuList": [
+                    {
+                        "menuName": "치즈닭꼬치",
+                        "menuPrice": 1000,
+                        "menuCount": 4
+                    },
+                    {
+                        "menuName": "돈까스",
+                        "menuPrice": 7000,
+                        "menuCount": 1
+                    }
+                ]
+            }
+        ]
+    },
+    "success": true,
+    "message": "실시간 주문 조회 성공"
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "success": false,
+    "message": "실시간 주문 조회 시 DAO 검색 실패",
+    "orderInfo": null
+}
+```
 
 ### 5.Get All Wait-deposit Orders
 **\- 입금대기 주문 조회**
