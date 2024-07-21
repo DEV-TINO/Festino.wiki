@@ -2,9 +2,9 @@
 
 ## Endpoints
 
-### 1.Get All Simple Orders
-**\- 테이블 주문 현황**
-- **Endpoint:** `/admin/booth/{boothId}/order/table`
+### 1.Get All Table Orders
+**\- 테이블 주문 현황 조회**
+- **Endpoint:** `/admin/booth/{boothId}/order/table/{date}`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -20,24 +20,16 @@
 ```json
 {
     "success": true,
-    "message": "테이블 주문 현황 조회 성공",
     "orderList": [
         {
-            "orderId": "8f8afa97-797c-4506-9a46-b9543d554a9b",
+            "orderId": "2b8dcf69-5237-4ab0-93e5-918561177cf1",
             "orderType": "COOKING",
             "tableNum": 5,
             "servedCount": 0,
             "totalCount": 0
-        },
-        {
-            "orderId": "f9904d9c-4d28-4f4d-b156-3ef1b8b3ed78",
-            "orderType": "COOKING",
-            "tableNum": 5,
-            "servedCount": 0,
-            "totalCount": 0
-        },
-       "..."
-    ]
+        }
+    ],
+    "message": "테이블 주문 현황 조회 성공"
 }
 ```
 - **Response Failure Example:**
@@ -49,37 +41,38 @@
 }
 ```
 
-### 2.Get Order Detail
-**\- 주문내역 상세보기**
-- **Endpoint:** `/admin/booth/{boothId}/order/{order}`
+### 2.Get Detail Order
+**\- 주문 상세 조회**
+- **Endpoint:** `/admin/booth/{boothId}/order/{orderId}`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orderInfo` Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuInfo)
+  - `orderInfo` Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuList)
     - `orderId`: UUID
     - `orderNum` : Integer
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
     - `totalPrice`: Integer
-    - `menuInfo`: Menu (menuName, menuPrice, menuCount)
+    - `menuList`: Menu (menuName, menuPrice, menuCount)
       - `menuName`: String
       - `menuCount`: Integer
       - `menuPrice`: Integer
 - **Response Success Example:**
 ```json
 {
+{
     "success": true,
     "orderInfo": {
-        "orderId": "f9904d9c-4d28-4f4d-b156-3ef1b8b3ed78",
-        "orderNum": 3,
+        "orderId": "2b8dcf69-5237-4ab0-93e5-918561177cf1",
+        "orderNum": 1,
         "tableNum": 5,
-        "userName": "이희연",
-        "phoneNum": "01012121212",
+        "userName": "이승민",
+        "phoneNum": "01022221111",
         "totalPrice": 11000,
-        "menuInfo": [
+        "menuList": [
             {
                 "menuName": "치즈닭꼬치",
                 "menuPrice": 1000,
@@ -106,13 +99,13 @@
 
 ### 3.Get All Orders
 **\- 전체 주문조회**
-- **Endpoint:** `/admin/booth/{boothId}/order/all`
+- **Endpoint:** `/admin/booth/{boothId}/order/all/{date}`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orderList`: Order (orderId, orderType, orderNum, tableNum, userName, phoneNum, totalPrice, menuInfo)
+  - `orderList`: Order (orderId, orderType, orderNum, tableNum, userName, phoneNum, totalPrice, menuList)
     - `orderId`: UUID
     - `orderType` : String
     - `orderNum` : Integer
@@ -120,7 +113,7 @@
     - `userName`: String
     - `phoneNum`: String
     - `totalPrice`: Integer
-    - `menuInfo`: Menu (menuName, menuPrice, menuCount)
+    - `menuList`: Menu (menuName, menuPrice, menuCount)
       - `menuName`: String
       - `menuCount`: Integer
       - `menuPrice`: Integer
@@ -130,14 +123,14 @@
     "success": true,
     "orderList": [
         {
-            "orderId": "0983a813-b23b-4662-93e8-d7db4eaffacf",
+            "orderId": "2f6a7a9a-f7aa-4041-afa7-6d1803f2fd0d",
             "orderType": "WAIT_DEPOSIT",
-            "orderNum": 13,
+            "orderNum": 12,
             "tableNum": 5,
             "userName": "이희연",
             "phoneNum": "01012121212",
             "totalPrice": 11000,
-            "menuInfo": [
+            "menuList": [
                 {
                     "menuName": "치즈닭꼬치",
                     "menuPrice": 4000,
@@ -151,14 +144,14 @@
             ]
         },
         {
-            "orderId": "8f8afa97-797c-4506-9a46-b9543d554a9b",
+            "orderId": "5cfff819-f2ad-4f3f-9fb5-12bb2f88e064",
             "orderType": "COOKING",
-            "orderNum": 7,
+            "orderNum": 1,
             "tableNum": 5,
-            "userName": "이희연",
-            "phoneNum": "01012121212",
+            "userName": "이승민",
+            "phoneNum": "01022221111",
             "totalPrice": 11000,
-            "menuInfo": [
+            "menuList": [
                 {
                     "menuName": "치즈닭꼬치",
                     "menuPrice": 1000,
@@ -170,8 +163,7 @@
                     "menuCount": 1
                 }
             ]
-        },
-       "..."
+        }
     ],
     "message": "전체 주문 조회 성공"
 }
@@ -187,20 +179,20 @@
 
 ### 4.Get Waiting-deposit Orders
 **\- 입금대기 주문조회**
-- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Endpoint:** `/admin/booth/{boothId}/order/deposit/all/{date}`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orderList`: Order (orderId, orderNum, tableNum, userName, phoneNum, menuInfo)
+  - `waitDepositList`: Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuList)
     - `orderId`: UUID
     - `orderNum` : Integer
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
     - `totalPrice`: Integer
-    - `menuInfo`: Menu (menuName, menuPrice, menuCount)
+    - `menuList`: Menu (menuName, menuPrice, menuCount)
       - `menuName`: String
       - `menuCount`: Integer
       - `menuPrice`: Integer
@@ -208,16 +200,15 @@
 ```json
 {
     "success": true,
-    "orderList": [
+    "waitDepositList": [
         {
-            "orderId": "0983a813-b23b-4662-93e8-d7db4eaffacf",
-            "orderType": "WAIT_DEPOSIT",
-            "orderNum": 13,
+            "orderId": "2f6a7a9a-f7aa-4041-afa7-6d1803f2fd0d",
+            "orderNum": 12,
             "tableNum": 5,
             "userName": "이희연",
             "phoneNum": "01012121212",
             "totalPrice": 11000,
-            "menuInfo": [
+            "menuList": [
                 {
                     "menuName": "치즈닭꼬치",
                     "menuPrice": 4000,
@@ -231,27 +222,26 @@
             ]
         },
         {
-            "orderId": "8f8afa97-797c-4506-9a46-b9543d554a9b",
-            "orderType": "COOKING",
-            "orderNum": 7,
-            "tableNum": 5,
-            "userName": "이희연",
-            "phoneNum": "01012121212",
-            "totalPrice": 11000,
-            "menuInfo": [
+            "orderId": "a6ffd269-4aa2-4ad0-8f74-63a2733582b7",
+            "orderNum": 18,
+            "tableNum": 0,
+            "userName": "dd",
+            "phoneNum": "01011112222",
+            "totalPrice": 57000,
+            "menuList": [
                 {
-                    "menuName": "치즈닭꼬치",
-                    "menuPrice": 1000,
-                    "menuCount": 4
+                    "menuName": "오뎅탕",
+                    "menuCount": 1,
+                    "menuPrice": 12000
                 },
                 {
-                    "menuName": "돈까스",
-                    "menuPrice": 7000,
-                    "menuCount": 1
+                    "menuName": "스테이크",
+                    "menuCount": 3,
+                    "menuPrice": 45000
                 }
             ]
         },
-       "..."
+        ...
     ],
     "message": "입금대기 주문 조회 성공"
 }
@@ -267,21 +257,20 @@
 
 ### 5.Get Finished Orders
 **\- 조리완료 주문조회**
-- **Endpoint:** `/admin/booth/{boothId}/order`
+- **Endpoint:** `/admin/booth/{boothId}/order/finish/all/{date}`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orderList`: Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuInfo)
+  - `finishList`: Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuList)
     - `orderId`: UUID
     - `orderNum` : Integer
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
     - `totalPrice`: Integer
-    - `menuInfo`: Menu (menuId, menuName, menuPrice, menuCount)
-      - `menuId`: UUID
+    - `menuList`: Menu (menuName, menuPrice, menuCount)
       - `menuName`: String
       - `menuCount`: Integer
       - `menuPrice`: Integer
@@ -289,48 +278,29 @@
 ```json
 {
     "success": true,
-    "orders": [
+    "message": "조리완료 주문 조회 성공",
+    "finishList": [
         {
-            "orderId": "a4903f6a-4fcc-4ef1-9fa0-79d95e0504a2",
-            "orderNum": null,
-            "tableNum": 0,
-            "userName": "ㅋㅋ",
-            "phoneNum": "23231321312",
-            "totalPrice": 44000,
-            "menuInfo": [
+            "orderId": "8f8afa97-797c-4506-9a46-b9543d554a9b",
+            "orderNum": 7,
+            "tableNum": 5,
+            "userName": "이희연",
+            "phoneNum": "01012121212",
+            "totalPrice": 11000,
+            "menuList": [
                 {
-                    "menuId": "3134ebc5-338c-416e-a68f-ef64a7282f0c",
-                    "menuName": "스테이크",
-                    "menuCount": 2,
-                    "menuPrice": 15000
+                    "menuName": "치즈닭꼬치",
+                    "menuPrice": 1000,
+                    "menuCount": 4
                 },
                 {
-                    "menuId": "18fe7b3c-8913-49b3-b63f-9cdc130b96f9",
-                    "menuName": "만두",
-                    "menuCount": 2,
-                    "menuPrice": 7000
+                    "menuName": "돈까스",
+                    "menuPrice": 7000,
+                    "menuCount": 1
                 }
             ]
-        },
-        {
-            "orderId": "f2542f2e-8e39-46a9-a277-109263ec84e3",
-            "orderNum": null,
-            "tableNum": 0,
-            "userName": "dd",
-            "phoneNum": "12121212121",
-            "totalPrice": 10000000,
-            "menuInfo": [
-                {
-                    "menuId": "24838041-5501-423b-8bce-f1b93e959829",
-                    "menuName": "유수현2",
-                    "menuCount": 1,
-                    "menuPrice": 10000000
-                }
-            ]
-        },
-       "..."
-    ],
-    "message": "조리완료 주문 조회 성공"
+        }
+    ]
 }
 ```
 - **Response Failure Example:**
@@ -344,7 +314,7 @@
 
 ### 6. Get Cancel orders
 **\- 취소 주문 조회**
-- **Endpoint:** `/admin/booth/{boothId}/order/cancel/all`
+- **Endpoint:** `/admin/booth/{boothId}/order/cancel/all/{date}`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
