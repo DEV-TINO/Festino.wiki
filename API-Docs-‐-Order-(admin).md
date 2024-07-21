@@ -181,7 +181,7 @@
 ### 4.Get All Now Orders
 **\- 실시간 주문 조회**
 
-### 5.Get Wait-deposit Orders
+### 5.Get All Wait-deposit Orders
 **\- 입금대기 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/deposit/all/{date}`
 - **Method:** `GET`
