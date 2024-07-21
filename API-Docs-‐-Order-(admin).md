@@ -320,15 +320,14 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `orderList`: Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuInfo)
+  - `cancelList`: Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuList)
     - `orderId`: UUID
     - `orderNum` : Integer
     - `tableNum`: Integer
     - `userName`: String
     - `phoneNum`: String
     - `totalPrice`: Integer
-    - `menuInfo`: Menu (menuId, menuName, menuPrice, menuCount)
-      - `menuId`: UUID
+    - `menuList`: Menu (menuName, menuPrice, menuCount)
       - `menuName`: String
       - `menuCount`: Integer
       - `menuPrice`: Integer
@@ -336,40 +335,27 @@
 ```json
 {
     "success": true,
-    "orderList": [
+    "cancelList": [
         {
-            "orderId": "a1d3aa32-5272-45b3-ace2-dcd0e48f280b",
-            "orderNum": null,
-            "tableNum": 0,
-            "userName": "zz",
-            "phoneNum": "12121212121",
-            "totalPrice": 10000000,
-            "menuInfo": [
+            "orderId": "61996573-9b7b-402c-965f-e119dff7d219",
+            "orderNum": 6,
+            "tableNum": 5,
+            "userName": "이희연",
+            "phoneNum": "01012121212",
+            "totalPrice": 11000,
+            "menuList": [
                 {
-                    "menuId": "24838041-5501-423b-8bce-f1b93e959829",
-                    "menuName": "유수현2",
-                    "menuCount": 1,
-                    "menuPrice": 10000000
+                    "menuName": "치즈닭꼬치",
+                    "menuPrice": 1000,
+                    "menuCount": 4
+                },
+                {
+                    "menuName": "돈까스",
+                    "menuPrice": 7000,
+                    "menuCount": 1
                 }
             ]
-        },
-        {
-            "orderId": "59ba06cb-7052-4dd5-b692-54bded5662af",
-            "orderNum": null,
-            "tableNum": 0,
-            "userName": "ddd",
-            "phoneNum": "12312312312",
-            "totalPrice": 20000000,
-            "menuInfo": [
-                {
-                    "menuId": "24838041-5501-423b-8bce-f1b93e959829",
-                    "menuName": "유수현2",
-                    "menuCount": 2,
-                    "menuPrice": 10000000
-                }
-            ]
-        },
-       "..."
+        }
     ],
     "message": "취소 주문 조회 성공"
 }
@@ -620,8 +606,8 @@
 - **Request Example:**
 ```json
 {
-    "cookId" : "79188d59-e49b-4e29-b999-c3111caf6639",
-    "servedCount" : 0
+    "cookId" : "ad7eaf2d-be2a-4af3-98b8-33fa53c2364c",
+    "servedCount" : 2
 }
 ```
 - **Response:**
@@ -635,8 +621,8 @@
 {
     "success": true,
     "restoreInfo": {
-        "cookId": "79188d59-e49b-4e29-b999-c3111caf6639",
-        "servedCount": 0
+        "cookId": "ad7eaf2d-be2a-4af3-98b8-33fa53c2364c",
+        "servedCount": 2
     },
     "message": "서빙 수량 변경 성공"
 }
@@ -644,8 +630,8 @@
 - **Response Failure Example:**
 ```json
 {
-    "success": true,
+    "success": false,
     "restoreInfo": null,
-    "message": "서빙 수량 변경 성공"
+    "message": "서빙 수량 변경 시 DAO 검색 실패 또는 부적절한 servedCount 값"
 }
 ```
