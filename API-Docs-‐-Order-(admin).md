@@ -180,6 +180,38 @@
 
 ### 4.Get All Now Orders
 **\- 실시간 주문 조회**
+- **Endpoint:** `/admin/booth/{boothId}/order/now/all/{date}`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `nowInfo` : NowInfo (waitDepositList, cookingList, finishList)
+    - `waitDepositList`: Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuList)
+      - `orderId`: UUID
+      - `orderNum` : Integer
+      - `tableNum`: Integer
+      - `userName`: String
+      - `phoneNum`: String
+      - `totalPrice`: Integer
+      - `menuList`: Menu (menuName, menuPrice, menuCount)
+        - `menuName`: String
+        - `menuCount`: Integer
+        - `menuPrice`: Integer
+
+    - `finishList`: Order (orderId, orderNum, tableNum, userName, phoneNum, totalPrice, menuList)
+      - `orderId`: UUID
+      - `orderNum` : Integer
+      - `tableNum`: Integer
+      - `userName`: String
+      - `phoneNum`: String
+      - `totalPrice`: Integer
+      - `menuList`: Menu (menuName, menuPrice, menuCount)
+        - `menuName`: String
+        - `menuCount`: Integer
+        - `menuPrice`: Integer
+
+
 
 ### 5.Get All Wait-deposit Orders
 **\- 입금대기 주문 조회**
@@ -244,8 +276,7 @@
                     "menuPrice": 45000
                 }
             ]
-        },
-        ...
+        }
     ],
     "message": "입금대기 주문 조회 성공"
 }
