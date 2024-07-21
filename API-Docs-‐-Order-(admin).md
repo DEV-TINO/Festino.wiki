@@ -608,6 +608,12 @@
 - **Method:** `PUT`
 - **Request:**
   - `cookId` : UUID (unique)
+- **Request Example:**
+```json
+{
+    "cookId" : "79188d59-e49b-4e29-b999-c3111caf6639"
+}
+```
 - **Response:**
   - `success`: Boolean
   - `message`: String
@@ -617,11 +623,20 @@
 - **Response Success Example:**
 ```json
 {
+    "success": true,
+    "message": "Cook 조리 완료 성공",
+    "finishInfo": {
+        "cookId": "79188d59-e49b-4e29-b999-c3111caf6639",
+        "isFinish": true
+    }
 }
 ```
 - **Response Failure Example:**
 ```json
 {
+    "success": true,
+    "message": "Cook 조리 완료 시 DAO 검색 실패",
+    "finishInfo": null
 }
 ```
 
@@ -632,6 +647,13 @@
 - **Request:**
   - `cookId` : UUID (unique)
   - `servedCount` : Integer
+- **Request Example:**
+```json
+{
+    "cookId" : "79188d59-e49b-4e29-b999-c3111caf6639",
+    "servedCount" : 0
+}
+```
 - **Response:**
   - `success`: Boolean
   - `message`: String
@@ -641,10 +663,19 @@
 - **Response Success Example:**
 ```json
 {
+    "success": true,
+    "restoreInfo": {
+        "cookId": "79188d59-e49b-4e29-b999-c3111caf6639",
+        "servedCount": 0
+    },
+    "message": "서빙 수량 변경 성공"
 }
 ```
 - **Response Failure Example:**
 ```json
 {
+    "success": true,
+    "restoreInfo": null,
+    "message": "서빙 수량 변경 성공"
 }
 ```
