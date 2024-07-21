@@ -293,6 +293,71 @@
 
 ### 6.Get All Cooking Orders
 **\- 조리중 주문 조회**
+- **Endpoint:** `/admin/booth/{boothId}/order/cooking/all/{date}`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `cookingList` : Menu (menuId, menuName, tableCount, totalRemainCount, cookList)
+    - `menuId` : UUID (unique)
+    - `menuName` : String
+    - `tableCount` : Integer
+    - `totalRemainCount` : Integer
+    - `cookList` : Cook (cookId, tableNum, totalCount, servedCount)
+      - `cookId` : UUID (unique)
+      - `tableNum` : Integer
+      - `totalCount` : Integer
+      - `servedCount` : Integer
+- **Response Success Example:**
+```json
+{
+    "success": true,
+    "message": "조리중 주문 조회 성공",
+    "cookingList": [
+        {
+            "menuId": "61af2f1d-44c7-4f6e-92fb-11cb225f1162",
+            "menuName": "탕후루",
+            "tableCount": 0,
+            "totalRemainCount": 0,
+            "cookList": []
+        },
+        {
+            "menuId": "63767352-db53-46ca-8e33-220e2cb973e3",
+            "menuName": "만두",
+            "tableCount": 1,
+            "totalRemainCount": 1,
+            "cookList": [
+                {
+                    "servedCount": 0,
+                    "cookId": "ad7eaf2d-be2a-4af3-98b8-33fa53c2364c",
+                    "tableNum": 2,
+                    "totalCount": 1
+                },
+                {
+                    "servedCount": 3,
+                    "cookId": "bd7eaf2d-be2a-4af3-98b8-33fa53c2364c",
+                    "tableNum": 2,
+                    "totalCount": 5
+                }
+            ]
+        },
+        {
+            "menuId": "217ba9a3-71e1-401b-8373-471b5aa2b839",
+            "menuName": "스테이크",
+            "tableCount": 0,
+            "totalRemainCount": 0,
+            "cookList": []
+        }
+    ]
+}
+```
+- **Response Failure Example:**
+```json
+    "success": true,
+    "message": "조리중 주문 조회 시 DAO 검색 실패",
+    "cookingList": null
+```
 
 
 
