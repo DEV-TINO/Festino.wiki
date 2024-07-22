@@ -12,6 +12,7 @@
   - `menuDescription` : String
   - `menuPrice` : Integer
   - `isSoldOut` : Boolean 
+  - `isDeleted` : Boolean 
   - `menuType` : MenuType 
 - **Request Example:**
 ```json
@@ -23,6 +24,7 @@
     "menuImage" : "https://festino/150852b1-1054-4acc-a6b9-2c9db23132fb-muktae.jpeg",
     "menuType" : "MAINMENU",
     "isSoldOut" : false
+    "isDeleted" : false
 }
 ```
 - **Response:**
@@ -160,12 +162,14 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
+  - `menuId` : UUID
 - **Response Example:**
 - Response Success Example
 ```json
 {
     "success": true,
     "message": "메뉴 삭제 성공",
+    "menuId" : "c17f219d-a86c-4c08-8c9a-76b2d2ac5c00",
 }
 ```
 - Response Failure Example
