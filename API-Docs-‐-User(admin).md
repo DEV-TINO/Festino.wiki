@@ -88,3 +88,33 @@ Body
     "message": "logout failure"
 }
 ```
+### 4. GetBoothIdByUser
+
+**\- 유저 전체 조회**
+
+- **Endpoint:** `/admin/user/booth`
+- **Method:** `GET`
+- **Response:**
+    - `success` : Boolean
+    - `message` : String
+    - `boothId` : UUID
+- **Response Example:**
+- Response Success Example
+
+```json
+{
+    "success": true,
+    "message": "search success",
+    "boohtId": "12345678-1234-1234-1234-123456789123"
+}
+```
+
+- Response Failure Example
+
+```json
+{
+    "success": false,
+    "message": "search failure",
+    "boohtId": "00000000-0000-0000-0000-000000000000"
+}
+```
