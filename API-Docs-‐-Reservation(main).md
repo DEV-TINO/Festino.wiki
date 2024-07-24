@@ -57,7 +57,7 @@
       - `totalTeamCount`: Integer
       - `date`: Integer
       - `reservationNum`: Integer
-      - `reservationType`: Enum
+      - `reservationType`: String
 - **Response Success Example:**
 
 ```json
