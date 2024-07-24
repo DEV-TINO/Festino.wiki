@@ -57,6 +57,7 @@
       - `totalTeamCount`: Integer
       - `date`: Integer
       - `reservationNum`: Integer
+      - `reservationType`: Enum
 - **Response Success Example:**
 
 ```json
@@ -69,6 +70,7 @@
         "totalTeamCount": 0,
         "date": 0,
         "reservationNum": 4
+        "reservationType": "RESERVE"
     },
     "success": true,
     "message": "exist reservation history"
