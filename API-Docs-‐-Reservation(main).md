@@ -63,13 +63,13 @@
 ```json
 {
     "reservationInfo": {
-        "reservationId": "a013e2ce-e2dd-4088-a443-74b84387fa30",
+        "reservationId": "a8095d6b-f14f-4b26-8add-ab968babf18e",
         "personCount": 3,
-        "boothId": "bcb6ddc2-1116-4729-a643-fa8f3bb5408f",
-        "adminName": "컴퓨터공학부",
-        "totalTeamCount": 0,
+        "boothId": "a1084779-1d3b-4846-8bf7-64f2731f6bbb",
+        "adminName": "생명화학공학과",
+        "totalTeamCount": 1,
         "date": 0,
-        "reservationNum": 4
+        "reservationNum": 1,
         "reservationType": "RESERVE"
     },
     "success": true,
@@ -85,5 +85,37 @@
     "reservationInfo": null,
     "success": false,
     "message": "doesn't exist reservation history"
+}
+```
+
+### **3. Check PhoneNum Duplicate**
+
+- **전화번호 중복 확인**
+- **EndPoint:** `/main/reservation/duplication`
+- **Method:** `GET`
+- **Request:**
+    - `phoneNum`: String
+- **Response:**
+    - `success`: Boolean
+    - `message`: String
+    - `adminName`: String
+- **Response Success Example:**
+
+```json
+{
+    "adminName": "컴퓨터공학부",
+    "success": true,
+    "message": "exist phone number"
+}
+
+```
+
+- **Response failure Example:**
+
+```json
+{
+    "adminName": null,
+    "success": false,
+    "message": "doesn't exist phone number"
 }
 ```
