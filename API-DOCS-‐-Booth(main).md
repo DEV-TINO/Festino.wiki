@@ -11,7 +11,7 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, markerNum, location, isOpen)
       - `boothId`: UUID (unique)
       - `boothName`: String
       - `adminCategory`: String
@@ -20,6 +20,7 @@
       - `closeTime`: String
       - `boothIntro`: String
       - `boothImage`: List<String>
+      - `markerNum`: Integer
       - `location`: String
       - `isOpen`: Boolean
 - **Response Success Example:**
@@ -37,6 +38,7 @@
             "https://festino/7ea1d4e0-ae96-4044-b4b0-c830eeaeece3-feal.jpg",
             "https://festino/b2be3e8c-d7f8-4a1a-abdf-574700b27ff3-feal-dayBooth.jpeg"
         ],
+        "markerNum": 25
         "location": "D동 앞",
         "isOpen": true
     },
@@ -61,7 +63,7 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen, isOrder, isReservation, totalReservationNum)
+  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen, isOrder, isReservation, totalReservationNum, markerNum)
       - `boothId`: UUID (unique)
       - `boothName`: String
       - `adminCategory`: String
@@ -75,6 +77,7 @@
       - `isOrder` : Boolean
       - `isReservation` : Boolean
       - `totalReservationNum` : Integer
+      - `markerNum` : Integer
       - `menuList`: Menu (menuId, menuName, menuDescription, menuImage, menuPrice, isSoldOut)
           - `menuId`: UUID
           - `menuName`: String
@@ -102,6 +105,7 @@
         "isOrder": true,
         "isReservation": true,
         "totalReservationNum": 7,
+        "markerNum": 12
         "menuList": [
             {
                 "menuId": "ba4baffc-16bc-4642-aff4-0c1b0c9300ab",
@@ -145,7 +149,7 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+  - `boothInfo` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, markerNum, location, isOpen)
       - `boothId`: UUID (unique)
       - `boothName`: String
       - `adminCategory`: String
@@ -154,6 +158,7 @@
       - `closeTime`: String
       - `boothIntro`: String
       - `boothImage`: List<String>
+      - `markerNum`: Integer
       - `location`: String
       - `isOpen`: Boolean
 - **Response Success Example:**
@@ -171,6 +176,7 @@
             "https://festino/39d929fc-1834-4066-9692-ed2d13b28dfd-steak-foodBooth1.jpg",
             "https://festino/099d87e1-4099-411d-84d3-9d7aad7b07b3-steak-foodBooth2.jpg"
         ],
+        "markerNum": 51
         "location": "토비동산 앞",
         "isOpen": false
     },
@@ -194,7 +200,7 @@
 - **Response:**
   - `success`: Boolean
   - `message`: String
-  - `boothList`: (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+  - `boothList`: (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, markerNum, location, isOpen)
     - `boothId`: UUID
     - `boothName`: String
     - `adminCategory`: String
@@ -203,6 +209,7 @@
     - `closeTime`: String
     - `boothIntro`: String
     - `boothImage`: String
+    - `markerNum`: Integer
     - `location`: String
     - `isOpen`: Boolean
 - **Response Success Example:**
@@ -218,6 +225,7 @@
             "closeTime": "24:00",
             "boothIntro": "코딩 싫어 코딩 안돼 코딩 멈춰!!!!",
             "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/d4e9b5c4-8b42-425a-9726-f526c415f257-computerLogo-nightBooth.jpg",
+            "markerNum": 1,
             "location": "운동장",
             "isOpen": true
         },
@@ -230,6 +238,7 @@
             "closeTime": "18:00",
             "boothIntro": "한국공학대학교 어쿠스틱 동아리 소리새입니다.",
             "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/4dd2a305-2f5b-4916-b9d2-78a5ebc9c194-sorisae-dayBooth.jpg",
+            "markerNum": 21,
             "location": "C동 앞",
             "isOpen": true
         },
@@ -242,6 +251,7 @@
             "closeTime": "20:00",
             "boothIntro": "커피 푸드트럭입니다.",
             "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/9364e6d1-68cf-44cc-ac02-ee9f7ea69e9e-coffee-foodBooth1.webp",
+            "markerNum": 51,
             "location": "D동 앞",
             "isOpen": true
         },
@@ -313,7 +323,7 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, markerNum, location, isOpen)
       - `boothId`: UUID (unique)
       - `boothName`: String
       - `adminCategory`: String
@@ -322,6 +332,7 @@
       - `closeTime`: String
       - `boothIntro`: String
       - `boothImage`: String
+      - `markerNum`: Integer
       - `location`: String
       - `isOpen`: Boolean
 - **Response Success Example:**
@@ -339,6 +350,7 @@
             "closeTime": "18:00",
             "boothIntro": "한국공학대학교 어쿠스틱 동아리 소리새입니다.",
             "boothImage": "https://festino/4dd2a305-2f5b-4916-b9d2-78a5ebc9c194-sorisae-dayBooth.jpg",
+            "markerNum": 21,
             "location": "C동 앞",
             "isOpen": true
         },
@@ -351,6 +363,7 @@
             "closeTime": "18:00",
             "boothIntro": "한국공학대학교 힙합 동아리 미러스입니다.",
             "boothImage": "https://festino/d7cf5249-b6f9-4575-bb51-6e4cdf525d6c-mirus-dayBooth2.jpg",
+            "markerNum": 22,
             "location": "체육관 앞",
             "isOpen": true
         },
@@ -374,7 +387,7 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, markerNum, location, isOpen)
       - `boothId`: UUID (unique)
       - `boothName`: String
       - `adminCategory`: String
@@ -383,6 +396,7 @@
       - `closeTime`: String
       - `boothIntro`: String
       - `boothImage`: String
+      - `markerNum`: Integer
       - `location`: String
       - `isOpen`: Boolean
 - **Response Success Example:**
@@ -400,6 +414,7 @@
             "closeTime": "24:00",
             "boothIntro": "코딩 싫어 코딩 안돼 코딩 멈춰!!!!",
             "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/d4e9b5c4-8b42-425a-9726-f526c415f257-computerLogo-nightBooth.jpg",
+            "markerNum": 1,
             "location": "운동장",
             "isOpen": true
         },
@@ -412,6 +427,7 @@
             "closeTime": "24:00",
             "boothIntro": "한국공학대학교 제25대 생명화학공학과 학생회 Winn!",
             "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/e8c94ee7-3e7e-4bd8-8f8f-9af7dd078e98-biometic-nightBooth.jpg",
+            "markerNum": 2,
             "location": "운동장",
             "isOpen": true
         },
@@ -435,7 +451,7 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, location, isOpen)
+  - `boothList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, markerNum, location, isOpen)
       - `boothId`: UUID (unique)
       - `boothName`: String
       - `adminCategory`: String
@@ -444,6 +460,7 @@
       - `closeTime`: String
       - `boothIntro`: String
       - `boothImage`: String
+      - `markerNum`: Integer
       - `location`: String
       - `isOpen`: Boolean
 - **Response Success Example:**
@@ -461,6 +478,7 @@
             "closeTime": "20:00",
             "boothIntro": "커피 푸드트럭입니다.",
             "boothImage": "https://festino/9364e6d1-68cf-44cc-ac02-ee9f7ea69e9e-coffee-foodBooth1.webp",
+            "markerNum": 51,
             "location": "D동 앞",
             "isOpen": true
         },
@@ -473,6 +491,7 @@
             "closeTime": "20:00",
             "boothIntro": "치킨 푸드트럭입니다.",
             "boothImage": "https://festino/096b4c70-64c1-4edc-96f0-f02c4691deb6-chicken-foodBooth1.jpeg",
+            "markerNum": 52,
             "location": "토비동산 앞",
             "isOpen": true
         },
