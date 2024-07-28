@@ -488,3 +488,105 @@
     "message": "전체 푸드트럭 조회 실패"
 }
 ```
+### 9. Get Facilities
+**\- 편의시설 전체 조회**
+- **EndPoint:** `/main/facility/all`
+- **Method:** `GET`
+- **Request:** : None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `facilityList` (boothId, boothName, adminCategory, adminName, openTime, closeTime, boothIntro, boothImage, markerNum, location, isOpen)
+      - `boothId`: UUID (unique)
+      - `boothName`: String
+      - `adminCategory`: String
+      - `adminName`: String
+      - `openTime`: String
+      - `closeTime`: String
+      - `boothIntro`: String
+      - `boothImage`: String
+      - `markerNum`: Integer
+      - `location`: String
+      - `isOpen`: Boolean
+- **Response Success Example:**
+```json
+{
+    "facilityList": [
+        {
+            "boothId": "44a32e8b-620c-4e2b-93e9-4eae0176d12a",
+            "boothName": "총학 티켓배부",
+            "adminCategory": "편의시설",
+            "adminName": "개발진",
+            "openTime": "12:00",
+            "closeTime": "22:00",
+            "boothIntro": "총학입니다.",
+            "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/3776aa87-152e-48c5-a844-096dd34cd3ff-totalStudent-facility.jpg",
+            "markerNum": 91,
+            "location": "벙커 앞",
+            "isOpen": true
+        },
+        {
+            "boothId": "ef61c5b1-b01b-403e-86cc-c28d5ab21433",
+            "boothName": "총학 술파는 곳",
+            "adminCategory": "편의시설",
+            "adminName": "개발진",
+            "openTime": "18:00",
+            "closeTime": "02:00",
+            "boothIntro": "총학입니다.",
+            "boothImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/3776aa87-152e-48c5-a844-096dd34cd3ff-totalStudent-facility.jpg",
+            "markerNum": 92,
+            "location": "운동장 구석",
+            "isOpen": true
+        },
+       "..."
+    ],
+    "success": true,
+    "message": "전체 편의시설 조회 성공"
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "facilityList": null,
+    "success": false,
+    "message": "전체 편의시설 조회 실패"
+}
+```
+### 10. Get facility
+**\- 편의시설 디테일 조회**
+- **EndPoint:** `/main/facility/{boothId}`
+- **Method:** `GET`
+- **Request:** : None
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `facility` (boothId, boothName, openTime, closeTime, location, markerNum)
+      - `boothId`: UUID (unique)
+      - `boothName`: String
+      - `openTime`: String
+      - `closeTime`: String
+      - `location`: String
+      - `markerNum`: Integer
+- **Response Success Example:**
+```json
+{
+    "success": true,
+    "message": "특정 편의시설 조회 성공",
+    "facility": {
+        "boothId": "44a32e8b-620c-4e2b-93e9-4eae0176d12a",
+        "location": "벙커 앞",
+        "markerNum": 91,
+        "openTime": "12:00",
+        "closeTime": "22:00",
+        "boothName": "총학 티켓배부"
+    }
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "facility": null,
+    "success": false,
+    "message": "특정 편의시설 조회 실패"
+}
+```
