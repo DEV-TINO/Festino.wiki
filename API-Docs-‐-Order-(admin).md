@@ -5,6 +5,7 @@
 ### 1.Get All Table Orders
 **\- 테이블 주문 현황 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/table/{date}`
+  - `date` : `1`, `2`, `3` 중 하나의 수 (ex. date=1)
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -100,6 +101,7 @@
 ### 3.Get All Orders
 **\- 전체 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/all/{date}`
+  - `date` : `1`, `2`, `3` 중 하나의 수 (ex. date=1)
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -181,6 +183,7 @@
 ### 4.Get All Now Orders
 **\- 실시간 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/now/all/{date}`
+  - `date` : `1`, `2`, `3` 중 하나의 수 (ex. date=1)
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -340,6 +343,7 @@
 ### 5.Get All Wait-deposit Orders
 **\- 입금대기 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/deposit/all/{date}`
+  - `date` : `1`, `2`, `3` 중 하나의 수 (ex. date=1)
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -418,6 +422,7 @@
 ### 6.Get All Cooking Orders
 **\- 조리중 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/cooking/all/{date}`
+  - `date` : `1`, `2`, `3` 중 하나의 수 (ex. date=1)
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -488,6 +493,7 @@
 ### 7.Get All Finish Orders
 **\- 조리완료 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/finish/all/{date}`
+  - `date` : `1`, `2`, `3` 중 하나의 수 (ex. date=1)
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -546,6 +552,7 @@
 ### 8. Get All Cancel orders
 **\- 취소 주문 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/cancel/all/{date}`
+  - `date` : `1`, `2`, `3` 중 하나의 수 (ex. date=1)
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -604,6 +611,7 @@
 ### 9. Get Statistic
 **\- 주문 통계 조회**
 - **Endpoint:** `/admin/booth/{boothId}/order/statistic/{date}`
+  - `date` : `1`, `2`, `3` 중 하나의 수 (ex. date=1)
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
