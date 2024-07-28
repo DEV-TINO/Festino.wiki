@@ -453,7 +453,11 @@
   - `isOrder` : Boolean
   - `isOpen` : Boolean
   - `isReservation` : Boolean
-- **Request Example:**
+  - `accountInfo` : Map(account, accountHolder, bankName)
+    - `account` : String
+    - `accountHolder` : String
+    - `bankName` : String
+- **Request Example:** 
 ```json
 {
     "boothName" : "허경영",
@@ -469,6 +473,11 @@
     "isOpen" : true, 
     "isOrder" : true,
     "isReservation" : true
+    "accountInfo" : {
+        "account" : "123", 
+        "accountHolder" : "유수현", 
+        "bankName" : "우리"
+        }
 }
 ```
 - **Response:**
@@ -511,6 +520,10 @@
   - `isOrder` : Boolean
   - `isOpen` : Boolean
   - `isReservation` : Boolean
+  - `accountInfo` : Map(account, accountHolder, bankName)
+    - `account` : String
+    - `accountHolder` : String
+    - `bankName` : String
 - **Request Example:**
 ```json
 {
@@ -528,6 +541,11 @@
     "isOpen" : true, 
     "isOrder" : true,
     "isReservation" : true
+    "accountInfo" : {
+        "account" : "100000000000", 
+        "accountHolder" : "유수현", 
+        "bankName" : "토스"
+        }
 }
 ```
 - **Response:**
@@ -574,27 +592,38 @@
       - `isOpen`: Boolean
       - `isReservation`: Boolean
       - `totalReservationNum`: Integer
+      - `accountInfo` : Map(account, accountHolder, bankName)
+        - `account` : String
+        - `accountHolder` : String
+        - `bankName` : String
 - **Response Example:**
 - 성공
 ```json
 {
     "boothInfo": {
-        "boothId": "cc958624-20ae-4621-8ea1-d968886d8d6c",
-        "boothName": "판다월드",
-        "adminName": "디자인공학부",
+        "boothId": "bcb6ddc2-1116-4729-a643-fa8f3bb5408f",
+        "boothName": "컴공 선생",
+        "adminName": "컴퓨터공학부",
         "adminCategory": "야간부스",
         "openTime": "18:00",
-        "closeTime": "24:00",
-        "boothIntro": "한국공학대학교 디자인공학부 하랑",
+        "closeTime": "02:00",
+        "boothIntro": "한국공학대학교 제25대 컴퓨터공학부 학생회 ERUM",
         "boothImage": [
-            "https://festino/9cb16e03-0b2b-4ef9-9261-ae0d07ef3bad-design-nightBooth.jpg",
-            "https://festino/c43d7359-db14-49d8-b916-9a8352d439aa-design-nightBooth2.jpg"
+            "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/890faf19-f354-414f-a93b-57fd6f7b0f44-computer-nightBooth1.jpg",
+            "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/d4e9b5c4-8b42-425a-9726-f526c415f257-computerLogo-nightBooth.jpg",
+            "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/c9f1f4e0-e0da-4166-89f2-55a9c9ae565e-computer-nightBooth2.jpg"
         ],
+        "markerNum": 1,
         "location": "운동장",
         "isOpen": true,
         "isOrder": true,
         "isReservation": true,
-        "totalReservationNum": 1
+        "totalReservationNum": 4,
+        "accountInfo": {
+            "account": "123456789",
+            "accountHolder": "이승민",
+            "bankName": "신한"
+        }
     },
     "success": true,
     "message": "야간부스 조회 성공"
