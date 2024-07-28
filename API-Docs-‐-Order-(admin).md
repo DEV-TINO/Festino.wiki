@@ -779,7 +779,7 @@
 ```json
 {
     "success": false,
-    "message": "입금 확인 시 DAO 검색 실패",
+    "message": "입금 확인 시 DAO 검색 실패 또는 이미 입금 확인된 DAO",
     "depositInfo": null
 }
 ```
