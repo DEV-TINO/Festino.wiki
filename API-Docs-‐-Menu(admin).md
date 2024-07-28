@@ -14,17 +14,19 @@
   - `isSoldOut` : Boolean 
   - `isDeleted` : Boolean 
   - `menuType` : MenuType 
+  - `menuIndex` : Integer
 - **Request Example:**
 ```json
 {
     "boothId" : "bea7a89e-af60-416f-a43f-5f3ee2ba5f61",
     "menuName" : "먹태",
-    "menuPrice" : "10000",
+    "menuPrice" : 10000,
     "menuDescription" : "건어물의 끝판왕 먹태",
     "menuImage" : "https://festino/150852b1-1054-4acc-a6b9-2c9db23132fb-muktae.jpeg",
     "menuType" : "MAINMENU",
     "isSoldOut" : false
     "isDeleted" : false
+    "menuIndex" : 1
 }
 ```
 - **Response:**
@@ -64,17 +66,19 @@
   - `menuPrice` : Integer
   - `isSoldOut` : Boolean 
   - `menuType` : MenuType 
+  - `menuIndex` : Integer
 - **Request Example:**
 ```json
 {
     "menuId" : "c17f219d-a86c-4c08-8c9a-76b2d2ac5c00",
     "boothId" : "bea7a89e-af60-416f-a43f-5f3ee2ba5f61",
     "menuName" : "먹태",
-    "menuPrice" : "10000",
+    "menuPrice" : 10000,
     "menuDescription" : "건어물의 끝판왕 먹태",
     "menuImage" : "https://festino/150852b1-1054-4acc-a6b9-2c9db23132fb-muktae.jpeg",
     "menuType" : "MAINMENU",
     "isSoldOut" : false
+    "menuIndex" : 2
 }
 ```
 - **Response:**
@@ -246,7 +250,7 @@
 ```json
 {
     "success": true,
-    "menus": [
+    "menuList": [
         {
             "menuId": "b3b7d82a-3f2f-42f1-8ca3-0fbc9d18284d",
             "menuName": "오뎅탕",
@@ -273,7 +277,7 @@
 - Response Failure Example
 ```json
 {
-    "menus": null,
+    "menuList": null,
     "success": false,
     "message": "메뉴 전체조회 DAO 검색 실패"
 }
