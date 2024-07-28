@@ -14,13 +14,13 @@
   - `reservationInfo` (totalNum, isReservation, reservationList)
       - `totalNum`: Integer
       - `isReservation`: Boolean
-      - `reservationList`(reservationId, userName, personCount, phoneNum, updateAt, reservationNum)
-          - `reservationId` : UUID (unique) 
+      - `reservationList`(reservationNum, reservationId, userName, personCount, phoneNum, updateAt)
+          - `reservationNum` : Integer 
+          - `reservationId` : UUID 
           - `userName` : String 
           - `personCount` : Integer 
           - `phoneNum` : String
           - `updateAt` : LocalDateTime 
-          - `reservationNum` : Integer 
 
 - **Response Example:**
 - 성공
@@ -31,6 +31,7 @@
         "isReservation": true,
         "reservationList": [
             {
+                "reservationNum": 1,
                 "reservationId": "2b46fb7b-7720-4f2e-8051-ba930f1db4dd",
                 "userName": "dd2",
                 "personCount": 22,
@@ -39,6 +40,7 @@
                 "isCancel": false
             },
             {
+                "reservationNum": 2,
                 "reservationId": "104ddc20-21b6-43be-9c01-d5aeb94d0b4e",
                 "userName": "이희연",
                 "personCount": 3,
@@ -71,26 +73,30 @@
 - **Request:** 
   - `boothId` : UUID
   - `reservationId` : UUID
+  - `reservationType` : ReservationEnum
 - **Request Example:**
 ```json
 {
     "boothId" : "4c0fdc4d-4a3d-4ba7-acc3-0d5d46d7f6f1"
     "reservationId" : "af0f93f8-60ec-41d9-b041-3de8f3d67f8a"
+    "reservationType" : "RESERVE"
 }
 ```
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `deleteInfo` (boothId, isCancel)
+  - `deleteInfo` (reservationId, reservationType, messageStatus)
       - `reservationId`: UUID (unique)
       - `reservationType`: reservationEnum
+      - `messageStatus`: String
 - **Response Example:**
 - 성공
 ```json
 {
     "deleteInfo": {
-        "reservationId": "e65ec911-547a-4204-8db6-1e02923c7cbb",
-        "reservationType": "CANCEL"
+        "reservationId": "295e9a70-2614-48a2-829d-471ed418047b",
+        "reservationType": "CANCEL",
+        "messageStatus": "SEND_SUCCESS"
     },
     "success": true,
     "message": "예약 삭제 성공"
@@ -113,19 +119,22 @@
 - **Request:** 
   - `boothId` : UUID
   - `reservationId` : UUID
+  - `reservationType` : ReservationEnum
 - **Request Example:**
 ```json
 {
     "boothId" : "4c0fdc4d-4a3d-4ba7-acc3-0d5d46d7f6f1"
     "reservationId" : "af0f93f8-60ec-41d9-b041-3de8f3d67f8a"
+    "reservationType" : "RESERVE"
 }
 ```
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `deleteInfo` (boothId, isCancel)
+  - `deleteInfo` (reservationId, reservationType, messageStatus)
       - `reservationId`: UUID (unique)
-      - `reservationType`: reservationEnum
+      - `reservationType`: ReservationEnum
+      - `messageStatus`: String
 - **Response Example:**
 - 성공
 ```json
@@ -135,6 +144,7 @@
     "completeInfo": {
         "reservationId": "e65ec911-547a-4204-8db6-1e02923c7cbb",
         "reservationType": "COMPLETE"
+        "messageStatus": "SEND_SUCCESS"
     }
 }
 ```
@@ -168,9 +178,9 @@
 - **Response:**
   - `success` : Boolean
   - `message` : String
-  - `restoreInfo` (boothId, isCancel)
-      - `reservationId`: UUID (unique)
-      - `isCancel`: Boolean
+  - `restoreInfo` (reservationId, reservationType)
+      - `reservationId`: UUID
+      - `reservationType`: ReservationEnum
 - **Response Example:**
 - 성공
 ```json
