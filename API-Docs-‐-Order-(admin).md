@@ -927,7 +927,7 @@
 ```json
 {
     "success": true,
-    "restoreInfo": {
+    "countInfo": {
         "cookId": "ad7eaf2d-be2a-4af3-98b8-33fa53c2364c",
         "servedCount": 2
     },
@@ -938,7 +938,7 @@
 ```json
 {
     "success": false,
-    "restoreInfo": null,
+    "countInfo": null,
     "message": "서빙 수량 변경 시 DAO 검색 실패 또는 부적절한 servedCount 값"
 }
 ```
