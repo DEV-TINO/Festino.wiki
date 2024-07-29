@@ -85,10 +85,6 @@
           - `menuImage`: String
           - `menuPrice`: String
           - `isSoldOut`: Boolean
-      - `accountInfo`: Account (account, accountHolder, bankName)
-          - `account`: String
-          - `accountHolder`: String
-          - `bankName`: String
 - **Response Success Example:**
 ```json
 {
@@ -104,12 +100,6 @@
             "https://festino/ba46faf0-bd78-4a78-a68b-3980304dc45e-mecatronic-nightBooth.jpg",
             "https://festino/ddb4957b-3a67-46e0-9e34-5a1e6b10fbe6-mecatronic-nightBooth2.jpg"
         ],
-        "location": "운동장",
-        "accountInfo": {
-            "account": "123456789",
-            "accountHolder": "이승민",
-            "bankName": "신한"
-        },
         "isOpen": true,
         "isOrder": true,
         "isReservation": true,
