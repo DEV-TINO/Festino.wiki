@@ -980,3 +980,14 @@
     "message": "서빙 수량 변경 시 DAO 검색 실패 또는 부적절한 servedCount 값"
 }
 ```
+
+### 18.Get Date
+**\- date(일차 수) 조회**
+- **Endpoint:** `/admin/date`
+- **Method:** `GET`
+- **Request:** None
+- **Response:** Integer
+- **Response Success Example:**
+```json
+1
+```
