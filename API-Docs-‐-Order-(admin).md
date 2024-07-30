@@ -784,7 +784,45 @@
 }
 ```
 
-### 13.Update Order isFinish
+### 13.Update Order isDeposit Restore
+**\- 입금 확인 복구**
+- **Endpoint:** `/admin/booth/{boothId}/order/deposit/restore`
+- **Method:** `PUT`
+- **Request:**
+  - `orderId` : UUID (unique)
+- **Request Example:**
+```json
+{
+    "orderId" : "bbd00c30-b64c-4796-b072-2fd67ad94350"
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `restoreInfo` : restoreInfo (orderId, isDeposit)
+    - `orderId` : UUID (unique)
+    - `isDeposit` : Boolean
+- **Response Success Example:**
+```json
+{
+    "success": true,
+    "restoreInfo": {
+        "orderId": "bbd00c30-b64c-4796-b072-2fd67ad94350",
+        "isDeposit": false
+    },
+    "message": "입금 확인 복구 성공"
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "success": false,
+    "restoreInfo": null,
+    "message": "입금 확인 복구 시 DAO 검색 실패 또는 이미 입금 대기 상태인 DAO"
+}
+```
+
+### 14.Update Order isFinish
 **\- Order 조리 완료**
 - **Endpoint:** `/admin/booth/{boothId}/order/finish`
 - **Method:** `PUT`
@@ -825,7 +863,7 @@
 }
 ```
 
-### 14.Update Order isFinish Restore
+### 15.Update Order isFinish Restore
 **\- Order 조리 완료 복구**
 - **Endpoint:** `/admin/booth/{boothId}/order/finish/restore`
 - **Method:** `PUT`
@@ -865,7 +903,7 @@
 }
 ```
 
-### 15.Update Cook isFinish
+### 16.Update Cook isFinish
 **\- Cook 조리 완료**
 - **Endpoint:** `/admin/booth/{boothId}/order/cook/finish`
 - **Method:** `PUT`
@@ -903,7 +941,7 @@
 }
 ```
 
-### 16.Update Cook ServedCount
+### 17.Update Cook ServedCount
 **\- 서빙 수량 변경**
 - **Endpoint:** `/admin/booth/{boothId}/order/cook/count`
 - **Method:** `PUT`
