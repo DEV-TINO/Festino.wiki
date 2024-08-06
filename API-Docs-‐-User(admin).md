@@ -121,11 +121,11 @@ Body
 
 ```json
 {
-		"adminName" : "개발테스트",
-		"adminId" : "test",
-		"passWord" : "testtest123",
-		"role" : "ADMIN",
-		"category" : "MAJOR"
+    "adminName" : "개발테스트",
+    "adminId" : "test",
+    "passWord" : "testtest123",
+    "role" : "ADMIN",
+    "category" : "MAJOR"
 }
 ```
 
@@ -173,12 +173,12 @@ Body
 
 ```json
 {
-		"userId": "12345678-1234-1234-1234-123456789123",
-		"adminName": "개발테스트",
-		"adminId": "test",
-		"passWord": "testtest123",
-		"role": "ADMIN",
-		"category": "MAJOR"
+    "userId": "12345678-1234-1234-1234-123456789123",
+    "adminName": "개발테스트",
+    "adminId": "test",
+    "passWord": "testtest123",
+    "role": "ADMIN",
+    "category": "MAJOR"
 }
 ```
 
@@ -221,7 +221,7 @@ Body
 
 ```json
 {
-		"userId": "12345678-1234-1234-1234-123456789123"
+    "userId": "12345678-1234-1234-1234-123456789123"
 }
 ```
 
@@ -261,7 +261,7 @@ Param
 
 ```json
 {
-		"userId": "12345678-1234-1234-1234-123456789123"
+    "userId": "12345678-1234-1234-1234-123456789123"
 }
 ```
 
@@ -282,14 +282,14 @@ Param
 {
     "success": true,
     "message": "success get user",
-    "user":  {
-				"userId": "12345678-1234-1234-1234-123456789123",
-				"adminName": "개발테스트",
-				"adminId": "test",
-				"passWord": "testtest123",
-				"role": "ADMIN",
-				"category": "MAJOR"
-		}
+    "user": {
+		 "userId": "12345678-1234-1234-1234-123456789123",
+		 "adminName": "개발테스트",
+	         "adminId": "test",
+		 "passWord": "testtest123",
+		 "role": "ADMIN",
+		 "category": "MAJOR"
+	    }
 }
 ```
 
@@ -328,15 +328,15 @@ Param
     "message": "success get users",
     "userList": [
 		    {
-						"userId": "12345678-1234-1234-1234-123456789123",
-						"adminName": "개발테스트",
-						"adminId": "test",
-						"passWord": "testtest123",
-						"role": "ADMIN",
-						"category": "MAJOR"
-				},
-				...
-		]
+		         "userId": "12345678-1234-1234-1234-123456789123",
+		         "adminName": "개발테스트",
+	                 "adminId": "test",
+		         "passWord": "testtest123",
+		         "role": "ADMIN",
+		         "category": "MAJOR"
+	             },
+		     ...
+    ]
 }
 ```
 
