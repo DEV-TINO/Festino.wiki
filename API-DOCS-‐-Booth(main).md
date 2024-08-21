@@ -264,7 +264,7 @@
 ```json
 {
     "success" : false,
-    "message" : "전체 부스 조회 실",
+    "message" : "전체 부스 조회 실패",
     "boothInfo": null
 }
 ```
