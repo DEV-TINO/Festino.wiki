@@ -994,7 +994,7 @@
 
 ### 19.Save Order Service
 **\- 서비스 주문 등록**
-- **Endpoint:** `/admin/booth/{boothId}/order/service
+- **Endpoint:** `/admin/booth/{boothId}/order/service`
 - **Method:** `POST`
 - **Request:**
   - `tableNum` : Integer
