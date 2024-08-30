@@ -991,3 +991,46 @@
 ```json
 1
 ```
+
+### 19.Save Order Service
+**\- 서비스 주문 등록**
+- **Endpoint:** `/admin/booth/{boothId}/order/service
+- **Method:** `POST`
+- **Request:**
+  - `tableNum` : Integer
+  - `menuInfo` : Menu(menuId, menuName, menuCount, menuPrice)
+    - `menuId` : UUID
+    - `menuName` : String
+    - `menuCount` : Integer
+    - `menuPrice` : Integer
+  - `totalPrice` : Integer
+  - `isCoupon` : Boolean
+- **Request Example:**
+```json
+{
+    "tableNum" : 0,
+    "menuInfo" : [{"menuId":"23567b96-4239-482c-953a-de26df4613b1","menuName":"무뼈닭발Set","menuCount":1,"menuPrice":18000}],
+    "totalPrice" : 18000,
+    "isCoupon" : false
+}
+```
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `orderId`: UUID
+- **Response Success Example:**
+```json
+{
+    "success": true,
+    "orderId": "49567b96-4239-482c-953a-de26df4613b1",
+    "message": "서비스 주문 등록 성공"
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "success": false,
+    "orderId": "00000000-0000-0000-0000-000000000000",
+    "message": "서비스 주문 등록 시 DAO 생성 실패"
+}
+```
