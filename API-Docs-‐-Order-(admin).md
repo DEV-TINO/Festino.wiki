@@ -610,8 +610,9 @@
 
 ### 9. Get Statistic
 **\- 주문 통계 조회**
-- **Endpoint:** `/admin/booth/{boothId}/order/statistic/{date}`
+- **Endpoint:** `/admin/booth/{boothId}/order/statistic/{date}/{type}`
   - `date` : `1`, `2`, `3` 중 하나의 수 (ex. date=1)
+  - `type` : `all`, `service`, `normal` 중 하나
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
