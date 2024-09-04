@@ -9,7 +9,9 @@
 - **예약 등록**
 - **EndPoint:** `/main/reservation`
 - **Method:** `POST`
-- **Request:**
+- **Request Header:**
+    - `X-CSRF-Token`
+- **Request Body:**
     - `userName`: String
     - `phoneNum`: String
     - `personCount`: Integer
@@ -29,7 +31,15 @@
 ```
 
 - **Response failure Example:**
+토큰 검증 실패시 (400)
+```json
+{
+    "success": false,
+    "message": "Token is missing"
+}
+```
 
+예약 실패시
 ```json
 {
     "reservationId": "00000000-0000-0000-000000000000",
