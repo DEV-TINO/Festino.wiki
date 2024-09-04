@@ -11,7 +11,7 @@
 - **Method:** `POST`
 - **Response:**
     - `cookie`
-        - name : UUID
+        - name : `UUID`
     - `success`: Boolean
     - `message`: String
 - **Response Success Example:**
@@ -32,7 +32,7 @@
     - `success`: Boolean
     - `message`: String
     - `header`
-       - name : X-CSRF-Token
+       - name : `X-CSRF-Token`
 - **Response Success Example:**
 
 ```json
