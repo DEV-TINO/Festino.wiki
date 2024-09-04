@@ -7,7 +7,9 @@
 - **주문 등록**
 - **EndPoint:** `/main/order`
 - **Method:** `POST`
-- **Request:**
+- **Request Header:**
+    - `X-CSRF-Token`
+- **Request Body:**
     - `boothId`: UUID
     - `tableNum`: Integer
     - `userName`: String
@@ -33,7 +35,15 @@
 ```
 
 - **Response failure Example:**
+토큰 검증 실패시 (400)
+```json
+{
+    "success": false,
+    "message": "Token is missing"
+}
+```
 
+주문 실패시
 ```json
 {
     "orderId": "00000000-0000-0000-000000000000",
