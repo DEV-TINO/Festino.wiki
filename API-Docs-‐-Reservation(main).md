@@ -31,6 +31,14 @@
 ```
 
 - **Response failure Example:**
+처리율 제한시 (429)
+```json
+{
+    "success": false,
+    "message": "Too many requests, please try again later"
+}
+```
+
 토큰 검증 실패시 (400)
 ```json
 {
