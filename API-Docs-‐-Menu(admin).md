@@ -229,9 +229,9 @@
 ```
 
 ### 6. Get Menu All
-**\- 메뉴 전체 조회**
+**\- 메뉴 카테고리 별 전체 조회**
 
-- **Endpoint:** `/admin/menu/all/booth/{boothId}`
+- **Endpoint:** `/admin/menu/all/booth/{boothId}?menuType=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -267,7 +267,7 @@
             "menuDescription": "선배 혹시 탕후루도 같이?",
             "menuPrice": 4000,
             "isSoldOut": true,
-            "menuType": "SUBMENU"
+            "menuType": "MAINMENU"
         },
        "..."
     ],
