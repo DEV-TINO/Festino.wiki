@@ -911,3 +911,46 @@
     "orderInfo": null
 }
 ```
+
+### 18. Update NightBooth StaffCall
+**\- 야간부스 직원 호출 여부 수정**
+
+- **Endpoint:** `/admin/booth/night/staff/call`
+- **Method:** `PUT`
+- **Request:** 
+  - `boothId` : UUID
+  - `isStaffCall` : Boolean
+- **Request Example:**
+```json
+{
+    "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
+    "isStaffCall" : false
+}
+```
+- **Response:**
+  - `success` : Boolean
+  - `message` : String
+  - `reservationInfo` (boothId, isStaffCall)
+      - `boothId`: UUID (unique)
+      - `isStaffCall`: Boolean
+- **Response Example:**
+- 성공
+```json
+{
+    "success": true,
+    "message": "야간부스 직원 호출 여부 수정 성공",
+    "StaffCallInfo": 
+    {
+        "boothId": "d7135dc9-b9ed-48f2-9d35-5cea3ac8885b",
+        "isStaffCall": false
+    }
+}
+```
+- 실패
+```json
+{
+    "success": false,
+    "message": "야간부스 직원 호출 여부 수정 시 DAO 저장 실패",
+    "StaffCallInfo": null
+}
+```
