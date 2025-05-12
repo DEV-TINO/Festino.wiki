@@ -6,7 +6,7 @@
 - `STARTORDER`: 주문 시작
 - `UNSUB`: 구독 취소 요청
 
-### 서버 → 클라이언트 (TopicMessageType)
+#### 서버 → 클라이언트 (TopicMessageType)
 
 - `INIT`: 초기 정보
 - `MENUUPDATE`: 메뉴 수량 변경
