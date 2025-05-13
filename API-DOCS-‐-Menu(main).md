@@ -3,9 +3,8 @@
 ## Endpoints
 
 ### 1. Get Menus
-**\- 부스 별 전체 메뉴 조회**
-
-- **EndPoint:** `/main/menu/all/booth/{boothId}`
+**\- 카테고리 별 부스 전체 메뉴 조회** menuType [all(default), main, sub, callservice]
+- **EndPoint:** `/main/menu/all/booth/{boothId}?menuType=`
 - **Method:** `GET`
 - **Request:** None
 - **Response:**
@@ -17,40 +16,39 @@
   - `menuImage` : String
   - `menuPrice` : Integer
   - `isSoldOut` : Boolean
-  - `menuType` : MenuType
+  - `menuType` : MenuType (0 : MAIN, 1 : SUB, 2 : CALLSERVICE
 - **Response Success Example:**
 ```json
 {
-    "MenuInfo": [
+    "menuList": [
         {
-            "menuId": "ba4baffc-16bc-4642-aff4-0c1b0c9300ab",
-            "menuName": "탕후루",
-            "menuDescription": "선배 혹시 탕후루도 같이?",
-            "menuImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/6724a695-d84e-4725-a89e-2e549e7c613d-tanghulu.jpeg",
-            "menuPrice": 4000,
-            "isSoldOut": false,
-            "menuType": 0
+            "menuId": "b84f1649-4550-41d7-b92c-dc2030442efb",
+            "menuName": "보쌈 & 막국수 세트",
+            "menuDescription": "보쌈과 막국수 세트",
+            "menuImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/853daaa2-59cb-4dff-886e-e7d032056a87-%E1%84%89%E1%85%A6%E1%84%90%E1%85%B3.png",
+            "menuPrice": 20000,
+            "isSoldOut": true,
+            "menuType": 0（0, 1, 2)
         },
         {
-            "menuId": "0cc2e165-503e-4fed-aa60-44c9d9d2ea1d",
-            "menuName": "먹태",
-            "menuDescription": "건어물의 끝판왕 먹태",
-            "menuImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/150852b1-1054-4acc-a6b9-2c9db23132fb-muktae.jpeg",
-            "menuPrice": 10000,
+            "menuId": "e9413c19-3405-417c-bb36-8b6bc032d914",
+            "menuName": "강할머니 보쌈",
+            "menuDescription": "강할머니 보쌈",
+            "menuImage": "https://tuk-planet.s3.ap-northeast-2.amazonaws.com/festino/c1c555b0-9456-4107-93ad-2f2784be93f3-%E1%84%87%E1%85%A9%E1%84%8A%E1%85%A1%E1%86%B7.png",
+            "menuPrice": 15000,
             "isSoldOut": false,
-            "menuType": 1
+            "menuType": 0 (0, 1, 2)
         },
-       "..."
-    ],
+        ...
     "success": true,
-    "message": "메뉴 저장 성공"
+    "message": "메뉴 조회 성공"
 }
 ```
 - **Response failure Example:**
 ```json
 {
     "success" : false,
-    "message" : "메뉴 저장 시 DAO 저장 실패",
+    "message" : "메뉴 조회 실패",
     "boothInfo": null
 }
 ```
