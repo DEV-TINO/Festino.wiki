@@ -43,7 +43,7 @@
 
 - **URL**: `/main/event/photo/my/{type}/user/{mainUserId}`
 - **Method**: `GET`
-- **인증**: ❌ 없음
+- **인증**: ✅ 필요 (`access-token`, `refresh-token` 헤더)
 - **PathVariable**:
     - `type`: `new` | `heart`
     - `mainUserId`: UUID
