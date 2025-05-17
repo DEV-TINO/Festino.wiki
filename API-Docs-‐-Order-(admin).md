@@ -1035,3 +1035,89 @@
     "message": "서비스 주문 등록 시 DAO 생성 실패"
 }
 ```
+
+### 20. Get All Table Order
+**\- 테이블 별 주문 전체 조회**
+- **Endpoint:** `/admin/booth/{boothId}/order/all/table/{tableNum}`
+- **Method:** `GET`
+- **Request:** None
+- **Response:**
+  - `success`: Boolean
+  - `message`: String
+  - `finishList`: Order (orderId, orderType, orderNum, tableNum, userName, phoneNum, totalPrice, isDeposit, menuList, createAt)
+    - `orderId`: UUID
+    - `orderType` : String
+    - `orderNum`: Integer
+    - `tableNum`: Integer
+    - `userName`: String
+    - `phoneNum`: String
+    - `totalPrice`: Integer
+    - `isDeposit` : Boolean
+    - `menuList`: Menu (menuName, menuPrice, menuCount)
+      - `menuName`: String
+      - `menuCount`: Integer
+      - `menuPrice`: Integer
+    - `createAt` : LocalDateTime
+- **Response Success Example:**
+```json
+{
+    "orderTableList": [
+        {
+            "orderId": "b9b418d4-66e7-4acb-b0c0-71c89ecfae54",
+            "orderType": "FINISH",
+            "orderNum": 174,
+            "tableNum": 2,
+            "userName": "전준범",
+            "phoneNum": "01087168436",
+            "totalPrice": 57000,
+            "isDeposit": null,
+            "menuList": [
+                {
+                    "menuId": "e9413c19-3405-417c-bb36-8b6bc032d914",
+                    "menuName": "강할머니 보쌈",
+                    "menuCount": 2,
+                    "menuPrice": 30000
+                },
+                {
+                    "menuId": "22888f00-9777-49b0-9299-4e2ec17a7527",
+                    "menuName": "갯마을 해물라면",
+                    "menuCount": 3,
+                    "menuPrice": 18000
+                },
+               ...
+            ],
+            "createAt": "2024-09-11T21:57:23.153647"
+        },
+        {
+            "orderId": "d2857ee6-fcaa-4e1c-8063-ca487e43e08b",
+            "orderType": "FINISH",
+            "orderNum": 179,
+            "tableNum": 2,
+            "userName": "전준범",
+            "phoneNum": "01087168436",
+            "totalPrice": 20000,
+            "isDeposit": null,
+            "menuList": [
+                {
+                    "menuId": "b84f1649-4550-41d7-b92c-dc2030442efb",
+                    "menuName": "보쌈 & 막국수 세트",
+                    "menuCount": 1,
+                    "menuPrice": 20000
+                }
+            ],
+            "createAt": "2024-09-11T22:01:32.699918"
+        },
+       ...
+    ],
+    "success": true,
+    "message": "테이블 별 주문 전체 조회 성공"
+}
+```
+- **Response Failure Example:**
+```json
+{
+    "success": false,
+    "message": "테이블 별 주문 전체 조회 실패",
+    "responseOrderTableAllGetDTOS": null
+}
+```
