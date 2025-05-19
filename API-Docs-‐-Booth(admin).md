@@ -912,19 +912,19 @@
 }
 ```
 
-### 18. Update NightBooth StaffCall
+### 18. Update NightBooth Call
 **\- 야간부스 직원 호출 여부 수정**
 
-- **Endpoint:** `/admin/booth/night/staff/call`
+- **Endpoint:** `/admin/booth/night/call`
 - **Method:** `PUT`
 - **Request:** 
   - `boothId` : UUID
-  - `isStaffCall` : Boolean
+  - `isCall` : Boolean
 - **Request Example:**
 ```json
 {
     "boothId" : "ca8ad9cb-6dbe-482a-abd7-8add24e5d7b2"
-    "isStaffCall" : false
+    "isCall" : false
 }
 ```
 - **Response:**
@@ -932,7 +932,7 @@
   - `message` : String
   - `reservationInfo` (boothId, isStaffCall)
       - `boothId`: UUID (unique)
-      - `isStaffCall`: Boolean
+      - `isCall`: Boolean
 - **Response Example:**
 - 성공
 ```json
