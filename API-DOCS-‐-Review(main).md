@@ -8,13 +8,22 @@
 - **Endpoint:** `/main/review`
 - **Method:** `POST`
 - **Request:** 
-  - `content` : String
-  - `email` : String
+  - `rating` : Integer
+  - `goodFunc` : String
+  - `goodFunc` : String
+  - `goodFunc` : String
 - **Request Example:**
 ```json
 {
-    "content" : "확실한 건 건강해지고 있다는 거죠",
-    "email" : "123@naver.com"
+  "rating": 5,
+  "goodFunc": "주문 기능",
+  "badFunc": "공연 정보 안내",
+  "reason": "공연 보고 싶은데 수업 있어서 못봤어요",
+  "reuse": "네! 내년에도 사용하고 싶어요😊",
+  "feedback": "만족스럽게 사용했습니다.",
+  "name": "김태건",
+  "phoneNum": "010-3240-2083",
+  "studentNum": "2020156010"
 }
 ```
 - **Response:**
